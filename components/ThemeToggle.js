@@ -29,7 +29,7 @@ export default function ThemeToggle() {
     const nextTheme = theme === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", nextTheme);
     try {
-      localStorage.setItem("pds_theme", nextTheme);
+      sessionStorage.setItem("pds_theme_session", nextTheme);
     } catch {}
     window.dispatchEvent(new Event("themechange"));
   };

@@ -172,16 +172,19 @@ export default function RootLayout({ children }) {
     <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <JsonLd data={organizationSchema} />
-        {/* Anti-flicker script - default theme is always light */}
+        {/* Anti-flicker script - default theme is strictly light */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('pds_theme');
-                  var theme = saved || 'light';
+                  localStorage.removeItem('pds_theme');
+                  var sessionTheme = sessionStorage.getItem('pds_theme_session');
+                  var theme = sessionTheme === 'dark' ? 'dark' : 'light';
                   document.documentElement.setAttribute('data-theme', theme);
-                } catch (e) {}
+                } catch (e) {
+                  document.documentElement.setAttribute('data-theme', 'light');
+                }
               })();
             `,
           }}
