@@ -42,9 +42,9 @@ export const metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "/images/hero-main.jpg",
-        width: 1200,
-        height: 630,
+        url: "/prime-developer-solution-logo.jpg",
+        width: 1024,
+        height: 1024,
         alt: `${siteConfig.name} - Web Engineering & Technical SEO`,
       },
     ],
@@ -55,7 +55,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Prime Developer Solution | Web Development & Technical SEO",
     description: siteConfig.description,
-    images: ["/images/hero-main.jpg"],
+    images: ["/prime-developer-solution-logo.jpg"],
   },
   robots: {
     index: true,
@@ -69,8 +69,11 @@ export const metadata = {
     },
   },
   icons: {
-    icon: "/prime-developer-solution-logo.jpg",
-    apple: "/prime-developer-solution-logo.jpg",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -132,9 +135,24 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <JsonLd data={organizationSchema} />
+        {/* Anti-flicker script for dark/light theme */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('pds_theme');
+                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  var theme = saved || (prefersDark ? 'dark' : 'light');
+                  document.documentElement.setAttribute('data-theme', theme);
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
       <body>
         <Header />

@@ -1,19 +1,21 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .headerContainer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 76px;
+  height: 80px;
 }
 
 .logoLink {
@@ -23,10 +25,27 @@
   text-decoration: none;
 }
 
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(8, 120, 249, 0.15);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all var(--transition-fast);
+}
+
+.logoLink:hover .logoWrapper {
+  box-shadow: 0 4px 10px rgba(8, 120, 249, 0.2);
+  border-color: var(--color-primary);
+}
+
 .logoImage {
   height: 48px;
   width: auto;
   object-fit: contain;
+  display: block;
 }
 
 .nav {
@@ -72,7 +91,7 @@
   top: 100%;
   left: 0;
   min-width: 280px;
-  background-color: var(--color-white);
+  background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -80,7 +99,7 @@
   display: none;
   flex-direction: column;
   gap: 0.25rem;
-  z-index: 101;
+  z-index: 1001;
 }
 
 .navItem:hover .dropdownMenu,
@@ -98,7 +117,7 @@
 }
 
 .dropdownItem:hover {
-  background-color: var(--bg-light-blue);
+  background-color: var(--bg-hover);
   color: var(--color-primary);
 }
 
@@ -145,15 +164,15 @@
     display: flex;
     flex-direction: column;
     position: fixed;
-    top: 76px;
+    top: 80px;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: var(--color-white);
+    background-color: var(--bg-card);
     padding: 1.5rem;
     overflow-y: auto;
     border-top: 1px solid var(--border-subtle);
-    z-index: 99;
+    z-index: 999;
   }
 
   .mobileNavList {

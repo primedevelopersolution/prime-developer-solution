@@ -70,19 +70,64 @@ export default function AboutPage() {
             <div>
               <div
                 style={{
+                  backgroundColor: "var(--bg-card)",
                   borderRadius: "var(--radius-xl)",
                   overflow: "hidden",
                   boxShadow: "var(--shadow-xl)",
                   border: "1px solid var(--border-subtle)",
+                  padding: "2.5rem 2rem",
+                  textAlign: "center",
                 }}
               >
-                <Image
-                  src="/images/about-collaboration.jpg"
-                  alt="Prime Developer Solution collaborative architecture and development planning"
-                  width={650}
-                  height={450}
-                  style={{ width: "100%", height: "auto", display: "block" }}
-                />
+                <div
+                  style={{
+                    backgroundColor: "#FFFFFF",
+                    padding: "1.5rem",
+                    borderRadius: "var(--radius-lg)",
+                    border: "1px solid rgba(8, 120, 249, 0.2)",
+                    boxShadow: "0 4px 15px rgba(8, 120, 249, 0.1)",
+                    display: "inline-block",
+                    maxWidth: "280px",
+                    width: "100%",
+                    marginBottom: "1.5rem",
+                  }}
+                >
+                  <Image
+                    src="/prime-developer-solution-logo.jpg"
+                    alt="Prime Developer Solution Official Brand Logo"
+                    width={260}
+                    height={180}
+                    style={{ width: "100%", height: "auto", display: "block" }}
+                  />
+                </div>
+
+                <h3 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>Prime Developer Solution</h3>
+                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginBottom: "1rem" }}>
+                  Digital Engineering & Technical SEO Practice
+                </p>
+
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(2, 1fr)",
+                    gap: "0.5rem",
+                    fontSize: "0.825rem",
+                    fontWeight: 600,
+                  }}
+                >
+                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)" }}>
+                    ✓ 100% Bespoke Code
+                  </div>
+                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)" }}>
+                    ✓ Next.js SSR
+                  </div>
+                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)" }}>
+                    ✓ Schema.org JSON-LD
+                  </div>
+                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)" }}>
+                    ✓ Zero Database Overhead
+                  </div>
+                </div>
               </div>
             </div>
           </div>

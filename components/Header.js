@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/siteConfig";
+import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -22,15 +23,18 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.headerContainer}`}>
-        <Link href="/" className={styles.logoLink} onClick={closeMenu}>
-          <Image
-            src="/prime-developer-solution-logo.jpg"
-            alt={`${siteConfig.name} - Web Development & Technical SEO`}
-            width={180}
-            height={48}
-            className={styles.logoImage}
-            priority
-          />
+        {/* Brand Official Logo */}
+        <Link href="/" className={styles.logoLink} onClick={closeMenu} aria-label="Prime Developer Solution Homepage">
+          <div className={styles.logoWrapper}>
+            <Image
+              src="/prime-developer-solution-logo.jpg"
+              alt={`${siteConfig.name} Official Logo`}
+              width={160}
+              height={52}
+              className={styles.logoImage}
+              priority
+            />
+          </div>
         </Link>
 
         {/* Desktop Navigation */}
@@ -85,13 +89,15 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Desktop Header Actions */}
+        {/* Header Actions: Theme Toggle + CTA */}
         <div className={styles.headerActions}>
+          <ThemeToggle />
+
           <Link href="/contact" className="btn btn-primary btn-sm">
             Consult With Us
           </Link>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle Button */}
           <button
             type="button"
             className={styles.mobileToggle}
@@ -102,7 +108,7 @@ export default function Header() {
             {mobileMenuOpen ? (
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="6" y1="6" x2="6" y2="18"></line>
               </svg>
             ) : (
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -117,6 +123,13 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       <div className={mobileMenuOpen ? styles.mobileDrawerOpen : styles.mobileDrawer}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+          <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--text-muted)", textTransform: "uppercase" }}>
+            Theme
+          </span>
+          <ThemeToggle />
+        </div>
+
         <ul className={styles.mobileNavList}>
           {siteConfig.navLinks.map((item) => (
             <li key={item.label}>
@@ -144,6 +157,7 @@ export default function Header() {
                         border: "none",
                         padding: "0.5rem",
                         cursor: "pointer",
+                        color: "var(--text-heading)",
                       }}
                       aria-label="Toggle services submenu"
                     >

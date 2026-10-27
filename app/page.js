@@ -70,26 +70,45 @@ export default function HomePage() {
             </div>
           </div>
 
+          {/* Hero Brand & Architecture Console (Features Official Logo) */}
           <div className={styles.heroVisual}>
-            <div className={styles.heroImageContainer}>
-              <Image
-                src="/images/hero-main.jpg"
-                alt="Prime Developer Solution modern development workspace and high performance web architecture"
-                width={700}
-                height={500}
-                priority
-                className={styles.heroImg}
-              />
-              <div className={styles.heroBadgeFloat}>
-                <div className={styles.heroBadgeIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                  </svg>
+            <div className={styles.brandShowcaseCard}>
+              <div className={styles.brandLogoContainer}>
+                <Image
+                  src="/prime-developer-solution-logo.jpg"
+                  alt={`${siteConfig.name} Official Brand Logo`}
+                  width={280}
+                  height={200}
+                  priority
+                  className={styles.brandMainLogo}
+                />
+              </div>
+
+              {/* Live Technical Pillars */}
+              <div className={styles.techPillGrid}>
+                <div className={styles.techPill}>
+                  <span className={styles.techPillDot} />
+                  <span>Next.js 16 App Router</span>
                 </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--color-navy)" }}>Core Web Vitals</div>
-                  <div style={{ fontSize: "0.775rem", color: "#10B981", fontWeight: 600 }}>98+ Performance Rating</div>
+                <div className={styles.techPill}>
+                  <span className={styles.techPillDot} />
+                  <span>Server-Side Pre-Rendering</span>
                 </div>
+                <div className={styles.techPill}>
+                  <span className={styles.techPillDot} />
+                  <span>Schema.org JSON-LD</span>
+                </div>
+                <div className={styles.techPill}>
+                  <span className={styles.techPillDot} />
+                  <span>Automated 2-Way Email</span>
+                </div>
+              </div>
+
+              {/* Live Performance Audit */}
+              <div className={styles.techMetricsBanner}>
+                <div>⚡ 99/100 Core Vitals</div>
+                <div>⏱️ &lt; 0.9s LCP</div>
+                <div>🛡️ 100% Type-Safe</div>
               </div>
             </div>
           </div>

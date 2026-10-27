@@ -10,12 +10,14 @@
   --color-navy-deep: #0D1726;
   --color-white: #FFFFFF;
 
-  /* Surfaces & Backgrounds */
+  /* Surfaces & Backgrounds - Light Mode */
   --bg-primary: #FFFFFF;
+  --bg-header: rgba(255, 255, 255, 0.95);
   --bg-light-blue: #F2F8FF;
   --bg-light-neutral: #F7F9FC;
   --bg-card: #FFFFFF;
   --bg-hover: #EBF3FD;
+  --bg-input: #FFFFFF;
 
   /* Typography Colors */
   --text-heading: #172536;
@@ -78,6 +80,52 @@
   --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ==============================================================================
+   DARK MODE DESIGN SYSTEM TOKENS
+   ============================================================================== */
+[data-theme="dark"] {
+  --color-primary: #298DF8;
+  --color-primary-hover: #4CA0F9;
+  --color-cyan: #38C6F7;
+  --color-cyan-hover: #5FD1F8;
+
+  /* Surfaces & Backgrounds - Dark Mode */
+  --bg-primary: #090F1A;
+  --bg-header: rgba(9, 15, 26, 0.92);
+  --bg-light-blue: #0E1726;
+  --bg-light-neutral: #111D2E;
+  --bg-card: #121F33;
+  --bg-hover: #192C47;
+  --bg-input: #0E1726;
+
+  /* Typography Colors */
+  --text-heading: #F8FAFC;
+  --text-body: #94A3B8;
+  --text-muted: #64748B;
+  --text-light: #F8FAFC;
+  --text-on-primary: #FFFFFF;
+
+  /* Borders & Dividers */
+  --border-subtle: #1E2E47;
+  --border-medium: #2B4265;
+  --border-focus: #298DF8;
+
+  /* Gradients */
+  --gradient-subtle: linear-gradient(180deg, #0E1726 0%, #090F1A 100%);
+  --gradient-dark: linear-gradient(135deg, #121F33 0%, #090F1A 100%);
+
+  /* Feedback Colors in Dark Mode */
+  --color-success-bg: #064E3B;
+  --color-error-bg: #450A0A;
+  --color-warning-bg: #451A03;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+}
+
 /* Base Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -93,6 +141,7 @@ html {
   background-color: var(--bg-primary);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 body {
@@ -228,19 +277,19 @@ button, input, select, textarea {
   border-radius: var(--radius-full);
   background-color: var(--bg-light-blue);
   color: var(--color-primary);
-  border: 1px solid rgba(8, 120, 249, 0.2);
+  border: 1px solid rgba(8, 120, 249, 0.25);
   margin-bottom: var(--space-md);
 }
 
 .badge-cyan {
-  background-color: rgba(8, 184, 245, 0.1);
-  color: #0588B6;
-  border-color: rgba(8, 184, 245, 0.25);
+  background-color: rgba(8, 184, 245, 0.12);
+  color: var(--color-cyan);
+  border-color: rgba(8, 184, 245, 0.3);
 }
 
 .badge-navy {
-  background-color: var(--bg-light-neutral);
-  color: var(--color-navy);
+  background-color: var(--bg-card);
+  color: var(--text-heading);
   border-color: var(--border-medium);
 }
 
@@ -264,25 +313,25 @@ button, input, select, textarea {
 
 .btn-primary {
   background: var(--gradient-brand);
-  color: var(--color-white);
+  color: #FFFFFF !important;
   border: none;
-  box-shadow: 0 2px 4px rgba(8, 120, 249, 0.25);
+  box-shadow: 0 2px 4px rgba(8, 120, 249, 0.3);
 }
 
 .btn-primary:hover {
-  color: var(--color-white);
-  box-shadow: 0 4px 12px rgba(8, 120, 249, 0.35);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(8, 120, 249, 0.45);
   transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background-color: var(--color-white);
-  color: var(--color-navy);
+  background-color: var(--bg-card);
+  color: var(--text-heading);
   border: 1px solid var(--border-medium);
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-light-blue);
+  background-color: var(--bg-hover);
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
@@ -294,7 +343,7 @@ button, input, select, textarea {
 }
 
 .btn-outline:hover {
-  background-color: var(--bg-light-blue);
+  background-color: var(--bg-hover);
 }
 
 .btn-lg {
@@ -320,6 +369,13 @@ button, input, select, textarea {
 .card:hover {
   border-color: var(--border-medium);
   box-shadow: var(--shadow-md);
+}
+
+/* Form inputs */
+input, select, textarea {
+  background-color: var(--bg-input);
+  color: var(--text-heading);
+  border: 1px solid var(--border-medium);
 }
 
 /* Focus styles for accessibility */
