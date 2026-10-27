@@ -6,7 +6,6 @@ import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import {
   IconCheck,
-  IconX,
   IconArrowRight,
   IconShield,
   IconZap,
@@ -350,31 +349,79 @@ export default async function ServiceDetailPage({ params }) {
 
           {/* Common Problems Solved Section */}
           {service.commonProblemsSolved && service.commonProblemsSolved.length > 0 && (
-            <div className="section-bg-neutral" style={{ padding: "3rem", borderRadius: "var(--radius-xl)", marginBottom: "4rem" }}>
-              <div style={{ maxWidth: "700px", marginBottom: "2rem" }}>
+            <div className="section-bg-neutral" style={{ padding: "3.5rem 2.5rem", borderRadius: "var(--radius-xl)", marginBottom: "4rem", border: "1px solid var(--border-subtle)" }}>
+              <div style={{ maxWidth: "720px", marginBottom: "2.5rem" }}>
                 <span className="badge badge-navy">Challenges Resolved</span>
-                <h2>Common Problems Solved by This Service</h2>
+                <h2 style={{ fontSize: "1.85rem", marginBottom: "0.5rem" }}>Common Problems Solved by This Service</h2>
+                <p style={{ color: "var(--text-body)", fontSize: "0.95rem", lineHeight: 1.6, margin: 0 }}>
+                  We engineer durable solutions that eliminate these frequent technical roadblocks and revenue bottlenecks.
+                </p>
               </div>
-              <div className="grid-2">
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns:
+                    service.commonProblemsSolved.length === 4
+                      ? "repeat(auto-fit, minmax(320px, 1fr))"
+                      : "repeat(auto-fit, minmax(280px, 1fr))",
+                  gap: "1.5rem",
+                }}
+              >
                 {service.commonProblemsSolved.map((prob, idx) => (
                   <div
                     key={idx}
                     style={{
                       display: "flex",
-                      alignItems: "flex-start",
-                      gap: "0.75rem",
+                      flexDirection: "column",
                       backgroundColor: "var(--bg-card)",
-                      padding: "1.25rem",
-                      borderRadius: "var(--radius-md)",
+                      padding: "1.75rem",
+                      borderRadius: "var(--radius-lg)",
                       border: "1px solid var(--border-subtle)",
+                      borderTop: "3px solid var(--color-primary)",
+                      boxShadow: "var(--shadow-sm)",
+                      height: "100%",
                     }}
                   >
-                    <span style={{ color: "#EF4444", marginTop: "2px" }}>
-                      <IconX size={18} color="#EF4444" />
-                    </span>
-                    <span style={{ fontSize: "0.925rem", color: "var(--text-body)", lineHeight: 1.6, textAlign: "justify", textJustify: "inter-word" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        marginBottom: "1rem",
+                        paddingBottom: "0.75rem",
+                        borderBottom: "1px solid var(--border-subtle)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: "0.75rem",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.06em",
+                          color: "var(--color-primary)",
+                          backgroundColor: "var(--bg-light-blue)",
+                          padding: "0.25rem 0.6rem",
+                          borderRadius: "var(--radius-sm)",
+                          border: "1px solid var(--border-subtle)",
+                        }}
+                      >
+                        Challenge 0{idx + 1}
+                      </span>
+                      <IconShield size={16} color="var(--color-primary)" />
+                    </div>
+                    <p
+                      style={{
+                        fontSize: "0.95rem",
+                        color: "var(--text-heading)",
+                        lineHeight: 1.65,
+                        margin: 0,
+                        textAlign: "justify",
+                        textJustify: "inter-word",
+                        fontWeight: 500,
+                      }}
+                    >
                       {prob}
-                    </span>
+                    </p>
                   </div>
                 ))}
               </div>

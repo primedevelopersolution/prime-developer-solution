@@ -235,9 +235,9 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--color-success);
+  background-color: var(--color-cyan);
   flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 0 2px rgba(8, 184, 245, 0.25);
 }
 
 .metricsBar {

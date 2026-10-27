@@ -210,56 +210,56 @@ export default function HomePage() {
           <div className={styles.problemsGrid}>
             <div className={styles.problemCard}>
               <h4 className={styles.problemTitle}>
-                <IconAlertTriangle size={20} color="#EF4444" />
+                <IconAlertTriangle size={20} color="var(--color-primary)" />
                 <span>Sluggish Websites & Poor Mobile Usability</span>
               </h4>
               <p className={styles.problemDesc}>
                 Heavy templates and unoptimized plugins push load times above 5 seconds, causing mobile visitors to abandon your site before reading a single line.
               </p>
               <div className={styles.solutionText} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                <IconCheck size={16} color="var(--color-success)" />
+                <IconCheck size={16} color="var(--color-primary)" />
                 <span>Our Solution: Bespoke Next.js builds with code-splitting, WebP compression, and sub-1.2s LCP load speeds.</span>
               </div>
             </div>
 
             <div className={styles.problemCard}>
               <h4 className={styles.problemTitle}>
-                <IconAlertTriangle size={20} color="#EF4444" />
+                <IconAlertTriangle size={20} color="var(--color-primary)" />
                 <span>Pages Stuck as &quot;Discovered - Currently Not Indexed&quot;</span>
               </h4>
               <p className={styles.problemDesc}>
                 Googlebot fails to index important service pages due to client-side rendering delays, canonical conflicts, or missing sitemap directives.
               </p>
               <div className={styles.solutionText} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                <IconCheck size={16} color="var(--color-success)" />
+                <IconCheck size={16} color="var(--color-primary)" />
                 <span>Our Solution: Server-Side Pre-Rendering (SSR), clean canonical headers, and validated JSON-LD schema graphs.</span>
               </div>
             </div>
 
             <div className={styles.problemCard}>
               <h4 className={styles.problemTitle}>
-                <IconAlertTriangle size={20} color="#EF4444" />
+                <IconAlertTriangle size={20} color="var(--color-primary)" />
                 <span>Broken Form Submissions & Silent Lead Drops</span>
               </h4>
               <p className={styles.problemDesc}>
                 Contact forms stop delivering emails without notice due to unauthenticated mail servers, sending client leads into the void.
               </p>
               <div className={styles.solutionText} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                <IconCheck size={16} color="var(--color-success)" />
+                <IconCheck size={16} color="var(--color-primary)" />
                 <span>Our Solution: Server-side Nodemailer integration with automated 2-way verification, rate limiting, and spam traps.</span>
               </div>
             </div>
 
             <div className={styles.problemCard}>
               <h4 className={styles.problemTitle}>
-                <IconAlertTriangle size={20} color="#EF4444" />
+                <IconAlertTriangle size={20} color="var(--color-primary)" />
                 <span>Disastrous Website Migrations & Traffic Collapses</span>
               </h4>
               <p className={styles.problemDesc}>
                 Rebuilding a website often results in catastrophic 50%+ organic traffic drops because legacy URLs were not mapped with 301 redirects.
               </p>
               <div className={styles.solutionText} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                <IconCheck size={16} color="var(--color-success)" />
+                <IconCheck size={16} color="var(--color-primary)" />
                 <span>Our Solution: Systematic legacy crawl audits and permanent 301 redirect schedules that preserve domain authority.</span>
               </div>
             </div>
@@ -388,32 +388,32 @@ export default function HomePage() {
               <tbody>
                 <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
                   <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Page Load Speed & Mobile Vitals</td>
-                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>Sub-1.0s LCP, 98+ PageSpeed Score</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-primary)", fontWeight: 700 }}>Sub-1.0s LCP, 98+ PageSpeed Score</td>
                   <td style={{ padding: "1rem", color: "var(--text-muted)" }}>4.0s - 7.5s, heavy plugin bloat</td>
                 </tr>
                 <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
                   <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Google Search Engine Crawlability</td>
-                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>Pre-rendered semantic HTML & linked JSON-LD</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-primary)", fontWeight: 700 }}>Pre-rendered semantic HTML & linked JSON-LD</td>
                   <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Empty client shells, missing schema graphs</td>
                 </tr>
                 <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
                   <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Security & Attack Vulnerability</td>
-                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>Zero database attack surface, edge isolated</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-primary)", fontWeight: 700 }}>Zero database attack surface, edge isolated</td>
                   <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Frequent plugin exploits & SQL injections</td>
                 </tr>
                 <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
                   <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Code Ownership & Data Portability</td>
-                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>100% full GitHub repository ownership</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-primary)", fontWeight: 700 }}>100% full GitHub repository ownership</td>
                   <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Locked into monthly proprietary builder fees</td>
                 </tr>
                 <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
                   <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Lead Capture & Form Reliability</td>
-                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>Authenticated 2-way Nodemailer with spam traps</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-primary)", fontWeight: 700 }}>Authenticated 2-way Nodemailer with spam traps</td>
                   <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Unauthenticated PHP mailers landing in spam</td>
                 </tr>
                 <tr>
                   <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Traffic Spike Scalability</td>
-                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600, borderRadius: "0 0 var(--radius-md) var(--radius-md)" }}>Global Edge CDN absorbs 100k+ hits seamlessly</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-primary)", fontWeight: 700, borderRadius: "0 0 var(--radius-md) var(--radius-md)" }}>Global Edge CDN absorbs 100k+ hits seamlessly</td>
                   <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Database crashes & 503 gateway errors</td>
                 </tr>
               </tbody>
