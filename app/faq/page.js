@@ -1,7 +1,8 @@
 import Link from "next/link";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
+import { IconArrowRight } from "@/components/Icons";
 import { faqCategories } from "@/data/faqData";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -40,17 +41,13 @@ export default function FaqPage() {
     <>
       <JsonLd data={faqSchema} />
 
-      {/* Header Banner */}
-      <section className="section-sm section-bg-light">
-        <div className="container">
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className="badge">Knowledge & Answers</span>
-          <h1 style={{ marginBottom: "1rem" }}>Frequently Asked Questions</h1>
-          <p style={{ fontSize: "1.15rem", maxWidth: "800px", color: "var(--text-body)" }}>
-            Clear, honest answers to common technical, operational, and commercial questions about our web development and technical SEO services.
-          </p>
-        </div>
-      </section>
+      {/* Hero Header with Non-AI Tech Background */}
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge="Knowledge & Answers"
+        title="Frequently Asked Questions"
+        subtitle="Clear, honest answers to common technical, operational, and commercial questions about our web development and technical SEO services."
+      />
 
       {/* Categorized FAQs */}
       <section className="section">
@@ -86,8 +83,8 @@ export default function FaqPage() {
               We are always happy to discuss specific architectural details, timelines, or feasibility constraints for your business.
             </p>
             <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/contact" className="btn btn-primary btn-lg">
-                Contact Our Team →
+              <Link href="/contact" className="btn btn-primary btn-lg" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                Contact Our Team <IconArrowRight size={18} />
               </Link>
               <a
                 href={`mailto:${siteConfig.email}`}

@@ -1,4 +1,4 @@
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import { siteConfig } from "@/lib/siteConfig";
@@ -43,17 +43,13 @@ export default function ContactPage() {
     <>
       <JsonLd data={contactPageSchema} />
 
-      {/* Header Banner */}
-      <section className="section-sm section-bg-light">
-        <div className="container">
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className="badge">Direct Inquiries</span>
-          <h1 style={{ marginBottom: "1rem" }}>Start Your Project Consultation</h1>
-          <p style={{ fontSize: "1.15rem", maxWidth: "800px", color: "var(--text-body)" }}>
-            Discuss your technical requirements, website goals, or SEO challenges directly with our engineering team. We deliver transparent, actionable proposals.
-          </p>
-        </div>
-      </section>
+      {/* Hero Header with Non-AI Tech Background */}
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge="Direct Inquiries"
+        title="Start Your Project Consultation"
+        subtitle="Discuss your technical requirements, website goals, or SEO challenges directly with our engineering team. We deliver transparent, actionable proposals."
+      />
 
       {/* Contact Grid Section */}
       <section className="section">

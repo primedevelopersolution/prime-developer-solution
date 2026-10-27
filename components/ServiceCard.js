@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconArrowRight } from "./Icons";
 import styles from "./ServiceCard.module.css";
 
 function getServiceIcon(iconName) {
@@ -185,7 +186,7 @@ export default function ServiceCard({ service }) {
       )}
 
       <Link href={`/services/${service.slug}`} className={styles.link}>
-        Explore Capability <span>→</span>
+        Explore Capability <IconArrowRight size={14} />
       </Link>
     </div>
   );

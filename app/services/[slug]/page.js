@@ -1,9 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
+import {
+  IconCheck,
+  IconX,
+  IconArrowRight,
+  IconShield,
+  IconZap,
+} from "@/components/Icons";
 import { servicesData } from "@/data/servicesData";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -35,9 +42,9 @@ export async function generateMetadata({ params }) {
       url: `${siteConfig.url}/services/${service.slug}`,
       images: [
         {
-          url: service.image || "/images/hero-main.jpg",
-          width: 1200,
-          height: 630,
+          url: "/prime-developer-solution-logo.png",
+          width: 1024,
+          height: 1024,
           alt: service.title,
         },
       ],
@@ -74,7 +81,7 @@ export default async function ServiceDetailPage({ params }) {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: `${siteConfig.url}/prime-developer-solution-logo.jpg`,
+      logo: `${siteConfig.url}/prime-developer-solution-logo.png`,
     },
     areaServed: {
       "@type": "Country",
@@ -83,7 +90,7 @@ export default async function ServiceDetailPage({ params }) {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: service.category,
-      itemListElement: service.deliverables.map((item, idx) => ({
+      itemListElement: service.deliverables.map((item) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
@@ -111,20 +118,13 @@ export default async function ServiceDetailPage({ params }) {
       <JsonLd data={serviceSchema} />
       {faqSchema && <JsonLd data={faqSchema} />}
 
-      {/* Header Banner */}
-      <section className="section-sm section-bg-light">
-        <div className="container">
-          <Breadcrumbs items={breadcrumbItems} />
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
-            <span className="badge">{service.category}</span>
-            {service.badge && <span className="badge badge-cyan">{service.badge}</span>}
-          </div>
-          <h1 style={{ marginBottom: "1rem" }}>{service.title}</h1>
-          <p style={{ fontSize: "1.2rem", maxWidth: "800px", color: "var(--text-body)", lineHeight: 1.6 }}>
-            {service.shortDescription}
-          </p>
-        </div>
-      </section>
+      {/* Hero Header with Non-AI Tech Background */}
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge={service.category}
+        title={service.title}
+        subtitle={service.shortDescription}
+      />
 
       {/* Main Content Section */}
       <section className="section">
@@ -155,15 +155,8 @@ export default async function ServiceDetailPage({ params }) {
                         color: "var(--text-body)",
                       }}
                     >
-                      <span
-                        style={{
-                          color: "var(--color-primary)",
-                          fontWeight: "bold",
-                          fontSize: "1.1rem",
-                          lineHeight: 1,
-                        }}
-                      >
-                        ✓
+                      <span style={{ color: "var(--color-primary)", marginTop: "2px" }}>
+                        <IconCheck size={18} color="var(--color-primary)" />
                       </span>
                       <span>{item}</span>
                     </li>
@@ -195,60 +188,95 @@ export default async function ServiceDetailPage({ params }) {
               </div>
             </div>
 
-            {/* Right Column: Visual Card & Quick Action */}
+            {/* Right Column: Branded Architecture Card & Consultation */}
             <div>
               <div
                 style={{
+                  backgroundColor: "var(--bg-card)",
                   borderRadius: "var(--radius-xl)",
                   overflow: "hidden",
                   boxShadow: "var(--shadow-lg)",
                   border: "1px solid var(--border-subtle)",
+                  padding: "2rem",
                   marginBottom: "2rem",
+                  textAlign: "center",
                 }}
               >
-                <Image
-                  src={service.image || "/images/hero-main.jpg"}
-                  alt={`${service.title} - Prime Developer Solution`}
-                  width={600}
-                  height={400}
-                  style={{ width: "100%", height: "auto", display: "block" }}
-                />
-              </div>
+                <div
+                  style={{
+                    backgroundColor: "#FFFFFF",
+                    padding: "1.25rem",
+                    borderRadius: "var(--radius-lg)",
+                    border: "1px solid rgba(8, 120, 249, 0.2)",
+                    boxShadow: "0 4px 15px rgba(8, 120, 249, 0.1)",
+                    display: "inline-block",
+                    maxWidth: "240px",
+                    width: "100%",
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  <Image
+                    src="/prime-developer-solution-logo.png"
+                    alt={`${service.title} - Prime Developer Solution`}
+                    width={220}
+                    height={150}
+                    style={{ width: "100%", height: "auto", display: "block" }}
+                  />
+                </div>
 
-              {/* Business Value Highlight Card */}
-              <div
-                className="card"
-                style={{
-                  backgroundColor: "var(--bg-light-neutral)",
-                  borderLeft: "4px solid var(--color-primary)",
-                  marginBottom: "2rem",
-                }}
-              >
-                <h4 style={{ color: "var(--color-primary)", fontSize: "1.1rem", marginBottom: "0.5rem" }}>
-                  Expected Business Impact
-                </h4>
-                <p style={{ fontSize: "0.95rem", lineHeight: 1.6, color: "var(--color-navy)", margin: 0 }}>
-                  {service.businessBenefit}
-                </p>
-              </div>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "1.5rem",
+                    fontSize: "0.825rem",
+                    fontWeight: 600,
+                    color: "var(--text-heading)",
+                    paddingBottom: "1.25rem",
+                    borderBottom: "1px solid var(--border-subtle)",
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                    <IconZap size={16} color="var(--color-primary)" />
+                    <span>Sub-1.0s Speed</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                    <IconShield size={16} color="var(--color-primary)" />
+                    <span>Production Grade</span>
+                  </div>
+                </div>
 
-              {/* Direct Project Inquiry Card */}
-              <div className="card" style={{ textAlign: "center", padding: "2rem" }}>
-                <h4 style={{ marginBottom: "0.5rem" }}>Need This Service for Your Business?</h4>
-                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginBottom: "1.5rem" }}>
-                  Get in touch with our engineering team for an in-depth technical consultation and customized proposal.
-                </p>
+                {/* Business Value Highlight */}
+                <div
+                  style={{
+                    backgroundColor: "var(--bg-light-neutral)",
+                    borderLeft: "4px solid var(--color-primary)",
+                    padding: "1rem 1.25rem",
+                    borderRadius: "0 var(--radius-sm) var(--radius-sm) 0",
+                    textAlign: "left",
+                    marginBottom: "1.5rem",
+                  }}
+                >
+                  <div style={{ fontWeight: 700, fontSize: "0.775rem", textTransform: "uppercase", color: "var(--color-primary)", marginBottom: "0.25rem" }}>
+                    Expected Commercial Value
+                  </div>
+                  <p style={{ fontSize: "0.925rem", lineHeight: 1.6, color: "var(--color-navy)", margin: 0 }}>
+                    {service.businessBenefit}
+                  </p>
+                </div>
+
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
                   className="btn btn-primary"
-                  style={{ width: "100%", marginBottom: "0.75rem" }}
+                  style={{ width: "100%", marginBottom: "0.75rem", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}
                 >
-                  Request a Consultation →
+                  Request a Consultation <IconArrowRight size={16} />
                 </Link>
                 <a
                   href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
                   className="btn btn-secondary"
-                  style={{ width: "100%" }}
+                  style={{ width: "100%", display: "block" }}
                 >
                   Call: {siteConfig.phoneFormatted}
                 </a>
@@ -271,13 +299,15 @@ export default async function ServiceDetailPage({ params }) {
                       display: "flex",
                       alignItems: "flex-start",
                       gap: "0.75rem",
-                      backgroundColor: "var(--color-white)",
+                      backgroundColor: "var(--bg-card)",
                       padding: "1.25rem",
                       borderRadius: "var(--radius-md)",
                       border: "1px solid var(--border-subtle)",
                     }}
                   >
-                    <span style={{ color: "#EF4444", fontSize: "1.2rem", lineHeight: 1 }}>✕</span>
+                    <span style={{ color: "#EF4444", marginTop: "2px" }}>
+                      <IconX size={18} color="#EF4444" />
+                    </span>
                     <span style={{ fontSize: "0.925rem", color: "var(--text-body)", lineHeight: 1.55 }}>
                       {prob}
                     </span>
@@ -317,9 +347,9 @@ export default async function ServiceDetailPage({ params }) {
                   </p>
                   <Link
                     href={`/services/${rel.slug}`}
-                    style={{ fontWeight: 600, color: "var(--color-primary)", fontSize: "0.9rem" }}
+                    style={{ fontWeight: 600, color: "var(--color-primary)", fontSize: "0.9rem", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}
                   >
-                    Learn More →
+                    Learn More <IconArrowRight size={14} />
                   </Link>
                 </div>
               ))}

@@ -27,7 +27,7 @@ export default function Header() {
         <Link href="/" className={styles.logoLink} onClick={closeMenu} aria-label="Prime Developer Solution Homepage">
           <div className={styles.logoWrapper}>
             <Image
-              src="/prime-developer-solution-logo.jpg"
+              src="/logo-trimmed.png"
               alt={`${siteConfig.name} Official Logo`}
               width={160}
               height={52}

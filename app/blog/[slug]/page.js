@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
+import { IconArrowRight } from "@/components/Icons";
 import { blogData } from "@/data/blogData";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -37,9 +38,9 @@ export async function generateMetadata({ params }) {
       authors: [article.author],
       images: [
         {
-          url: article.image || "/images/hero-main.jpg",
-          width: 1200,
-          height: 630,
+          url: "/prime-developer-solution-logo.png",
+          width: 1024,
+          height: 1024,
           alt: article.title,
         },
       ],
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: article.title,
       description: article.summary,
-      images: [article.image || "/images/hero-main.jpg"],
+      images: ["/prime-developer-solution-logo.png"],
     },
   };
 }
@@ -72,7 +73,7 @@ export default async function BlogPostPage({ params }) {
     "@type": "BlogPosting",
     headline: article.title,
     description: article.summary,
-    image: `${siteConfig.url}${article.image || "/images/hero-main.jpg"}`,
+    image: `${siteConfig.url}/prime-developer-solution-logo.png`,
     datePublished: article.date,
     dateModified: article.date,
     author: {
@@ -86,7 +87,7 @@ export default async function BlogPostPage({ params }) {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/prime-developer-solution-logo.jpg`,
+        url: `${siteConfig.url}/prime-developer-solution-logo.png`,
       },
     },
     mainEntityOfPage: {
@@ -99,23 +100,14 @@ export default async function BlogPostPage({ params }) {
     <>
       <JsonLd data={articleSchema} />
 
-      {/* Header Banner */}
-      <section className="section-sm section-bg-light">
-        <div className="container" style={{ maxWidth: "860px" }}>
-          <Breadcrumbs items={breadcrumbItems} />
-          <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", marginBottom: "0.75rem" }}>
-            <span className="badge badge-cyan" style={{ marginBottom: 0 }}>{article.category}</span>
-            <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>• {article.readTime}</span>
-            <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>• Published on {article.date}</span>
-          </div>
-          <h1 style={{ fontSize: "2.4rem", lineHeight: 1.25, marginBottom: "1rem" }}>
-            {article.title}
-          </h1>
-          <div style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>
-            Written by <strong>{article.author}</strong>
-          </div>
-        </div>
-      </section>
+      {/* Hero Header with Non-AI Tech Background */}
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge={article.category}
+        badgeType="cyan"
+        title={article.title}
+        subtitle={`Published on ${article.date} • ${article.readTime} • Written by ${article.author}`}
+      />
 
       {/* Article Body */}
       <article className="section" style={{ paddingTop: "2.5rem" }}>
@@ -125,7 +117,7 @@ export default async function BlogPostPage({ params }) {
             style={{
               position: "relative",
               width: "100%",
-              height: "400px",
+              height: "380px",
               borderRadius: "var(--radius-xl)",
               overflow: "hidden",
               marginBottom: "2.5rem",
@@ -133,7 +125,7 @@ export default async function BlogPostPage({ params }) {
             }}
           >
             <Image
-              src={article.image || "/images/hero-main.jpg"}
+              src={article.image || "/images/service-business-web.jpg"}
               alt={article.title}
               fill
               priority
@@ -151,7 +143,7 @@ export default async function BlogPostPage({ params }) {
               borderRadius: "0 var(--radius-md) var(--radius-md) 0",
               fontSize: "1.05rem",
               lineHeight: 1.65,
-              color: "var(--color-navy)",
+              color: "var(--text-heading)",
               marginBottom: "2.5rem",
             }}
           >
@@ -251,8 +243,8 @@ export default async function BlogPostPage({ params }) {
               Prime Developer Solution provides end-to-end technical execution—including Next.js development, Core Web Vitals optimization, and Schema.org structured data deployment.
             </p>
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-              <Link href="/contact" className="btn btn-primary btn-sm">
-                Discuss Your Requirements →
+              <Link href="/contact" className="btn btn-primary btn-sm" style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+                Discuss Your Requirements <IconArrowRight size={14} />
               </Link>
               <Link href="/services" className="btn btn-secondary btn-sm">
                 Explore All Services

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
+import { IconCheck, IconArrowRight } from "@/components/Icons";
 import { portfolioData } from "@/data/portfolioData";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -29,7 +30,7 @@ export default function PortfolioPage() {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: `${siteConfig.url}/prime-developer-solution-logo.jpg`,
+      logo: `${siteConfig.url}/prime-developer-solution-logo.png`,
     },
   };
 
@@ -37,23 +38,19 @@ export default function PortfolioPage() {
     <>
       <JsonLd data={portfolioSchema} />
 
-      {/* Header Banner */}
-      <section className="section-sm section-bg-light">
-        <div className="container">
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className="badge">Production Blueprints</span>
-          <h1 style={{ marginBottom: "1rem" }}>Work Capabilities & Architecture Case Studies</h1>
-          <p style={{ fontSize: "1.15rem", maxWidth: "800px", color: "var(--text-body)" }}>
-            A technical showcase of our full-stack web applications, headless e-commerce architectures, and technical SEO implementations.
-          </p>
-        </div>
-      </section>
+      {/* Hero Header with Non-AI Tech Background */}
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge="Production Blueprints"
+        title="Work Capabilities & Architecture Case Studies"
+        subtitle="A technical showcase of our full-stack web applications, headless e-commerce architectures, and technical SEO implementations."
+      />
 
       {/* Projects Showcase */}
       <section className="section">
         <div className="container">
           <div style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
-            {portfolioData.map((project, idx) => (
+            {portfolioData.map((project) => (
               <div
                 key={project.slug}
                 className="card"
@@ -95,7 +92,7 @@ export default function PortfolioPage() {
                       }}
                     >
                       <div style={{ fontSize: "0.725rem", color: "var(--text-muted)", textTransform: "uppercase" }}>Architecture</div>
-                      <div style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--color-navy)" }}>
+                      <div style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--text-heading)" }}>
                         {project.metrics.architecture}
                       </div>
                     </div>
@@ -107,20 +104,20 @@ export default function PortfolioPage() {
                 </p>
 
                 <div className="grid-2" style={{ marginBottom: "1.75rem", gap: "1.5rem" }}>
-                  <div style={{ backgroundColor: "#FEF2F2", padding: "1.25rem", borderRadius: "var(--radius-md)", border: "1px solid #FECACA" }}>
-                    <h4 style={{ color: "#991B1B", fontSize: "0.95rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.4rem" }}>
+                  <div style={{ backgroundColor: "var(--color-error-bg)", padding: "1.25rem", borderRadius: "var(--radius-md)", border: "1px solid rgba(239, 68, 68, 0.3)" }}>
+                    <h4 style={{ color: "#EF4444", fontSize: "0.95rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.4rem" }}>
                       The Engineering Challenge
                     </h4>
-                    <p style={{ fontSize: "0.9rem", color: "#450A0A", margin: 0, lineHeight: 1.55 }}>
+                    <p style={{ fontSize: "0.9rem", color: "var(--text-body)", margin: 0, lineHeight: 1.55 }}>
                       {project.challenge}
                     </p>
                   </div>
 
-                  <div style={{ backgroundColor: "#F0FDF4", padding: "1.25rem", borderRadius: "var(--radius-md)", border: "1px solid #BBF7D0" }}>
-                    <h4 style={{ color: "#166534", fontSize: "0.95rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.4rem" }}>
+                  <div style={{ backgroundColor: "var(--color-success-bg)", padding: "1.25rem", borderRadius: "var(--radius-md)", border: "1px solid rgba(16, 185, 129, 0.3)" }}>
+                    <h4 style={{ color: "var(--color-success)", fontSize: "0.95rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.4rem" }}>
                       The Implemented Solution
                     </h4>
-                    <p style={{ fontSize: "0.9rem", color: "#052E16", margin: 0, lineHeight: 1.55 }}>
+                    <p style={{ fontSize: "0.9rem", color: "var(--text-body)", margin: 0, lineHeight: 1.55 }}>
                       {project.solution}
                     </p>
                   </div>
@@ -131,10 +128,10 @@ export default function PortfolioPage() {
                   <h4 style={{ fontSize: "1rem", marginBottom: "0.75rem", color: "var(--text-heading)" }}>
                     Key Architectural Outcomes:
                   </h4>
-                  <ul style={{ listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "0.5rem" }}>
+                  <ul style={{ listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "0.6rem" }}>
                     {project.results.map((res, rIdx) => (
                       <li key={rIdx} style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: "var(--text-body)" }}>
-                        <span style={{ color: "#10B981", fontWeight: "bold" }}>✓</span>
+                        <IconCheck size={16} color="var(--color-success)" />
                         <span>{res}</span>
                       </li>
                     ))}
@@ -152,7 +149,7 @@ export default function PortfolioPage() {
                         key={tIdx}
                         style={{
                           backgroundColor: "var(--bg-light-blue)",
-                          color: "var(--color-navy)",
+                          color: "var(--text-heading)",
                           fontSize: "0.775rem",
                           fontWeight: 600,
                           padding: "0.25rem 0.65rem",
@@ -165,8 +162,8 @@ export default function PortfolioPage() {
                     ))}
                   </div>
 
-                  <Link href="/contact" className="btn btn-primary btn-sm">
-                    Discuss a Similar Project →
+                  <Link href="/contact" className="btn btn-primary btn-sm" style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+                    Discuss a Similar Project <IconArrowRight size={14} />
                   </Link>
                 </div>
               </div>
@@ -182,8 +179,8 @@ export default function PortfolioPage() {
           <p style={{ color: "var(--text-body)", marginBottom: "1.5rem" }}>
             We work closely with leadership teams to design and build scalable, secure web architectures tailored to your exact industry.
           </p>
-          <Link href="/contact" className="btn btn-primary btn-lg">
-            Request an Architecture Consultation →
+          <Link href="/contact" className="btn btn-primary btn-lg" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+            Request an Architecture Consultation <IconArrowRight size={18} />
           </Link>
         </div>
       </section>

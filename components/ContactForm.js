@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { servicesData } from "@/data/servicesData";
+import { IconArrowRight } from "./Icons";
 import styles from "./ContactForm.module.css";
 
 export default function ContactForm({ initialService = "" }) {
@@ -272,7 +273,9 @@ export default function ContactForm({ initialService = "" }) {
               {loading ? (
                 <span>Sending Enquiry...</span>
               ) : (
-                <span>Submit Project Enquiry →</span>
+                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+                  Submit Project Enquiry <IconArrowRight size={16} />
+                </span>
               )}
             </button>
           </div>

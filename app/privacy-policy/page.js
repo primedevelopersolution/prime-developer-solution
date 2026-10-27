@@ -1,4 +1,4 @@
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = {
@@ -17,26 +17,25 @@ export default function PrivacyPolicyPage() {
 
   return (
     <>
-      <section className="section-sm section-bg-light">
-        <div className="container" style={{ maxWidth: "860px" }}>
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className="badge">Legal & Privacy</span>
-          <h1 style={{ marginBottom: "0.5rem" }}>Privacy Policy</h1>
-          <p style={{ color: "var(--text-muted)" }}>Last updated: October 2026</p>
-        </div>
-      </section>
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge="Legal & Privacy"
+        badgeType="navy"
+        title="Privacy Policy"
+        subtitle="Last updated: October 2026 • Details our data collection, security, and contact processing protocols."
+      />
 
       <div className="section">
         <div className="container" style={{ maxWidth: "860px", lineHeight: 1.75, fontSize: "1rem" }}>
           <div
             style={{
-              backgroundColor: "#FFFBEB",
-              border: "1px solid #FDE68A",
+              backgroundColor: "var(--bg-light-blue)",
+              border: "1px solid var(--border-medium)",
               padding: "1rem 1.25rem",
               borderRadius: "var(--radius-md)",
               marginBottom: "2rem",
               fontSize: "0.875rem",
-              color: "#92400E",
+              color: "var(--text-heading)",
             }}
           >
             <strong>Note for Website Administration:</strong> This privacy policy is tailored to the exact features of this web application (contact form data, email routing, and hosting logs). Please review and adjust any jurisdictional specifics prior to official launch.

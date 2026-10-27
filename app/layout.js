@@ -42,7 +42,7 @@ export const metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "/prime-developer-solution-logo.jpg",
+        url: "/prime-developer-solution-logo.png",
         width: 1024,
         height: 1024,
         alt: `${siteConfig.name} - Web Engineering & Technical SEO`,
@@ -55,7 +55,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Prime Developer Solution | Web Development & Technical SEO",
     description: siteConfig.description,
-    images: ["/prime-developer-solution-logo.jpg"],
+    images: ["/prime-developer-solution-logo.png"],
   },
   robots: {
     index: true,
@@ -97,7 +97,7 @@ export default function RootLayout({ children }) {
         logo: {
           "@type": "ImageObject",
           "@id": `${siteConfig.url}/#logo`,
-          url: `${siteConfig.url}/prime-developer-solution-logo.jpg`,
+          url: `${siteConfig.url}/prime-developer-solution-logo.png`,
           caption: siteConfig.name,
         },
         image: {

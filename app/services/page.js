@@ -1,7 +1,8 @@
 import Link from "next/link";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import ServiceCard from "@/components/ServiceCard";
 import JsonLd from "@/components/JsonLd";
+import { IconArrowRight } from "@/components/Icons";
 import { servicesData } from "@/data/servicesData";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -67,17 +68,13 @@ export default function ServicesPage() {
     <>
       <JsonLd data={serviceListSchema} />
 
-      {/* Header Banner */}
-      <section className="section-sm section-bg-light">
-        <div className="container">
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className="badge">Service Directory</span>
-          <h1 style={{ marginBottom: "1rem" }}>Comprehensive Web Development & Technical SEO Services</h1>
-          <p style={{ fontSize: "1.15rem", maxWidth: "800px", color: "var(--text-body)" }}>
-            Discover our 18 specialized service offerings. Every solution is delivered with clean architecture, sub-second performance, and verified technical SEO best practices.
-          </p>
-        </div>
-      </section>
+      {/* Hero Header Banner with Non-AI Tech Background */}
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge="Service Directory"
+        title="Comprehensive Web Development & Technical SEO Services"
+        subtitle="Discover our 18 specialized service offerings. Every solution is delivered with clean architecture, sub-second performance, and verified technical SEO best practices."
+      />
 
       {/* Categorized Services Directory */}
       <section className="section">
@@ -114,8 +111,8 @@ export default function ServicesPage() {
             Many client projects require a combination of custom frontend development, specialized backend APIs, and tailored technical SEO. We are happy to review your exact requirements and provide a custom proposal.
           </p>
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/contact" className="btn btn-primary btn-lg">
-              Discuss Your Project Requirements →
+            <Link href="/contact" className="btn btn-primary btn-lg" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+              Discuss Your Project Requirements <IconArrowRight size={18} />
             </Link>
             <a
               href={`mailto:${siteConfig.email}`}

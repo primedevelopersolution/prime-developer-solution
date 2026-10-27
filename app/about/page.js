@@ -1,7 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
+import {
+  IconFactory,
+  IconShoppingBag,
+  IconBriefcase,
+  IconCheck,
+  IconArrowRight,
+} from "@/components/Icons";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = {
@@ -29,7 +36,7 @@ export default function AboutPage() {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: `${siteConfig.url}/prime-developer-solution-logo.jpg`,
+      logo: `${siteConfig.url}/prime-developer-solution-logo.png`,
     },
   };
 
@@ -37,17 +44,14 @@ export default function AboutPage() {
     <>
       <JsonLd data={aboutPageSchema} />
 
-      {/* Page Header Banner */}
-      <section className="section-sm section-bg-light">
-        <div className="container">
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className="badge badge-navy">About Prime Developer Solution</span>
-          <h1 style={{ marginBottom: "1rem" }}>Engineering High-Performance Web Solutions for Growing Businesses</h1>
-          <p style={{ fontSize: "1.15rem", maxWidth: "800px", color: "var(--text-body)" }}>
-            We are a digital engineering and technical SEO agency dedicated to building robust, accessible, and fast web applications that solve real business challenges.
-          </p>
-        </div>
-      </section>
+      {/* Page Header Banner with Non-AI Tech Background */}
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge="About Prime Developer Solution"
+        badgeType="navy"
+        title="Engineering High-Performance Web Solutions for Growing Businesses"
+        subtitle="We are a digital engineering and technical SEO agency dedicated to building robust, accessible, and fast web applications that solve real business challenges."
+      />
 
       {/* Core Mission & Story */}
       <section className="section">
@@ -93,7 +97,7 @@ export default function AboutPage() {
                   }}
                 >
                   <Image
-                    src="/prime-developer-solution-logo.jpg"
+                    src="/prime-developer-solution-logo.png"
                     alt="Prime Developer Solution Official Brand Logo"
                     width={260}
                     height={180}
@@ -102,7 +106,7 @@ export default function AboutPage() {
                 </div>
 
                 <h3 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>Prime Developer Solution</h3>
-                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginBottom: "1rem" }}>
+                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginBottom: "1.25rem" }}>
                   Digital Engineering & Technical SEO Practice
                 </p>
 
@@ -110,22 +114,26 @@ export default function AboutPage() {
                   style={{
                     display: "grid",
                     gridTemplateColumns: "repeat(2, 1fr)",
-                    gap: "0.5rem",
+                    gap: "0.65rem",
                     fontSize: "0.825rem",
                     fontWeight: 600,
                   }}
                 >
-                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)" }}>
-                    ✓ 100% Bespoke Code
+                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                    <IconCheck size={16} color="var(--color-primary)" />
+                    <span>100% Bespoke Code</span>
                   </div>
-                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)" }}>
-                    ✓ Next.js SSR
+                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                    <IconCheck size={16} color="var(--color-primary)" />
+                    <span>Next.js SSR</span>
                   </div>
-                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)" }}>
-                    ✓ Schema.org JSON-LD
+                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                    <IconCheck size={16} color="var(--color-primary)" />
+                    <span>Schema.org JSON-LD</span>
                   </div>
-                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)" }}>
-                    ✓ Zero Database Overhead
+                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                    <IconCheck size={16} color="var(--color-primary)" />
+                    <span>Zero Database Risk</span>
                   </div>
                 </div>
               </div>
@@ -144,7 +152,9 @@ export default function AboutPage() {
 
             <div className="grid-3">
               <div className="card">
-                <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🏭</div>
+                <div style={{ color: "var(--color-primary)", marginBottom: "0.75rem" }}>
+                  <IconFactory size={32} />
+                </div>
                 <h3>Industrial & B2B Manufacturers</h3>
                 <p>
                   Companies that require clear product specification catalogs, interactive sizing tools (such as CFM calculators), and frictionless lead generation funnels for facility managers and commercial buyers.
@@ -152,7 +162,9 @@ export default function AboutPage() {
               </div>
 
               <div className="card">
-                <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🛍️</div>
+                <div style={{ color: "var(--color-primary)", marginBottom: "0.75rem" }}>
+                  <IconShoppingBag size={32} />
+                </div>
                 <h3>E-Commerce & Retail Brands</h3>
                 <p>
                   Merchants seeking to escape sluggish template platforms through custom headless storefronts that offer sub-second page transitions, instant filtering, and higher mobile checkout conversions.
@@ -160,7 +172,9 @@ export default function AboutPage() {
               </div>
 
               <div className="card">
-                <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>💼</div>
+                <div style={{ color: "var(--color-primary)", marginBottom: "0.75rem" }}>
+                  <IconBriefcase size={32} />
+                </div>
                 <h3>Professional Service Firms</h3>
                 <p>
                   Consultants, legal practices, engineering firms, and medical practices that need an authoritative digital presence that projects credibility and ranks in competitive local and regional searches.
@@ -229,8 +243,8 @@ export default function AboutPage() {
               Whether you need a new corporate website, a complete technical SEO overhaul, or a custom web application, we are ready to assist.
             </p>
             <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/contact" className="btn btn-primary btn-lg">
-                Schedule a Consultation →
+              <Link href="/contact" className="btn btn-primary btn-lg" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                Schedule a Consultation <IconArrowRight size={18} />
               </Link>
               <Link href="/services" className="btn btn-secondary btn-lg">
                 Browse Our Services

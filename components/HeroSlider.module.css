@@ -1,0 +1,291 @@
+.sliderContainer {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+}
+
+.slideWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1), visibility 700ms ease;
+  display: flex;
+  align-items: center;
+}
+
+.slideActive {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Authentic Tech Background with Architectural Grid Overlay (Non-AI Generated) */
+.slideBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.bgSlide1 {
+  background: radial-gradient(circle at 85% 20%, rgba(8, 184, 245, 0.18) 0%, transparent 45%),
+              radial-gradient(circle at 15% 80%, rgba(8, 120, 249, 0.2) 0%, transparent 50%),
+              linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-light-blue) 100%);
+}
+
+.bgSlide2 {
+  background: radial-gradient(circle at 20% 30%, rgba(8, 120, 249, 0.22) 0%, transparent 45%),
+              radial-gradient(circle at 80% 70%, rgba(8, 184, 245, 0.15) 0%, transparent 50%),
+              linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-light-neutral) 100%);
+}
+
+.bgSlide3 {
+  background: radial-gradient(circle at 50% 10%, rgba(8, 184, 245, 0.2) 0%, transparent 50%),
+              radial-gradient(circle at 75% 85%, rgba(8, 120, 249, 0.18) 0%, transparent 45%),
+              linear-gradient(135deg, var(--bg-light-neutral) 0%, var(--bg-primary) 100%);
+}
+
+.gridOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.slideContentWrapper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
+}
+
+.slideGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+.slideTextCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.slideHeading {
+  font-size: 3.125rem;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+  color: var(--text-heading);
+}
+
+.gradientHighlight {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slideSubtitle {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin-bottom: 2rem;
+  max-width: 580px;
+}
+
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+/* Interactive Brand Console Card */
+.brandCard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.logoBox {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(8, 120, 249, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(8, 120, 249, 0.15);
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 290px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logoImg {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+  display: block;
+}
+
+.badgeRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.badgeItem {
+  background-color: var(--bg-light-blue);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.liveIndicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+
+.metricsBar {
+  width: 100%;
+  background: var(--gradient-brand);
+  color: #FFFFFF;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.metricsItem {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Slider Navigation Controls */
+.controlsWrapper {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.navArrowBtn {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  color: var(--text-heading);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.navArrowBtn:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.indicatorsList {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.indicatorDot {
+  width: 28px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--border-medium);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.indicatorActive {
+  background-color: var(--color-primary);
+  width: 44px;
+}
+
+@media (max-width: 1024px) {
+  .slideHeading { font-size: 2.5rem; }
+  .slideGrid { grid-template-columns: 1fr; gap: var(--space-2xl); }
+  .sliderContainer { min-height: auto; }
+  .slideWrapper { min-height: auto; }
+  .slide { position: relative; }
+  .controlsWrapper { position: static; padding: 1.5rem 0; }
+}
+
+@media (max-width: 640px) {
+  .slideHeading { font-size: 2rem; }
+  .ctaGroup { flex-direction: column; width: 100%; }
+  .ctaGroup .btn { width: 100%; }
+  .badgeRow { grid-template-columns: 1fr; }
+}

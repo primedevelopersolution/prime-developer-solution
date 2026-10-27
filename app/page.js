@@ -1,10 +1,19 @@
 import Link from "next/link";
-import Image from "next/image";
 import { siteConfig } from "@/lib/siteConfig";
 import { servicesData } from "@/data/servicesData";
 import { faqCategories } from "@/data/faqData";
 import ServiceCard from "@/components/ServiceCard";
 import FaqAccordion from "@/components/FaqAccordion";
+import HeroSlider from "@/components/HeroSlider";
+import {
+  IconAlertTriangle,
+  IconCheck,
+  IconZap,
+  IconSearch,
+  IconCloud,
+  IconShield,
+  IconArrowRight,
+} from "@/components/Icons";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -23,97 +32,8 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Hero Section */}
-      <section className={styles.hero}>
-        <div className={`container ${styles.heroGrid}`}>
-          <div className={styles.heroContent}>
-            <span className="badge">
-              Full-Stack Engineering & Technical SEO
-            </span>
-            <h1 className={styles.heroHeading}>
-              We Build Fast, High-Converting Websites That{" "}
-              <span className={styles.heroHighlight}>Rank on Google</span>
-            </h1>
-            <p className={styles.heroSubtitle}>
-              Prime Developer Solution designs and deploys corporate-grade web applications using Next.js, React, and Node.js. No slow templates, no plugin bloat—just sub-second speed, clean technical SEO, and reliable cloud infrastructure.
-            </p>
-            <div className={styles.heroCtaGroup}>
-              <Link href="/contact" className="btn btn-primary btn-lg">
-                Discuss Your Project →
-              </Link>
-              <Link href="/services" className="btn btn-secondary btn-lg">
-                Explore All Services
-              </Link>
-            </div>
-            <div className={styles.trustPoints}>
-              <div className={styles.trustItem}>
-                <svg className={styles.trustIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                </svg>
-                <span>Sub-Second Page Loads</span>
-              </div>
-              <div className={styles.trustItem}>
-                <svg className={styles.trustIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                </svg>
-                <span>Zero Database Bloat</span>
-              </div>
-              <div className={styles.trustItem}>
-                <svg className={styles.trustIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                </svg>
-                <span>Schema & Technical SEO Built-In</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Hero Brand & Architecture Console (Features Official Logo) */}
-          <div className={styles.heroVisual}>
-            <div className={styles.brandShowcaseCard}>
-              <div className={styles.brandLogoContainer}>
-                <Image
-                  src="/prime-developer-solution-logo.jpg"
-                  alt={`${siteConfig.name} Official Brand Logo`}
-                  width={280}
-                  height={200}
-                  priority
-                  className={styles.brandMainLogo}
-                />
-              </div>
-
-              {/* Live Technical Pillars */}
-              <div className={styles.techPillGrid}>
-                <div className={styles.techPill}>
-                  <span className={styles.techPillDot} />
-                  <span>Next.js 16 App Router</span>
-                </div>
-                <div className={styles.techPill}>
-                  <span className={styles.techPillDot} />
-                  <span>Server-Side Pre-Rendering</span>
-                </div>
-                <div className={styles.techPill}>
-                  <span className={styles.techPillDot} />
-                  <span>Schema.org JSON-LD</span>
-                </div>
-                <div className={styles.techPill}>
-                  <span className={styles.techPillDot} />
-                  <span>Automated 2-Way Email</span>
-                </div>
-              </div>
-
-              {/* Live Performance Audit */}
-              <div className={styles.techMetricsBanner}>
-                <div>⚡ 99/100 Core Vitals</div>
-                <div>⏱️ &lt; 0.9s LCP</div>
-                <div>🛡️ 100% Type-Safe</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Interactive Hero Slider with Authentic Background & Official Brand Logo */}
+      <HeroSlider />
 
       {/* 2. How We Help Businesses (Value Proposition) */}
       <section className="section section-bg-light">
@@ -141,10 +61,7 @@ export default function HomePage() {
 
             <div className={styles.valueCard}>
               <div className={styles.valueIcon}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
+                <IconSearch size={24} color="var(--color-primary)" />
               </div>
               <h3>Deep Technical SEO Foundations</h3>
               <p>
@@ -154,12 +71,7 @@ export default function HomePage() {
 
             <div className={styles.valueCard}>
               <div className={styles.valueIcon}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                </svg>
+                <IconShield size={24} color="var(--color-primary)" />
               </div>
               <h3>Rock-Solid Cloud Infrastructure</h3>
               <p>
@@ -188,8 +100,8 @@ export default function HomePage() {
           </div>
 
           <div style={{ textAlign: "center" }}>
-            <Link href="/services" className="btn btn-secondary btn-lg">
-              View All 18 Specialized Services →
+            <Link href="/services" className="btn btn-secondary btn-lg" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+              View All 18 Specialized Services <IconArrowRight size={18} />
             </Link>
           </div>
         </div>
@@ -209,49 +121,57 @@ export default function HomePage() {
           <div className={styles.problemsGrid}>
             <div className={styles.problemCard}>
               <h4 className={styles.problemTitle}>
-                <span>⚠️</span> Sluggish Websites & Poor Mobile Usability
+                <IconAlertTriangle size={20} color="#EF4444" />
+                <span>Sluggish Websites & Poor Mobile Usability</span>
               </h4>
               <p className={styles.problemDesc}>
                 Heavy templates and unoptimized plugins push load times above 5 seconds, causing mobile visitors to abandon your site before reading a single line.
               </p>
-              <div className={styles.solutionText}>
-                ✓ Our Solution: Bespoke Next.js builds with code-splitting, WebP compression, and sub-1.2s LCP load speeds.
+              <div className={styles.solutionText} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                <IconCheck size={16} color="var(--color-success)" />
+                <span>Our Solution: Bespoke Next.js builds with code-splitting, WebP compression, and sub-1.2s LCP load speeds.</span>
               </div>
             </div>
 
             <div className={styles.problemCard}>
               <h4 className={styles.problemTitle}>
-                <span>⚠️</span> Pages Stuck as &quot;Discovered - Currently Not Indexed&quot;
+                <IconAlertTriangle size={20} color="#EF4444" />
+                <span>Pages Stuck as &quot;Discovered - Currently Not Indexed&quot;</span>
               </h4>
               <p className={styles.problemDesc}>
                 Googlebot fails to index important service pages due to client-side rendering delays, canonical conflicts, or missing sitemap directives.
               </p>
-              <div className={styles.solutionText}>
-                ✓ Our Solution: Server-Side Pre-Rendering (SSR), clean canonical headers, and validated JSON-LD schema graphs.
+              <div className={styles.solutionText} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                <IconCheck size={16} color="var(--color-success)" />
+                <span>Our Solution: Server-Side Pre-Rendering (SSR), clean canonical headers, and validated JSON-LD schema graphs.</span>
               </div>
             </div>
 
             <div className={styles.problemCard}>
               <h4 className={styles.problemTitle}>
-                <span>⚠️</span> Broken Form Submissions & Silent Lead Drops
+                <IconAlertTriangle size={20} color="#EF4444" />
+                <span>Broken Form Submissions & Silent Lead Drops</span>
               </h4>
               <p className={styles.problemDesc}>
                 Contact forms stop delivering emails without notice due to unauthenticated mail servers, sending client leads into the void.
               </p>
-              <div className={styles.solutionText}>
-                ✓ Our Solution: Server-side Nodemailer integration with automated 2-way verification, rate limiting, and spam traps.
+              <div className={styles.solutionText} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                <IconCheck size={16} color="var(--color-success)" />
+                <span>Our Solution: Server-side Nodemailer integration with automated 2-way verification, rate limiting, and spam traps.</span>
               </div>
             </div>
 
             <div className={styles.problemCard}>
               <h4 className={styles.problemTitle}>
-                <span>⚠️</span> Disastrous Website Migrations & Traffic Collapses
+                <IconAlertTriangle size={20} color="#EF4444" />
+                <span>Disastrous Website Migrations & Traffic Collapses</span>
               </h4>
               <p className={styles.problemDesc}>
                 Rebuilding a website often results in catastrophic 50%+ organic traffic drops because legacy URLs were not mapped with 301 redirects.
               </p>
-              <div className={styles.solutionText}>
-                ✓ Our Solution: Systematic legacy crawl audits and permanent 301 redirect schedules that preserve domain authority.
+              <div className={styles.solutionText} style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                <IconCheck size={16} color="var(--color-success)" />
+                <span>Our Solution: Systematic legacy crawl audits and permanent 301 redirect schedules that preserve domain authority.</span>
               </div>
             </div>
           </div>
@@ -318,7 +238,9 @@ export default function HomePage() {
 
           <div className="grid-4">
             <div className="card" style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>⚡</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "0.75rem" }}>
+                <IconZap size={32} color="var(--color-primary)" />
+              </div>
               <h4 style={{ marginBottom: "0.35rem" }}>Next.js & React</h4>
               <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
                 Hybrid SSR and static pre-rendering for instant page loads and crawler indexation.
@@ -326,7 +248,9 @@ export default function HomePage() {
             </div>
 
             <div className="card" style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🔍</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "0.75rem" }}>
+                <IconSearch size={32} color="var(--color-primary)" />
+              </div>
               <h4 style={{ marginBottom: "0.35rem" }}>Technical SEO</h4>
               <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
                 Schema.org JSON-LD, XML sitemaps, robots hygiene, and canonical tag enforcement.
@@ -334,7 +258,9 @@ export default function HomePage() {
             </div>
 
             <div className="card" style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>☁️</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "0.75rem" }}>
+                <IconCloud size={32} color="var(--color-primary)" />
+              </div>
               <h4 style={{ marginBottom: "0.35rem" }}>Vercel & Cloud</h4>
               <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
                 Global edge CDN routing, automated atomic deploys, and serverless API execution.
@@ -342,7 +268,9 @@ export default function HomePage() {
             </div>
 
             <div className="card" style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🛡️</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "0.75rem" }}>
+                <IconShield size={32} color="var(--color-primary)" />
+              </div>
               <h4 style={{ marginBottom: "0.35rem" }}>Linux VPS & Nginx</h4>
               <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
                 Reverse proxy routing, automated SSL certificates, and PM2 process resilience.
@@ -366,8 +294,8 @@ export default function HomePage() {
           <FaqAccordion items={homeFaqs} />
 
           <div style={{ textAlign: "center", marginTop: "2rem" }}>
-            <Link href="/faq" style={{ fontWeight: 600, color: "var(--color-primary)" }}>
-              Have more questions? Read our full FAQ guide →
+            <Link href="/faq" style={{ fontWeight: 600, color: "var(--color-primary)", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+              Have more questions? Read our full FAQ guide <IconArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -384,8 +312,8 @@ export default function HomePage() {
               </p>
             </div>
             <div className={styles.ctaBannerActions}>
-              <Link href="/contact" className="btn btn-primary btn-lg">
-                Get a Free Consultation →
+              <Link href="/contact" className="btn btn-primary btn-lg" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                Get a Free Consultation <IconArrowRight size={18} />
               </Link>
               <a
                 href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}

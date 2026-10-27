@@ -1,4 +1,4 @@
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = {
@@ -17,14 +17,13 @@ export default function DisclaimerPage() {
 
   return (
     <>
-      <section className="section-sm section-bg-light">
-        <div className="container" style={{ maxWidth: "860px" }}>
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className="badge">Notice</span>
-          <h1 style={{ marginBottom: "0.5rem" }}>Website & Business Disclaimer</h1>
-          <p style={{ color: "var(--text-muted)" }}>Last updated: October 2026</p>
-        </div>
-      </section>
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge="Notice"
+        badgeType="navy"
+        title="Website & Business Disclaimer"
+        subtitle="Last updated: October 2026 • Performance metrics and search engine algorithmic boundaries."
+      />
 
       <div className="section">
         <div className="container" style={{ maxWidth: "860px", lineHeight: 1.75, fontSize: "1rem" }}>

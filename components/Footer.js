@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/siteConfig";
+import { IconArrowRight } from "./Icons";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -13,10 +14,10 @@ export default function Footer() {
         <div className={styles.brandCol}>
           <Link href="/" aria-label="Prime Developer Solution Homepage">
             <Image
-              src="/prime-developer-solution-logo.jpg"
+              src="/logo-trimmed.png"
               alt={`${siteConfig.name} Logo`}
               width={160}
-              height={44}
+              height={48}
               className={styles.footerLogo}
             />
           </Link>
@@ -117,8 +118,8 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/services" className={styles.footerLink} style={{ color: "var(--color-cyan)", fontWeight: 500 }}>
-                Explore All 18 Services →
+              <Link href="/services" className={styles.footerLink} style={{ color: "var(--color-cyan)", fontWeight: 500, display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                Explore All 18 Services <IconArrowRight size={14} />
               </Link>
             </li>
           </ul>

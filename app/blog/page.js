@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
+import { IconArrowRight } from "@/components/Icons";
 import { blogData } from "@/data/blogData";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -30,7 +31,7 @@ export default function BlogIndexPage() {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: `${siteConfig.url}/prime-developer-solution-logo.jpg`,
+      logo: `${siteConfig.url}/prime-developer-solution-logo.png`,
     },
     blogPost: blogData.map((post) => ({
       "@type": "BlogPosting",
@@ -49,17 +50,13 @@ export default function BlogIndexPage() {
     <>
       <JsonLd data={blogSchema} />
 
-      {/* Header Banner */}
-      <section className="section-sm section-bg-light">
-        <div className="container">
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className="badge">Engineering Insights</span>
-          <h1 style={{ marginBottom: "1rem" }}>Knowledge Center & Technical Guides</h1>
-          <p style={{ fontSize: "1.15rem", maxWidth: "800px", color: "var(--text-body)" }}>
-            In-depth guides on modern web architecture, Core Web Vitals optimization, Schema structured data, and website migration protocols.
-          </p>
-        </div>
-      </section>
+      {/* Hero Header with Non-AI Tech Background */}
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        badge="Engineering Insights"
+        title="Knowledge Center & Technical Guides"
+        subtitle="In-depth guides on modern web architecture, Core Web Vitals optimization, Schema structured data, and website migration protocols."
+      />
 
       {/* Articles Grid */}
       <section className="section">
@@ -78,7 +75,7 @@ export default function BlogIndexPage() {
               >
                 <div style={{ position: "relative", width: "100%", height: "200px" }}>
                   <Image
-                    src={article.image || "/images/hero-main.jpg"}
+                    src={article.image || "/images/service-business-web.jpg"}
                     alt={article.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -115,9 +112,9 @@ export default function BlogIndexPage() {
                     </span>
                     <Link
                       href={`/blog/${article.slug}`}
-                      style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-primary)" }}
+                      style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-primary)", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}
                     >
-                      Read Guide →
+                      Read Guide <IconArrowRight size={14} />
                     </Link>
                   </div>
                 </div>
