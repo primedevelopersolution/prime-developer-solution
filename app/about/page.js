@@ -85,11 +85,7 @@ export default function AboutPage() {
               >
                 <div
                   style={{
-                    backgroundColor: "#FFFFFF",
-                    padding: "1.5rem",
-                    borderRadius: "var(--radius-lg)",
-                    border: "1px solid rgba(8, 120, 249, 0.2)",
-                    boxShadow: "0 4px 15px rgba(8, 120, 249, 0.1)",
+                    padding: "0.5rem 0",
                     display: "inline-block",
                     maxWidth: "280px",
                     width: "100%",
@@ -97,11 +93,11 @@ export default function AboutPage() {
                   }}
                 >
                   <Image
-                    src="/prime-developer-solution-logo.png"
+                    src="/logo-trimmed-dark.png"
                     alt="Prime Developer Solution Official Brand Logo"
-                    width={260}
-                    height={180}
-                    style={{ width: "100%", height: "auto", display: "block" }}
+                    width={220}
+                    height={56}
+                    style={{ width: "auto", height: "auto", maxHeight: "56px", margin: "0 auto", display: "block" }}
                   />
                 </div>
 

@@ -317,22 +317,8 @@ export default async function ServiceDetailPage({ params }) {
             </div>
           )}
 
-          {/* FAQs for this Service */}
-          {service.faqs && service.faqs.length > 0 && (
-            <div style={{ maxWidth: "840px", margin: "0 auto 4rem auto" }}>
-              <div className="section-header">
-                <span className="badge">Specific Answers</span>
-                <h2 className="section-title">Frequently Asked Questions</h2>
-                <p className="section-subtitle">
-                  Common questions regarding {service.title.toLowerCase()}.
-                </p>
-              </div>
-              <FaqAccordion items={service.faqs} />
-            </div>
-          )}
-
           {/* Related Capabilities */}
-          <div>
+          <div style={{ marginBottom: "4rem" }}>
             <div className="section-header">
               <span className="badge badge-navy">Related Capabilities</span>
               <h2 className="section-title">Frequently Paired Services</h2>
@@ -355,6 +341,20 @@ export default async function ServiceDetailPage({ params }) {
               ))}
             </div>
           </div>
+
+          {/* 4 Dedicated FAQs for this Service (Positioned at the Very End Before the Footer) */}
+          {service.faqs && service.faqs.length > 0 && (
+            <div style={{ maxWidth: "860px", margin: "0 auto" }}>
+              <div className="section-header">
+                <span className="badge">Service FAQs</span>
+                <h2 className="section-title">Frequently Asked Questions</h2>
+                <p className="section-subtitle">
+                  Key answers regarding deliverables, technical specifications, and timelines for {service.title.toLowerCase()}.
+                </p>
+              </div>
+              <FaqAccordion items={service.faqs.slice(0, 4)} />
+            </div>
+          )}
         </div>
       </section>
     </>

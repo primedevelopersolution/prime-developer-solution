@@ -237,7 +237,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid-4">
+          <div className="grid-4" style={{ marginBottom: "3.5rem" }}>
             <div className="card" style={{ textAlign: "center" }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: "0.75rem" }}>
                 <IconZap size={32} color="var(--color-primary)" />
@@ -277,6 +277,59 @@ export default function HomePage() {
                 Reverse proxy routing, automated SSL certificates, and PM2 process resilience.
               </p>
             </div>
+          </div>
+
+          {/* Architecture Comparison Table */}
+          <div style={{ backgroundColor: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "2.5rem 2rem", overflowX: "auto" }}>
+            <div style={{ maxWidth: "700px", marginBottom: "2rem" }}>
+              <span className="badge">Engineering Advantage</span>
+              <h3 style={{ fontSize: "1.65rem", marginBottom: "0.5rem" }}>Why Growing Companies Choose Custom Next.js Architecture</h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.95rem" }}>
+                See how our bespoke engineering approach directly outperforms traditional template-based website builders.
+              </p>
+            </div>
+
+            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.925rem" }}>
+              <thead>
+                <tr style={{ borderBottom: "2px solid var(--border-medium)" }}>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", fontWeight: 700 }}>Performance & Architecture Factor</th>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--color-primary)", fontWeight: 700, backgroundColor: "var(--bg-light-blue)", borderRadius: "var(--radius-md) var(--radius-md) 0 0" }}>Prime Developer Solution</th>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-muted)", fontWeight: 600 }}>Legacy Template Builders (WordPress/Wix)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Page Load Speed & Mobile Vitals</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>Sub-1.0s LCP, 98+ PageSpeed Score</td>
+                  <td style={{ padding: "1rem", color: "var(--text-muted)" }}>4.0s - 7.5s, heavy plugin bloat</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Google Search Engine Crawlability</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>Pre-rendered semantic HTML & linked JSON-LD</td>
+                  <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Empty client shells, missing schema graphs</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Security & Attack Vulnerability</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>Zero database attack surface, edge isolated</td>
+                  <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Frequent plugin exploits & SQL injections</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Code Ownership & Data Portability</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>100% full GitHub repository ownership</td>
+                  <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Locked into monthly proprietary builder fees</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Lead Capture & Form Reliability</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600 }}>Authenticated 2-way Nodemailer with spam traps</td>
+                  <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Unauthenticated PHP mailers landing in spam</td>
+                </tr>
+                <tr>
+                  <td style={{ padding: "1rem", fontWeight: 600, color: "var(--text-heading)" }}>Traffic Spike Scalability</td>
+                  <td style={{ padding: "1rem", backgroundColor: "var(--bg-light-blue)", color: "var(--color-success)", fontWeight: 600, borderRadius: "0 0 var(--radius-md) var(--radius-md)" }}>Global Edge CDN absorbs 100k+ hits seamlessly</td>
+                  <td style={{ padding: "1rem", color: "var(--text-muted)" }}>Database crashes & 503 gateway errors</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

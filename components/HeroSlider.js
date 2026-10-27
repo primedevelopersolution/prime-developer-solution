@@ -113,10 +113,7 @@ export default function HeroSlider() {
                   <div className={styles.slideTextCol}>
                     <span className="badge">{slide.badge}</span>
                     <h1 className={styles.slideHeading}>
-                      {slide.titleLead}
-                      <span className={styles.gradientHighlight}>
-                        {slide.titleHighlight}
-                      </span>
+                      {slide.titleLead}{slide.titleHighlight}
                     </h1>
                     <p className={styles.slideSubtitle}>{slide.subtitle}</p>
 
