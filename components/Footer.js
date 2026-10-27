@@ -16,9 +16,9 @@ export default function Footer() {
             <Image
               src="/logo-trimmed-dark.png"
               alt={`${siteConfig.name} Logo`}
-              width={200}
-              height={52}
-              style={{ width: "auto", height: "auto" }}
+              width={180}
+              height={48}
+              style={{ height: "48px", width: "auto", maxHeight: "48px" }}
               className={styles.footerLogo}
             />
           </Link>

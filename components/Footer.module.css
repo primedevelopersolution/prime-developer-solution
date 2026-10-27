@@ -22,9 +22,10 @@
 
 /* Zero white background box - clean transparent footer logo */
 .footerLogo {
-  height: 52px;
-  width: auto;
-  max-width: 220px;
+  height: 48px !important;
+  max-height: 48px !important;
+  width: auto !important;
+  max-width: 180px !important;
   object-fit: contain;
   background: transparent;
   padding: 0;

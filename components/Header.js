@@ -23,15 +23,15 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.headerContainer}`}>
-        {/* Brand Official Logo - Wider & Pure Transparent */}
+        {/* Brand Official Logo - Perfectly Contained in Header */}
         <Link href="/" className={styles.logoLink} onClick={closeMenu} aria-label="Prime Developer Solution Homepage">
           <div className={styles.logoWrapper}>
             <Image
               src="/logo-trimmed-dark.png"
               alt={`${siteConfig.name} Official Logo`}
-              width={220}
-              height={56}
-              style={{ width: "auto", height: "auto" }}
+              width={180}
+              height={46}
+              style={{ height: "46px", width: "auto", maxHeight: "46px" }}
               className={styles.logoImage}
               priority
             />
