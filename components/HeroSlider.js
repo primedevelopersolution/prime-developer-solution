@@ -164,6 +164,7 @@ export default function HeroSlider() {
                         alt={`${siteConfig.name} Official Brand Logo`}
                         width={280}
                         height={110}
+                        style={{ width: "auto", height: "auto" }}
                         priority
                         className={`${styles.logoImg} ${styles.logoLight}`}
                       />
@@ -172,6 +173,7 @@ export default function HeroSlider() {
                         alt={`${siteConfig.name} Official Brand Logo`}
                         width={280}
                         height={110}
+                        style={{ width: "auto", height: "auto" }}
                         priority
                         className={`${styles.logoImg} ${styles.logoDark}`}
                       />

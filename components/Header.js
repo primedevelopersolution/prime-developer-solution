@@ -26,22 +26,13 @@ export default function Header() {
         {/* Brand Official Logo - Wider & Pure Transparent */}
         <Link href="/" className={styles.logoLink} onClick={closeMenu} aria-label="Prime Developer Solution Homepage">
           <div className={styles.logoWrapper}>
-            {/* Light mode logo */}
-            <Image
-              src="/logo-trimmed.png"
-              alt={`${siteConfig.name} Official Logo`}
-              width={200}
-              height={56}
-              className={`${styles.logoImage} ${styles.logoLight}`}
-              priority
-            />
-            {/* Dark mode logo with crisp white/silver lettering */}
             <Image
               src="/logo-trimmed-dark.png"
               alt={`${siteConfig.name} Official Logo`}
-              width={200}
+              width={220}
               height={56}
-              className={`${styles.logoImage} ${styles.logoDark}`}
+              style={{ width: "auto", height: "auto" }}
+              className={styles.logoImage}
               priority
             />
           </div>

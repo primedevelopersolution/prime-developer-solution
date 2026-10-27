@@ -1,10 +1,10 @@
 .footer {
-  background-color: var(--bg-card);
-  color: var(--text-body);
+  background: linear-gradient(135deg, #071933 0%, #0A2244 50%, #0D2D5B 100%);
+  color: #CBD5E1;
   padding-top: var(--space-4xl);
   padding-bottom: var(--space-2xl);
-  border-top: 1px solid var(--border-subtle);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  border-top: 1px solid rgba(8, 184, 245, 0.2);
+  transition: background var(--transition-fast);
 }
 
 .footerGrid {
@@ -22,33 +22,17 @@
 
 /* Zero white background box - clean transparent footer logo */
 .footerLogo {
-  height: 50px;
+  height: 52px;
   width: auto;
-  max-width: 210px;
+  max-width: 220px;
   object-fit: contain;
   background: transparent;
   padding: 0;
   display: block;
 }
 
-.logoLight {
-  display: block;
-}
-
-.logoDark {
-  display: none;
-}
-
-:global([data-theme="dark"]) .logoLight {
-  display: none;
-}
-
-:global([data-theme="dark"]) .logoDark {
-  display: block;
-}
-
 .brandDesc {
-  color: var(--text-body);
+  color: #CBD5E1;
   font-size: 0.925rem;
   line-height: 1.65;
   max-width: 340px;
@@ -66,21 +50,21 @@
   width: 38px;
   height: 38px;
   border-radius: var(--radius-md);
-  background-color: var(--bg-light-blue);
-  color: var(--text-heading);
-  border: 1px solid var(--border-subtle);
+  background-color: rgba(8, 184, 245, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(8, 184, 245, 0.25);
   transition: all var(--transition-fast);
 }
 
 .socialIconLink:hover {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: #FFFFFF;
+  background-color: var(--color-cyan);
+  border-color: var(--color-cyan);
+  color: #071933;
   transform: translateY(-2px);
 }
 
 .footerHeading {
-  color: var(--text-heading);
+  color: #FFFFFF;
   font-size: 1.05rem;
   font-weight: 600;
   margin-bottom: 1.25rem;
@@ -95,13 +79,13 @@
 }
 
 .footerLink {
-  color: var(--text-body);
+  color: #94A3B8;
   font-size: 0.9rem;
   transition: color var(--transition-fast);
 }
 
 .footerLink:hover {
-  color: var(--color-primary);
+  color: var(--color-cyan);
 }
 
 .contactItem {
@@ -110,23 +94,23 @@
   gap: 0.75rem;
   margin-bottom: 1rem;
   font-size: 0.9rem;
-  color: var(--text-body);
+  color: #CBD5E1;
 }
 
 .contactIcon {
-  color: var(--color-primary);
+  color: var(--color-cyan);
   flex-shrink: 0;
   margin-top: 0.2rem;
 }
 
 .bottomBar {
   padding-top: var(--space-xl);
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: #94A3B8;
   flex-wrap: wrap;
   gap: 1rem;
 }
@@ -137,12 +121,12 @@
 }
 
 .legalLink {
-  color: var(--text-muted);
+  color: #94A3B8;
   transition: color var(--transition-fast);
 }
 
 .legalLink:hover {
-  color: var(--text-heading);
+  color: #FFFFFF;
 }
 
 @media (max-width: 992px) {

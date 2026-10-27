@@ -14,18 +14,12 @@ export default function Footer() {
         <div className={styles.brandCol}>
           <Link href="/" aria-label="Prime Developer Solution Homepage">
             <Image
-              src="/logo-trimmed.png"
-              alt={`${siteConfig.name} Logo`}
-              width={180}
-              height={48}
-              className={`${styles.footerLogo} ${styles.logoLight}`}
-            />
-            <Image
               src="/logo-trimmed-dark.png"
               alt={`${siteConfig.name} Logo`}
-              width={180}
-              height={48}
-              className={`${styles.footerLogo} ${styles.logoDark}`}
+              width={200}
+              height={52}
+              style={{ width: "auto", height: "auto" }}
+              className={styles.footerLogo}
             />
           </Link>
           <p className={styles.brandDesc}>
@@ -139,11 +133,6 @@ export default function Footer() {
             <li>
               <Link href="/about" className={styles.footerLink}>
                 About the Company
-              </Link>
-            </li>
-            <li>
-              <Link href="/portfolio" className={styles.footerLink}>
-                Work Capabilities
               </Link>
             </li>
             <li>

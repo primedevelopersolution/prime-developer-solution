@@ -34,7 +34,7 @@
   z-index: 2;
 }
 
-/* Realistic Photographic Backgrounds with Elegant Gradient Overlays */
+/* Realistic Photographic Backgrounds - Clearly Visible with Balanced Subtle Overlays */
 .slideBackground {
   position: absolute;
   top: 0;
@@ -48,32 +48,32 @@
 }
 
 .bgSlide1 {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(242, 248, 255, 0.88) 55%, rgba(255, 255, 255, 0.75) 100%),
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.65) 0%, rgba(242, 248, 255, 0.45) 55%, rgba(255, 255, 255, 0.25) 100%),
                     url('/images/hero-bg-slide1.jpg');
 }
 
 .bgSlide2 {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(242, 248, 255, 0.88) 55%, rgba(255, 255, 255, 0.75) 100%),
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.65) 0%, rgba(242, 248, 255, 0.45) 55%, rgba(255, 255, 255, 0.25) 100%),
                     url('/images/hero-bg-slide2.jpg');
 }
 
 .bgSlide3 {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(242, 248, 255, 0.88) 55%, rgba(255, 255, 255, 0.75) 100%),
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.65) 0%, rgba(242, 248, 255, 0.45) 55%, rgba(255, 255, 255, 0.25) 100%),
                     url('/images/hero-bg-slide3.jpg');
 }
 
 :global([data-theme="dark"]) .bgSlide1 {
-  background-image: linear-gradient(to right, rgba(9, 15, 26, 0.95) 0%, rgba(9, 15, 26, 0.88) 55%, rgba(9, 15, 26, 0.75) 100%),
+  background-image: linear-gradient(to right, rgba(9, 15, 26, 0.78) 0%, rgba(9, 15, 26, 0.55) 55%, rgba(9, 15, 26, 0.35) 100%),
                     url('/images/hero-bg-slide1.jpg');
 }
 
 :global([data-theme="dark"]) .bgSlide2 {
-  background-image: linear-gradient(to right, rgba(9, 15, 26, 0.95) 0%, rgba(9, 15, 26, 0.88) 55%, rgba(9, 15, 26, 0.75) 100%),
+  background-image: linear-gradient(to right, rgba(9, 15, 26, 0.78) 0%, rgba(9, 15, 26, 0.55) 55%, rgba(9, 15, 26, 0.35) 100%),
                     url('/images/hero-bg-slide2.jpg');
 }
 
 :global([data-theme="dark"]) .bgSlide3 {
-  background-image: linear-gradient(to right, rgba(9, 15, 26, 0.95) 0%, rgba(9, 15, 26, 0.88) 55%, rgba(9, 15, 26, 0.75) 100%),
+  background-image: linear-gradient(to right, rgba(9, 15, 26, 0.78) 0%, rgba(9, 15, 26, 0.55) 55%, rgba(9, 15, 26, 0.35) 100%),
                     url('/images/hero-bg-slide3.jpg');
 }
 
@@ -98,12 +98,31 @@
   align-items: flex-start;
 }
 
+.gridOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 2;
+}
+
 .slideHeading {
   font-size: 3.125rem;
   line-height: 1.12;
   letter-spacing: -0.03em;
   margin-bottom: 1.25rem;
   color: var(--text-heading);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+:global([data-theme="dark"]) .slideHeading {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 .gradientHighlight {
@@ -115,9 +134,16 @@
 .slideSubtitle {
   font-size: 1.2rem;
   line-height: 1.6;
-  color: var(--text-body);
+  color: #1E293B;
   margin-bottom: 2rem;
   max-width: 580px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+:global([data-theme="dark"]) .slideSubtitle {
+  color: var(--text-body);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .ctaGroup {

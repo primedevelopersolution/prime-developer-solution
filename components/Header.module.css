@@ -4,10 +4,11 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: var(--bg-header);
+  background: linear-gradient(135deg, #091C38 0%, #0D2B56 50%, #0B244A 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid rgba(8, 184, 245, 0.25);
+  box-shadow: 0 4px 20px rgba(7, 25, 51, 0.35);
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -46,23 +47,6 @@
   transform: scale(1.02);
 }
 
-/* Light & Dark mode logo switching */
-.logoLight {
-  display: block;
-}
-
-.logoDark {
-  display: none;
-}
-
-:global([data-theme="dark"]) .logoLight {
-  display: none;
-}
-
-:global([data-theme="dark"]) .logoDark {
-  display: block;
-}
-
 .nav {
   display: flex;
   align-items: center;
@@ -76,7 +60,7 @@
 .navLink {
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--text-heading);
+  color: #FFFFFF;
   padding: 0.5rem 0.25rem;
   transition: color var(--transition-fast);
   display: flex;
@@ -85,7 +69,7 @@
 }
 
 .navLink:hover {
-  color: var(--color-primary);
+  color: var(--color-cyan);
 }
 
 .dropdownTrigger {
@@ -98,6 +82,7 @@
 .dropdownIcon {
   width: 14px;
   height: 14px;
+  color: rgba(255, 255, 255, 0.75);
   transition: transform var(--transition-fast);
 }
 
@@ -106,10 +91,10 @@
   top: 100%;
   left: 0;
   min-width: 280px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background-color: #0B2244;
+  border: 1px solid rgba(8, 184, 245, 0.25);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   padding: 0.5rem;
   display: none;
   flex-direction: column;
@@ -125,15 +110,15 @@
 .dropdownItem {
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
-  color: var(--text-body);
+  color: #E2E8F0;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
   text-decoration: none;
 }
 
 .dropdownItem:hover {
-  background-color: var(--bg-hover);
-  color: var(--color-primary);
+  background-color: rgba(8, 184, 245, 0.15);
+  color: #38C6F7;
 }
 
 .headerActions {
@@ -144,16 +129,16 @@
 
 .mobileToggle {
   display: none;
-  background: none;
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: var(--radius-md);
   padding: 0.5rem;
   cursor: pointer;
-  color: var(--text-heading);
+  color: #FFFFFF;
 }
 
 .mobileToggle:hover {
-  background-color: var(--bg-light-blue);
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .mobileDrawer {
@@ -183,10 +168,10 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: var(--bg-card);
+    background-color: #0A1E3B;
     padding: 1.5rem;
     overflow-y: auto;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px solid rgba(8, 184, 245, 0.25);
     z-index: 999;
   }
 
@@ -201,10 +186,10 @@
   .mobileNavLink {
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--text-heading);
+    color: #FFFFFF;
     display: block;
     padding: 0.5rem 0;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .mobileSublinks {
@@ -217,7 +202,7 @@
 
   .mobileSublink {
     font-size: 0.925rem;
-    color: var(--text-body);
+    color: #CBD5E1;
   }
 
   .mobileActionWrap {
