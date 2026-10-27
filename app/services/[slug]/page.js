@@ -267,14 +267,14 @@ export default async function ServiceDetailPage({ params }) {
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
                   className="btn btn-primary"
-                  style={{ width: "100%", marginBottom: "0.75rem", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}
+                  style={{ width: "100%", marginBottom: "0.6rem", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.45rem" }}
                 >
-                  Request a Consultation <IconArrowRight size={16} />
+                  Request a Consultation <IconArrowRight size={15} />
                 </Link>
                 <a
                   href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
                   className="btn btn-secondary"
-                  style={{ width: "100%", display: "block" }}
+                  style={{ width: "100%", display: "block", textAlign: "center" }}
                 >
                   Call: {siteConfig.phoneFormatted}
                 </a>

@@ -107,9 +107,10 @@
 
 .submitBtn {
   width: 100%;
-  padding: 0.65rem 1.5rem;
-  font-size: 0.925rem;
-  font-weight: 600;
+  padding: 0.52rem 1.4rem;
+  font-size: 0.895rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
   cursor: pointer;
 }
 
