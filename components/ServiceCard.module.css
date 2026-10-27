@@ -1,27 +1,54 @@
 .card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  border-radius: var(--radius-xl);
+  padding: 1.85rem;
   display: flex;
   flex-direction: column;
   height: 100%;
-  transition: all var(--transition-normal);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
   position: relative;
-  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(13, 23, 38, 0.03), 0 4px 16px -2px rgba(13, 23, 38, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 2px;
+  background: var(--gradient-brand);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  border-radius: 9999px;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: var(--border-medium);
-  box-shadow: var(--shadow-lg);
+  border-color: rgba(8, 120, 249, 0.35);
+  box-shadow: 0 16px 36px -6px rgba(8, 120, 249, 0.12), 0 4px 12px rgba(13, 23, 38, 0.05);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+:global([data-theme="dark"]) .card {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+:global([data-theme="dark"]) .card:hover {
+  border-color: rgba(8, 184, 245, 0.45);
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.7), 0 0 20px rgba(8, 184, 245, 0.12);
 }
 
 .cardHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .iconBox {
@@ -33,40 +60,63 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(13, 23, 38, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.card:hover .iconBox {
+  transform: scale(1.05);
 }
 
 .title {
   font-size: 1.25rem;
   margin-bottom: 0.75rem;
   color: var(--text-heading);
+  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
 .description {
   font-size: 0.925rem;
   color: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 1.25rem;
   flex-grow: 1;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .benefitBox {
-  background-color: var(--bg-light-blue);
-  border-left: 3px solid var(--color-cyan);
-  padding: 0.75rem 1rem;
+  background: rgba(8, 120, 249, 0.04);
+  border: 1px solid rgba(8, 120, 249, 0.12);
+  border-left: 3px solid var(--color-primary);
+  padding: 0.85rem 1rem;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   margin-bottom: 1.25rem;
   font-size: 0.85rem;
   color: var(--text-body);
+  line-height: 1.5;
+}
+
+:global([data-theme="dark"]) .benefitBox {
+  background: rgba(8, 184, 245, 0.06);
+  border-color: rgba(8, 184, 245, 0.16);
+  border-left-color: var(--color-cyan);
 }
 
 .benefitLabel {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-primary);
   display: block;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
   text-transform: uppercase;
-  font-size: 0.725rem;
-  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+:global([data-theme="dark"]) .benefitLabel {
+  color: var(--color-cyan);
 }
 
 .link {
@@ -77,7 +127,7 @@
   font-size: 0.9rem;
   color: var(--color-primary);
   margin-top: auto;
-  transition: gap var(--transition-fast);
+  transition: gap var(--transition-fast), color var(--transition-fast);
 }
 
 .card:hover .link {

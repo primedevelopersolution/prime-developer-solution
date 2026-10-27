@@ -237,14 +237,15 @@ button, input, select, textarea {
   padding-bottom: var(--space-2xl);
 }
 
+/* Section Backgrounds with Subtle Ambient Radial Glows */
 .section-bg-light {
-  background-color: var(--bg-light-blue);
+  background: radial-gradient(circle at 50% 0%, rgba(8, 120, 249, 0.04) 0%, transparent 70%), var(--bg-light-blue);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .section-bg-neutral {
-  background-color: var(--bg-light-neutral);
+  background: radial-gradient(circle at 50% 100%, rgba(8, 184, 245, 0.04) 0%, transparent 70%), var(--bg-light-neutral);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -259,28 +260,31 @@ button, input, select, textarea {
 
 .section-title {
   margin-bottom: var(--space-sm);
+  letter-spacing: -0.025em;
 }
 
 .section-subtitle {
   font-size: 1.125rem;
   color: var(--text-muted);
+  line-height: 1.65;
 }
 
-/* Badges */
+/* Badges - Elevated Micro-Tag Aesthetic */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.775rem;
-  font-weight: 600;
+  gap: 0.4rem;
+  padding: 0.32rem 0.85rem;
+  font-size: 0.735rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.07em;
   border-radius: var(--radius-full);
-  background-color: var(--bg-light-blue);
+  background: rgba(8, 120, 249, 0.08);
   color: var(--color-primary);
-  border: 1px solid rgba(8, 120, 249, 0.25);
+  border: 1px solid rgba(8, 120, 249, 0.22);
   margin-bottom: var(--space-md);
+  box-shadow: 0 1px 2px rgba(8, 120, 249, 0.05);
 }
 
 .badge-cyan {
@@ -293,9 +297,10 @@ button, input, select, textarea {
   background-color: var(--bg-card);
   color: var(--text-heading);
   border-color: var(--border-medium);
+  box-shadow: 0 1px 2px rgba(13, 23, 38, 0.05);
 }
 
-/* Buttons */
+/* Buttons - High-End Tactile Dimension */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -303,39 +308,50 @@ button, input, select, textarea {
   gap: 0.5rem;
   font-weight: 600;
   font-size: 0.95rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.6rem;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   line-height: 1.4;
   text-decoration: none;
+  letter-spacing: -0.01em;
 }
 
 .btn-primary {
-  background: var(--gradient-brand);
+  background: linear-gradient(180deg, #1C85FF 0%, #076EEA 100%);
   color: #FFFFFF !important;
-  border: none;
-  box-shadow: 0 2px 4px rgba(8, 120, 249, 0.3);
+  border: 1px solid rgba(8, 120, 249, 0.45);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 14px rgba(8, 120, 249, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
 .btn-primary:hover {
+  background: linear-gradient(180deg, #2B8EFF 0%, #0B74F2 100%);
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px rgba(8, 120, 249, 0.45);
-  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(8, 120, 249, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(-1.5px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(8, 120, 249, 0.3);
 }
 
 .btn-secondary {
   background-color: var(--bg-card);
   color: var(--text-heading);
   border: 1px solid var(--border-medium);
+  box-shadow: 0 1px 3px rgba(13, 23, 38, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .btn-secondary:hover {
   background-color: var(--bg-hover);
   border-color: var(--color-primary);
   color: var(--color-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 23, 38, 0.08);
 }
 
 .btn-outline {
@@ -346,31 +362,45 @@ button, input, select, textarea {
 
 .btn-outline:hover {
   background-color: var(--bg-hover);
+  transform: translateY(-1px);
 }
 
 .btn-lg {
-  padding: 0.9rem 2rem;
+  padding: 0.95rem 2.25rem;
   font-size: 1.05rem;
+  border-radius: var(--radius-lg);
 }
 
 .btn-sm {
-  padding: 0.5rem 1rem;
-  font-size: 0.85rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.825rem;
+  border-radius: var(--radius-sm);
 }
 
-/* Card base */
+/* Card Base - Tactile Layering & Depth */
 .card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: var(--space-xl);
-  box-shadow: var(--shadow-sm);
-  transition: all var(--transition-normal);
+  box-shadow: 0 1px 3px rgba(13, 23, 38, 0.03), 0 4px 16px -2px rgba(13, 23, 38, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+  position: relative;
 }
 
 .card:hover {
-  border-color: var(--border-medium);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  border-color: rgba(8, 120, 249, 0.35);
+  box-shadow: 0 16px 36px -6px rgba(8, 120, 249, 0.12), 0 4px 12px rgba(13, 23, 38, 0.05);
+}
+
+[data-theme="dark"] .card {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: rgba(8, 184, 245, 0.45);
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.7), 0 0 20px rgba(8, 184, 245, 0.12);
 }
 
 /* Form inputs */
