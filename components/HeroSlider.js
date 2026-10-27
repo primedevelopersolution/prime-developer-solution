@@ -160,12 +160,20 @@ export default function HeroSlider() {
                   <div className={styles.brandCard}>
                     <div className={styles.logoBox}>
                       <Image
-                        src="/prime-developer-solution-logo.png"
+                        src="/logo-trimmed.png"
                         alt={`${siteConfig.name} Official Brand Logo`}
                         width={280}
-                        height={180}
+                        height={110}
                         priority
-                        className={styles.logoImg}
+                        className={`${styles.logoImg} ${styles.logoLight}`}
+                      />
+                      <Image
+                        src="/logo-trimmed-dark.png"
+                        alt={`${siteConfig.name} Official Brand Logo`}
+                        width={280}
+                        height={110}
+                        priority
+                        className={`${styles.logoImg} ${styles.logoDark}`}
                       />
                     </div>
 

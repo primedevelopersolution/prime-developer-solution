@@ -92,11 +92,9 @@
 }
 
 .brandLogoContainer {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(8, 120, 249, 0.2);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  box-shadow: 0 8px 24px rgba(8, 120, 249, 0.12);
+  background-color: transparent;
+  border: none;
+  padding: 0.5rem 0;
   margin-bottom: 1.5rem;
   width: 100%;
   max-width: 320px;

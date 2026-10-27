@@ -23,15 +23,25 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.headerContainer}`}>
-        {/* Brand Official Logo */}
+        {/* Brand Official Logo - Wider & Pure Transparent */}
         <Link href="/" className={styles.logoLink} onClick={closeMenu} aria-label="Prime Developer Solution Homepage">
           <div className={styles.logoWrapper}>
+            {/* Light mode logo */}
             <Image
               src="/logo-trimmed.png"
               alt={`${siteConfig.name} Official Logo`}
-              width={160}
-              height={52}
-              className={styles.logoImage}
+              width={200}
+              height={56}
+              className={`${styles.logoImage} ${styles.logoLight}`}
+              priority
+            />
+            {/* Dark mode logo with crisp white/silver lettering */}
+            <Image
+              src="/logo-trimmed-dark.png"
+              alt={`${siteConfig.name} Official Logo`}
+              width={200}
+              height={56}
+              className={`${styles.logoImage} ${styles.logoDark}`}
               priority
             />
           </div>
@@ -108,7 +118,7 @@ export default function Header() {
             {mobileMenuOpen ? (
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
             ) : (
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

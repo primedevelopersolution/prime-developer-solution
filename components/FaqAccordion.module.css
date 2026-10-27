@@ -7,7 +7,7 @@
 .item {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background-color: var(--color-white);
+  background-color: var(--bg-card);
   overflow: hidden;
   transition: border-color var(--transition-fast);
 }

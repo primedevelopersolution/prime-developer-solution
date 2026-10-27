@@ -16,9 +16,16 @@ export default function Footer() {
             <Image
               src="/logo-trimmed.png"
               alt={`${siteConfig.name} Logo`}
-              width={160}
+              width={180}
               height={48}
-              className={styles.footerLogo}
+              className={`${styles.footerLogo} ${styles.logoLight}`}
+            />
+            <Image
+              src="/logo-trimmed-dark.png"
+              alt={`${siteConfig.name} Logo`}
+              width={180}
+              height={48}
+              className={`${styles.footerLogo} ${styles.logoDark}`}
             />
           </Link>
           <p className={styles.brandDesc}>

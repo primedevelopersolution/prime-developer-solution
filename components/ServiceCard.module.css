@@ -1,5 +1,5 @@
 .card {
-  background-color: var(--color-white);
+  background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
@@ -50,13 +50,13 @@
 }
 
 .benefitBox {
-  background-color: var(--bg-light-neutral);
+  background-color: var(--bg-light-blue);
   border-left: 3px solid var(--color-cyan);
   padding: 0.75rem 1rem;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   margin-bottom: 1.25rem;
   font-size: 0.85rem;
-  color: var(--color-navy);
+  color: var(--text-body);
 }
 
 .benefitLabel {

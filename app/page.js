@@ -28,7 +28,8 @@ export const metadata = {
 export default function HomePage() {
   // Select 6 featured core services for the homepage grid
   const featuredServices = servicesData.slice(0, 6);
-  const homeFaqs = faqCategories.flatMap((cat) => cat.faqs).slice(0, 5);
+  // Keep exactly 4 curated high-impact FAQs on the homepage
+  const homeFaqs = faqCategories.flatMap((cat) => cat.faqs).slice(0, 4);
 
   return (
     <>

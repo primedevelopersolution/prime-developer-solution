@@ -88,6 +88,8 @@
   --color-primary-hover: #4CA0F9;
   --color-cyan: #38C6F7;
   --color-cyan-hover: #5FD1F8;
+  --color-navy: #F8FAFC;
+  --color-navy-deep: #FFFFFF;
 
   /* Surfaces & Backgrounds - Dark Mode */
   --bg-primary: #090F1A;
