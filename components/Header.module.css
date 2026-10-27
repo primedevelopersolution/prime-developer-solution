@@ -134,9 +134,11 @@
   height: 16px;
 }
 
-.navItemMega:hover .megaMenu,
-.navItemMega:focus-within .megaMenu,
-.megaMenuVisible {
+.navItemMega:hover .dropdownIcon {
+  transform: rotate(180deg);
+}
+
+.navItemMega:hover .megaMenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);

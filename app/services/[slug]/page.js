@@ -135,7 +135,7 @@ export default async function ServiceDetailPage({ params }) {
               <div style={{ marginBottom: "2.5rem" }}>
                 <span className="badge badge-navy">Strategic Overview</span>
                 <h2 style={{ fontSize: "1.85rem", marginBottom: "1rem" }}>Engineering Capabilities & Approach</h2>
-                <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--text-body)" }}>
+                <p style={{ fontSize: "1.05rem", lineHeight: 1.75, color: "var(--text-body)", textAlign: "justify", textJustify: "inter-word" }}>
                   {service.overview}
                 </p>
               </div>
@@ -260,7 +260,7 @@ export default async function ServiceDetailPage({ params }) {
                   <div style={{ fontWeight: 700, fontSize: "0.775rem", textTransform: "uppercase", color: "var(--color-primary)", marginBottom: "0.25rem" }}>
                     Expected Commercial Value
                   </div>
-                  <p style={{ fontSize: "0.925rem", lineHeight: 1.6, color: "var(--text-heading)", margin: 0 }}>
+                  <p style={{ fontSize: "0.925rem", lineHeight: 1.65, color: "var(--text-heading)", margin: 0, textAlign: "justify", textJustify: "inter-word" }}>
                     {service.businessBenefit}
                   </p>
                 </div>
@@ -324,19 +324,19 @@ export default async function ServiceDetailPage({ params }) {
           </div>
 
           {/* Geographic Search Authority & Delivery Scope (Mumbai, Maharashtra, India & Worldwide) */}
-          <div style={{ backgroundColor: "var(--bg-light-blue)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "2.5rem 2rem", marginBottom: "4rem" }}>
-            <div style={{ maxWidth: "780px", marginBottom: "1.5rem" }}>
+          <div style={{ backgroundColor: "var(--bg-light-blue)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "2.75rem 2.25rem", marginBottom: "4rem" }}>
+            <div style={{ width: "100%", marginBottom: "1.5rem" }}>
               <span className="badge badge-navy">Geographic Search Authority</span>
-              <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>
+              <h3 style={{ fontSize: "1.6rem", marginBottom: "0.85rem" }}>
                 Delivering {service.title} in Mumbai, Maharashtra, Pan-India & Global Markets
               </h3>
-              <p style={{ color: "var(--text-body)", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "1rem" }}>
+              <p style={{ color: "var(--text-body)", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "1.25rem", textAlign: "justify", textJustify: "inter-word" }}>
                 Prime Developer Solution engineers <strong>{service.title.toLowerCase()}</strong> to rank on the first page of Google for clients searching in <strong>Mumbai, Thane, Navi Mumbai, Pune, and throughout Maharashtra</strong>. Every build carries connected Schema.org LocalBusiness microdata, geographic coordinates, and targeted meta keywords that signal immediate regional relevance to Googlebot.
               </p>
-              <p style={{ color: "var(--text-body)", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "1rem" }}>
+              <p style={{ color: "var(--text-body)", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "1.5rem", textAlign: "justify", textJustify: "inter-word" }}>
                 Beyond regional search dominance in India, our Next.js and cloud architectures are engineered for international commercial discovery. Clients in the <strong>United States, United Kingdom, UAE / Dubai, and Europe</strong> benefit from global edge serverless CDN routing, sub-second TTFB, and strict compliance with international search crawler directives.
               </p>
-              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", fontSize: "0.825rem", color: "var(--color-primary)", fontWeight: 600 }}>
+              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", fontSize: "0.85rem", color: "var(--color-primary)", fontWeight: 600 }}>
                 <span>✓ Mumbai Corporate Delivery</span>
                 <span>•</span>
                 <span>✓ Maharashtra Industrial MIDC Coverage</span>
@@ -372,7 +372,7 @@ export default async function ServiceDetailPage({ params }) {
                     <span style={{ color: "#EF4444", marginTop: "2px" }}>
                       <IconX size={18} color="#EF4444" />
                     </span>
-                    <span style={{ fontSize: "0.925rem", color: "var(--text-body)", lineHeight: 1.55 }}>
+                    <span style={{ fontSize: "0.925rem", color: "var(--text-body)", lineHeight: 1.6, textAlign: "justify", textJustify: "inter-word" }}>
                       {prob}
                     </span>
                   </div>
@@ -392,7 +392,7 @@ export default async function ServiceDetailPage({ params }) {
                 <div key={rel.slug} className="card">
                   <span className="badge badge-cyan" style={{ marginBottom: "0.5rem" }}>{rel.category}</span>
                   <h4 style={{ fontSize: "1.15rem", marginBottom: "0.5rem" }}>{rel.title}</h4>
-                  <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", marginBottom: "1rem" }}>
+                  <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", marginBottom: "1rem", lineHeight: 1.6, textAlign: "justify", textJustify: "inter-word" }}>
                     {rel.shortDescription}
                   </p>
                   <Link

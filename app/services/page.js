@@ -189,7 +189,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                <p style={{ color: "var(--text-body)", fontSize: "1.025rem", lineHeight: 1.75, maxWidth: "1050px", margin: 0 }}>
+                <p style={{ color: "var(--text-body)", fontSize: "1.025rem", lineHeight: 1.75, width: "100%", margin: 0, textAlign: "justify", textJustify: "inter-word" }}>
                   {category.intro}
                 </p>
               </div>

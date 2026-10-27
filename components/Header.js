@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig, serviceMegaMenu } from "@/lib/siteConfig";
@@ -11,29 +11,6 @@ import styles from "./Header.module.css";
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
-  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
-  const megaMenuTimeoutRef = useRef(null);
-
-  const handleMouseEnter = () => {
-    if (megaMenuTimeoutRef.current) {
-      clearTimeout(megaMenuTimeoutRef.current);
-    }
-    setMegaMenuOpen(true);
-  };
-
-  const handleMouseLeave = () => {
-    megaMenuTimeoutRef.current = setTimeout(() => {
-      setMegaMenuOpen(false);
-    }, 150);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (megaMenuTimeoutRef.current) {
-        clearTimeout(megaMenuTimeoutRef.current);
-      }
-    };
-  }, []);
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen);
@@ -42,7 +19,6 @@ export default function Header() {
   const closeMenu = () => {
     setMobileMenuOpen(false);
     setServicesDropdownOpen(false);
-    setMegaMenuOpen(false);
   };
 
   return (
@@ -72,19 +48,15 @@ export default function Header() {
                 <div
                   key={item.label}
                   className={`${styles.navItem} ${styles.navItemMega}`}
-                  onMouseEnter={handleMouseEnter}
-                  onMouseLeave={handleMouseLeave}
                 >
                   <Link
                     href={item.href}
                     className={`${styles.navLink} ${styles.dropdownTrigger}`}
                     aria-haspopup="true"
-                    aria-expanded={megaMenuOpen}
-                    onClick={() => setMegaMenuOpen(false)}
                   >
                     <span>{item.label}</span>
                     <svg
-                      className={`${styles.dropdownIcon} ${megaMenuOpen ? styles.dropdownIconOpen : ""}`}
+                      className={styles.dropdownIcon}
                       viewBox="0 0 20 20"
                       fill="currentColor"
                       aria-hidden="true"
@@ -99,7 +71,7 @@ export default function Header() {
 
                   {/* Mega Menu Dropdown */}
                   <div
-                    className={`${styles.megaMenu} ${megaMenuOpen ? styles.megaMenuVisible : ""}`}
+                    className={styles.megaMenu}
                     role="menu"
                     aria-label="Services Mega Menu"
                   >
