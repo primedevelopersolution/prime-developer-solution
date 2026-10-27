@@ -5,6 +5,7 @@ import { faqCategories } from "@/data/faqData";
 import ServiceCard from "@/components/ServiceCard";
 import FaqAccordion from "@/components/FaqAccordion";
 import HeroSlider from "@/components/HeroSlider";
+import JsonLd from "@/components/JsonLd";
 import {
   IconAlertTriangle,
   IconCheck,
@@ -31,8 +32,22 @@ export default function HomePage() {
   // Keep exactly 4 curated high-impact FAQs on the homepage
   const homeFaqs = faqCategories.flatMap((cat) => cat.faqs).slice(0, 4);
 
+  const homeFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: homeFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={homeFaqSchema} />
       {/* 1. Interactive Hero Slider with Authentic Background & Official Brand Logo */}
       <HeroSlider />
 

@@ -82,10 +82,17 @@ export default async function ServiceDetailPage({ params }) {
       url: siteConfig.url,
       logo: `${siteConfig.url}/prime-developer-solution-logo.png`,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Worldwide",
-    },
+    areaServed: [
+      { "@type": "City", name: "Mumbai" },
+      { "@type": "City", name: "Navi Mumbai" },
+      { "@type": "City", name: "Thane" },
+      { "@type": "AdministrativeArea", name: "Maharashtra" },
+      { "@type": "Country", name: "India" },
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "AdministrativeArea", name: "Worldwide" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: service.category,
