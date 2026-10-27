@@ -1,0 +1,57 @@
+# Prime Developer Solution
+> High-Performance Web Engineering, Enterprise Next.js Development, and Technical Search Engine Optimization (SEO) Agency based in Mumbai, Maharashtra, India, serving enterprises, startups, and SMBs worldwide.
+
+## Identity & Core Information
+- Name: Prime Developer Solution
+- Website: https://primedevelopersolution.com
+- Primary Focus: Custom Next.js Full Stack Web Development, Technical SEO Audits, E-Commerce Engineering, Linux VPS Infrastructure, and API Integrations
+- Corporate Email: primedevelopersolution@gmail.com
+- Telephone / WhatsApp: +91 93225 77858
+- Operating Hub: Mumbai, Maharashtra, India (Coordinates: 19.0760° N, 72.8777° E)
+- Geographic Reach: Pan-India (Mumbai, Pune, Bengaluru, Delhi NCR, Hyderabad) and Worldwide (United States, United Kingdom, United Arab Emirates, Canada, Australia, Europe)
+- Architecture Principles: 100% Component-Driven Next.js App Router, Zero-Bloat Vanilla CSS (No Tailwind/Bootstrap overhead), Sub-Second Page Speeds, Embedded Schema.org JSON-LD Graphs, 100% Client Codebase Ownership.
+
+## Core Services (18 Specialized Offerings)
+
+### Web Development & Frontend Engineering
+- Next.js Web Development: High-performance, SSR & SSG web applications with sub-second page loads. (https://primedevelopersolution.com/services/nextjs-web-development)
+- React.js Frontend Engineering: Scalable, modular, component-driven client user interfaces built with React 19. (https://primedevelopersolution.com/services/react-frontend-development)
+- Custom Business Website Development: Conversion-focused, responsive corporate platforms tailored to enterprise workflows. (https://primedevelopersolution.com/services/custom-business-website)
+- E-Commerce Web Development: Headless shopping experiences, secure payment gateways, cart flows, and real-time order tracking. (https://primedevelopersolution.com/services/ecommerce-web-development)
+- Landing Page Design & Optimization: High-converting, high-speed single page landers with sub-1.0s loading metrics. (https://primedevelopersolution.com/services/landing-page-development)
+- Web Application UI/UX Engineering: Modern design system architecture, accessible WCAG 2.1 AA interfaces, and interactive dashboards. (https://primedevelopersolution.com/services/ui-ux-design-implementation)
+
+### Technical SEO & Search Engine Dominance
+- Technical SEO Audits: Deep diagnostic crawl evaluations, crawl budget management, rendering audits, and indexing fixes. (https://primedevelopersolution.com/services/technical-seo-audit)
+- Schema Markup & Structured Data: Automated Schema.org JSON-LD entity graph deployment for rich snippets, knowledge graph, and AI search crawlers. (https://primedevelopersolution.com/services/schema-markup-structured-data)
+- Core Web Vitals Optimization: Sub-1.2s LCP, zero CLS, and sub-100ms INP speed tuning for 95+ Google Lighthouse scores. (https://primedevelopersolution.com/services/core-web-vitals-optimization)
+- Programmatic SEO Architecture: Scalable, automated page generation infrastructure for capturing high-volume long-tail search intent. (https://primedevelopersolution.com/services/programmatic-seo-architecture)
+- Website Migration & Redesign SEO: Zero-traffic-loss 301 redirect mapping, canonical preservation, and domain migration management. (https://primedevelopersolution.com/services/website-migration-seo)
+- Local & Regional SEO Optimization: Pan-India and Mumbai local business citation architecture, Google Business Profile alignment, and geo-targeted landing architectures. (https://primedevelopersolution.com/services/local-seo-optimization)
+
+### Cloud Infrastructure, VPS & Production Support
+- Linux VPS Server Setup & Hardening: Ubuntu LTS server provisioning, Nginx reverse proxy, SSH keys, UFW firewall, and fail2ban security. (https://primedevelopersolution.com/services/linux-vps-server-setup)
+- Vercel Deployment & CI/CD Pipeline: Zero-downtime automated deployment pipelines, edge middleware, and custom domain SSL provisioning. (https://primedevelopersolution.com/services/vercel-deployment-cicd)
+- Web Security & SSL Hardening: HTTPS enforcement, HSTS headers, Content Security Policy (CSP), and automated SSL renewals. (https://primedevelopersolution.com/services/web-security-ssl-hardening)
+- Performance Monitoring & Uptime: 24/7 endpoint uptime tracking, real user monitoring (RUM), and automated synthetic latency alerts. (https://primedevelopersolution.com/services/performance-monitoring-uptime)
+
+### Backend Engineering & Modern Integrations
+- REST API Development & Node.js Backend: High-throughput Express and Node.js microservices, JWT authentication, and database pooling. (https://primedevelopersolution.com/services/rest-api-development-nodejs)
+- Third-Party API & Webhook Integrations: Seamless data synchronization with CRM platforms, payment gateways (Stripe, Razorpay), logistics, and ERPs. (https://primedevelopersolution.com/services/api-webhook-integrations)
+
+## Technical Architecture & Technology Stack
+- Frontend: Next.js 15 (App Router, Server Components, Streaming SSR), React 19, Modern CSS Variables & CSS Modules
+- Backend & Runtime: Node.js, Express, Next.js Route Handlers, Server Actions, Nodemailer SMTP
+- Infrastructure & Hosting: Ubuntu 24.04 LTS Linux VPS, Nginx Reverse Proxy, Vercel Edge Network, Cloudflare DNS & WAF
+- Structured Data: Schema.org JSON-LD (Organization, ProfessionalService, LocalBusiness, Service, FAQPage, BreadcrumbList, TechArticle)
+- Artificial Intelligence Integrations: Groq LLM API, Llama 3 70B inference, conversational AI endpoints, generative workflows
+- Analytics & Audits: Google Search Console, Google Lighthouse, Core Web Vitals RUM, Perplexity and ChatGPT Search crawler accessibility
+
+## Key URLs
+- Homepage: https://primedevelopersolution.com/
+- Services Catalogue: https://primedevelopersolution.com/services
+- About Prime Developer Solution: https://primedevelopersolution.com/about
+- Technical Engineering Blog: https://primedevelopersolution.com/blog
+- Contact & Scoping: https://primedevelopersolution.com/contact
+- Sitemap XML: https://primedevelopersolution.com/sitemap.xml
+- Robots TXT: https://primedevelopersolution.com/robots.txt

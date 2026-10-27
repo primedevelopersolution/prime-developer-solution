@@ -83,7 +83,8 @@ export default function AboutPage() {
               >
                 <Image
                   src="/images/about-collaboration.jpg"
-                  alt="Prime Developer Solution Software Engineers and System Architects Collaborating"
+                  alt="Prime Developer Solution Software Engineers and System Architects Collaborating on High-Performance Web Architecture"
+                  title="Prime Developer Solution Engineering Team - Modern Full-Stack Development and SEO Architecture"
                   width={680}
                   height={440}
                   style={{

@@ -126,7 +126,8 @@ export default async function BlogPostPage({ params }) {
           >
             <Image
               src={article.image || "/images/service-business-web.jpg"}
-              alt={article.title}
+              alt={`${article.title} - Comprehensive Engineering & Technical SEO Guide`}
+              title={`${article.title} - Prime Developer Solution Architecture`}
               fill
               priority
               sizes="(max-width: 860px) 100vw, 860px"

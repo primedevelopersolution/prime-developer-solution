@@ -15,7 +15,8 @@ export default function Footer() {
           <Link href="/" aria-label="Prime Developer Solution Homepage">
             <Image
               src="/logo-trimmed-dark.png"
-              alt={`${siteConfig.name} Logo`}
+              alt="Prime Developer Solution - Enterprise Web Development, Technical SEO Audits & Linux Cloud Hosting"
+              title="Prime Developer Solution - Global Web Engineering & Search Dominance Agency"
               width={280}
               height={72}
               style={{ height: "72px", width: "auto", maxHeight: "72px" }}
@@ -138,11 +139,6 @@ export default function Footer() {
             <li>
               <Link href="/blog" className={styles.footerLink}>
                 Knowledge Center
-              </Link>
-            </li>
-            <li>
-              <Link href="/faq" className={styles.footerLink}>
-                Frequently Asked Questions
               </Link>
             </li>
             <li>

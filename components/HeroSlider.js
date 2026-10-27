@@ -158,7 +158,8 @@ export default function HeroSlider() {
                     <div className={styles.logoBox}>
                       <Image
                         src="/logo-trimmed.png"
-                        alt={`${siteConfig.name} Official Brand Logo`}
+                        alt="Prime Developer Solution - Next.js Full Stack Web Development & Technical SEO Services"
+                        title="Prime Developer Solution - Modern React, Next.js & Technical SEO Engineering"
                         width={280}
                         height={110}
                         style={{ width: "auto", height: "auto" }}
@@ -167,7 +168,8 @@ export default function HeroSlider() {
                       />
                       <Image
                         src="/logo-trimmed-dark.png"
-                        alt={`${siteConfig.name} Official Brand Logo`}
+                        alt="Prime Developer Solution - Enterprise Web Applications, E-Commerce & SEO Architecture"
+                        title="Prime Developer Solution - Custom Web Applications & Production Cloud Deployments"
                         width={280}
                         height={110}
                         style={{ width: "auto", height: "auto" }}

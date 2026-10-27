@@ -44,16 +44,16 @@ export default function FaqAccordion({ items }) {
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
             </button>
-            {isOpen && (
-              <div
-                id={`faq-panel-${index}`}
-                role="region"
-                aria-labelledby={`faq-btn-${index}`}
-                className={styles.panel}
-              >
-                <p>{a}</p>
+            <div
+              id={`faq-panel-${index}`}
+              role="region"
+              aria-labelledby={`faq-btn-${index}`}
+              className={`${styles.panelWrapper} ${isOpen ? styles.panelOpen : ""}`}
+            >
+              <div className={styles.panelInner}>
+                <p className={styles.answerText}>{a}</p>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

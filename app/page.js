@@ -436,8 +436,8 @@ export default function HomePage() {
           <FaqAccordion items={homeFaqs} />
 
           <div style={{ textAlign: "center", marginTop: "2rem" }}>
-            <Link href="/faq" style={{ fontWeight: 600, color: "var(--color-primary)", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
-              Have more questions? Read our full FAQ guide <IconArrowRight size={16} />
+            <Link href="/contact" style={{ fontWeight: 600, color: "var(--color-primary)", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+              Have more questions? Discuss your requirements with our engineers <IconArrowRight size={16} />
             </Link>
           </div>
         </div>

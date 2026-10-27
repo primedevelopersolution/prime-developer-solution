@@ -28,7 +28,8 @@ export default function Header() {
           <div className={styles.logoWrapper}>
             <Image
               src="/logo-trimmed-dark.png"
-              alt={`${siteConfig.name} Official Logo`}
+              alt="Prime Developer Solution - Next.js Full Stack Web Development & Technical SEO Agency"
+              title="Prime Developer Solution - High-Performance Web Engineering & Technical SEO"
               width={180}
               height={46}
               style={{ height: "46px", width: "auto", maxHeight: "46px" }}

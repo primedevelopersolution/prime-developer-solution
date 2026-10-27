@@ -214,7 +214,8 @@ export default async function ServiceDetailPage({ params }) {
                 >
                   <Image
                     src={service.image || "/images/page-hero-bg.jpg"}
-                    alt={`${service.title} Technical Architecture`}
+                    alt={`${service.title} - Modern Engineering Architecture by Prime Developer Solution`}
+                    title={`${service.title} - Prime Developer Solution Web Engineering & Search Optimization`}
                     width={400}
                     height={220}
                     style={{ width: "100%", height: "200px", objectFit: "cover", display: "block" }}

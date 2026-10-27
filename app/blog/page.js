@@ -76,7 +76,8 @@ export default function BlogIndexPage() {
                 <div style={{ position: "relative", width: "100%", height: "200px" }}>
                   <Image
                     src={article.image || "/images/service-business-web.jpg"}
-                    alt={article.title}
+                    alt={`${article.title} - Web Development & Technical SEO Guide`}
+                    title={`${article.title} - Prime Developer Solution Insights`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     style={{ objectFit: "cover" }}
