@@ -149,6 +149,47 @@ export default function ContactPage() {
                   </div>
                 </div>
 
+                {/* Regional & Global Coverage */}
+                <div
+                  className="card"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "1.25rem",
+                    padding: "1.25rem 1.5rem",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "48px",
+                      height: "48px",
+                      borderRadius: "var(--radius-md)",
+                      backgroundColor: "var(--bg-light-blue)",
+                      color: "var(--color-primary)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 600 }}>
+                      Operational Hub & Global Coverage
+                    </div>
+                    <div style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--text-heading)" }}>
+                      Mumbai, Maharashtra, India
+                    </div>
+                    <div style={{ fontSize: "0.825rem", color: "var(--text-muted)" }}>
+                      Serving Mumbai, Maharashtra, Pan-India & Worldwide (USA, UK, UAE)
+                    </div>
+                  </div>
+                </div>
+
                 {/* Social Connect Box */}
                 <div
                   className="card"

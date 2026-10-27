@@ -84,12 +84,12 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
-  // Global Schema.org Organization & WebSite JSON-LD
+  // Global Schema.org Organization, LocalBusiness & WebSite JSON-LD
   const organizationSchema = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
         "@id": `${siteConfig.url}/#organization`,
         name: siteConfig.name,
         legalName: siteConfig.legalName,
@@ -103,15 +103,49 @@ export default function RootLayout({ children }) {
         image: {
           "@id": `${siteConfig.url}/#logo`,
         },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Mumbai",
+          addressRegion: "Maharashtra",
+          postalCode: "400001",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: "19.0760",
+          longitude: "72.8777",
+        },
         contactPoint: [
           {
             "@type": "ContactPoint",
             telephone: siteConfig.phone,
             contactType: "customer service",
             email: siteConfig.email,
-            areaServed: ["IN", "US", "AE", "Worldwide"],
-            availableLanguage: ["English", "Hindi"],
+            areaServed: [
+              "Mumbai",
+              "Navi Mumbai",
+              "Thane",
+              "Pune",
+              "Maharashtra",
+              "India",
+              "United States",
+              "United Kingdom",
+              "United Arab Emirates",
+              "Worldwide",
+            ],
+            availableLanguage: ["English", "Hindi", "Marathi"],
           },
+        ],
+        areaServed: [
+          { "@type": "City", name: "Mumbai" },
+          { "@type": "City", name: "Navi Mumbai" },
+          { "@type": "City", name: "Thane" },
+          { "@type": "AdministrativeArea", name: "Maharashtra" },
+          { "@type": "Country", name: "India" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Country", name: "United Kingdom" },
+          { "@type": "Country", name: "United Arab Emirates" },
+          { "@type": "AdministrativeArea", name: "Worldwide" },
         ],
         sameAs: [
           siteConfig.socials.instagram,

@@ -64,10 +64,10 @@ export default function AboutPage() {
                 Too many small and medium-sized businesses invest substantial budgets into websites that look attractive on the surface but are fundamentally crippled underneath: bloated with sluggish page builders, plagued by fragile plugin updates, inaccessible on smartphones, and invisible to search engines.
               </p>
               <p>
-                <strong>Prime Developer Solution</strong> was established with a clear mission: to provide businesses with the same high standards of modern software engineering, web performance, and technical SEO that tech-forward enterprises rely upon.
+                Headquartered in <strong>Mumbai, Maharashtra</strong>, <strong>Prime Developer Solution</strong> delivers commercial web engineering and technical SEO services for enterprises across <strong>Mumbai, Pune, Thane, Navi Mumbai, and Pan-India</strong>, as well as international clients in the <strong>United States, United Kingdom, and the United Arab Emirates</strong>.
               </p>
               <p>
-                We do not sell pre-packaged generic templates. Every website and web platform we engineer is tailored to our clients&apos; commercial objectives, written with clean, maintainable code, and optimized from the ground up for organic search discoverability.
+                We do not sell pre-packaged generic templates. Every website and web platform we engineer is tailored to our clients&apos; commercial objectives, written with clean, maintainable code, and optimized from the ground up for first-page Google search discoverability.
               </p>
             </div>
 

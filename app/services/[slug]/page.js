@@ -322,6 +322,31 @@ export default async function ServiceDetailPage({ params }) {
             </table>
           </div>
 
+          {/* Geographic Search Authority & Delivery Scope (Mumbai, Maharashtra, India & Worldwide) */}
+          <div style={{ backgroundColor: "var(--bg-light-blue)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "2.5rem 2rem", marginBottom: "4rem" }}>
+            <div style={{ maxWidth: "780px", marginBottom: "1.5rem" }}>
+              <span className="badge badge-navy">Geographic Search Authority</span>
+              <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>
+                Delivering {service.title} in Mumbai, Maharashtra, Pan-India & Global Markets
+              </h3>
+              <p style={{ color: "var(--text-body)", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "1rem" }}>
+                Prime Developer Solution engineers <strong>{service.title.toLowerCase()}</strong> to rank on the first page of Google for clients searching in <strong>Mumbai, Thane, Navi Mumbai, Pune, and throughout Maharashtra</strong>. Every build carries connected Schema.org LocalBusiness microdata, geographic coordinates, and targeted meta keywords that signal immediate regional relevance to Googlebot.
+              </p>
+              <p style={{ color: "var(--text-body)", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "1rem" }}>
+                Beyond regional search dominance in India, our Next.js and cloud architectures are engineered for international commercial discovery. Clients in the <strong>United States, United Kingdom, UAE / Dubai, and Europe</strong> benefit from global edge serverless CDN routing, sub-second TTFB, and strict compliance with international search crawler directives.
+              </p>
+              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", fontSize: "0.825rem", color: "var(--color-primary)", fontWeight: 600 }}>
+                <span>✓ Mumbai Corporate Delivery</span>
+                <span>•</span>
+                <span>✓ Maharashtra Industrial MIDC Coverage</span>
+                <span>•</span>
+                <span>✓ Pan-India Service Scope</span>
+                <span>•</span>
+                <span>✓ Global International Deployments</span>
+              </div>
+            </div>
+          </div>
+
           {/* Common Problems Solved Section */}
           {service.commonProblemsSolved && service.commonProblemsSolved.length > 0 && (
             <div className="section-bg-neutral" style={{ padding: "3rem", borderRadius: "var(--radius-xl)", marginBottom: "4rem" }}>

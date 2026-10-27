@@ -108,6 +108,94 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 3.5. Geographic Scope & Keyword-Optimized Authority Section */}
+      <section className="section section-bg-light">
+        <div className="container">
+          <div className="section-header">
+            <span className="badge badge-navy">Global & Regional Authority</span>
+            <h2 className="section-title">Premier Web Engineering & Technical SEO in Mumbai, India & Global Markets</h2>
+            <p className="section-subtitle">
+              Engineered to dominate Google search results locally in Mumbai and Maharashtra, across all Indian commercial hubs, and in competitive international markets.
+            </p>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "2.5rem", marginBottom: "3rem" }}>
+            <div style={{ backgroundColor: "var(--bg-card)", padding: "2.25rem", borderRadius: "var(--radius-xl)", border: "1px solid var(--border-subtle)", boxShadow: "var(--shadow-sm)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "1rem" }}>
+                <span className="badge" style={{ margin: 0 }}>Local & Pan-India Search Dominance</span>
+              </div>
+              <h3 style={{ fontSize: "1.45rem", marginBottom: "1rem", color: "var(--text-heading)" }}>
+                Rank on the First Page of Google in Mumbai, Maharashtra & India
+              </h3>
+              <p style={{ fontSize: "0.95rem", lineHeight: 1.7, color: "var(--text-body)", marginBottom: "1rem" }}>
+                When corporate buyers, industrial procurement heads, and local customers search for your commercial solutions in <strong>Mumbai, Thane, Navi Mumbai, Pune, and across Maharashtra</strong>, your website must appear on the first page of Google. We specialize in building authoritative <Link href="/services/business-website-development" style={{ fontWeight: 600, color: "var(--color-primary)" }}>business websites</Link> that rank top for high-intent search queries.
+              </p>
+              <p style={{ fontSize: "0.95rem", lineHeight: 1.7, color: "var(--text-body)", marginBottom: "1rem" }}>
+                By pairing bespoke <Link href="/services/nextjs-react-development" style={{ fontWeight: 600, color: "var(--color-primary)" }}>Next.js and React development</Link> with rigorous <Link href="/services/technical-seo" style={{ fontWeight: 600, color: "var(--color-primary)" }}>technical SEO audits</Link>, we eliminate crawl errors, optimize canonical tags, and implement verified <Link href="/services/schema-markup" style={{ fontWeight: 600, color: "var(--color-primary)" }}>Schema.org JSON-LD microdata</Link> that guarantees Google understands your exact location, services, and commercial offerings.
+              </p>
+              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", fontSize: "0.825rem", color: "var(--text-muted)" }}>
+                <span style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.3rem 0.65rem", borderRadius: "var(--radius-sm)", border: "1px solid var(--border-subtle)" }}>Mumbai Web Development</span>
+                <span style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.3rem 0.65rem", borderRadius: "var(--radius-sm)", border: "1px solid var(--border-subtle)" }}>Maharashtra Technical SEO</span>
+                <span style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.3rem 0.65rem", borderRadius: "var(--radius-sm)", border: "1px solid var(--border-subtle)" }}>Pan-India Corporate Portals</span>
+              </div>
+            </div>
+
+            <div style={{ backgroundColor: "var(--bg-card)", padding: "2.25rem", borderRadius: "var(--radius-xl)", border: "1px solid var(--border-subtle)", boxShadow: "var(--shadow-sm)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "1rem" }}>
+                <span className="badge badge-cyan" style={{ margin: 0 }}>International & Export Engineering</span>
+              </div>
+              <h3 style={{ fontSize: "1.45rem", marginBottom: "1rem", color: "var(--text-heading)" }}>
+                Global Search Visibility for United States, UK, UAE & Worldwide Clients
+              </h3>
+              <p style={{ fontSize: "0.95rem", lineHeight: 1.7, color: "var(--text-body)", marginBottom: "1rem" }}>
+                For enterprises competing in North America, the United Kingdom, the Middle East (Dubai/UAE), and Europe, search algorithms prioritize lightning-fast page experience and clean server response times. We build edge-cached <Link href="/services/ecommerce-development" style={{ fontWeight: 600, color: "var(--color-primary)" }}>headless e-commerce storefronts</Link> and scalable corporate web architectures designed to rank globally.
+              </p>
+              <p style={{ fontSize: "0.95rem", lineHeight: 1.7, color: "var(--text-body)", marginBottom: "1rem" }}>
+                Our proprietary optimization methodologies target sub-1.0s <Link href="/services/speed-core-web-vitals" style={{ fontWeight: 600, color: "var(--color-primary)" }}>Core Web Vitals</Link>, zero layout shifts, and hardened <Link href="/services/vps-server-setup" style={{ fontWeight: 600, color: "var(--color-primary)" }}>Ubuntu Linux VPS hosting</Link> with Nginx reverse proxy routing. Whether your customer is searching in New York, London, Dubai, or Mumbai, your pages load instantly and rank higher than sluggish competitors.
+              </p>
+              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", fontSize: "0.825rem", color: "var(--text-muted)" }}>
+                <span style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.3rem 0.65rem", borderRadius: "var(--radius-sm)", border: "1px solid var(--border-subtle)" }}>Global Edge CDN</span>
+                <span style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.3rem 0.65rem", borderRadius: "var(--radius-sm)", border: "1px solid var(--border-subtle)" }}>International Schema</span>
+                <span style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.3rem 0.65rem", borderRadius: "var(--radius-sm)", border: "1px solid var(--border-subtle)" }}>Sub-1.0s Global Speed</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Service Anchor Directory */}
+          <div style={{ backgroundColor: "var(--bg-card)", padding: "1.75rem 2rem", borderRadius: "var(--radius-lg)", border: "1px solid var(--border-subtle)" }}>
+            <div style={{ fontWeight: 700, fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-primary)", marginBottom: "0.75rem" }}>
+              Explore Specific Commercial Capabilities & Targeted Solutions:
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem 1.25rem", fontSize: "0.9rem" }}>
+              <Link href="/services/business-website-development" style={{ color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                Business Website Development Mumbai
+              </Link>
+              <Link href="/services/nextjs-react-development" style={{ color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                Next.js & React Web Apps India
+              </Link>
+              <Link href="/services/technical-seo" style={{ color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                Technical SEO Audits Maharashtra
+              </Link>
+              <Link href="/services/ecommerce-development" style={{ color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                Headless E-Commerce Storefronts
+              </Link>
+              <Link href="/services/speed-core-web-vitals" style={{ color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                Core Web Vitals Speed Optimization
+              </Link>
+              <Link href="/services/vps-server-setup" style={{ color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                Ubuntu Linux VPS & Nginx Setup
+              </Link>
+              <Link href="/services/business-email-setup" style={{ color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                Business Email & DNS Security
+              </Link>
+              <Link href="/services/api-backend-development" style={{ color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                Custom REST API & Webhooks
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4. Common Problems We Solve */}
       <section className="section section-bg-neutral">
         <div className="container">

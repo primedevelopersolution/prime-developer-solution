@@ -20,12 +20,12 @@
   gap: 1.25rem;
 }
 
-/* Zero white background box - clean transparent footer logo */
+/* Prominent, wide, transparent footer logo */
 .footerLogo {
-  height: 48px !important;
-  max-height: 48px !important;
+  height: 72px !important;
+  max-height: 72px !important;
   width: auto !important;
-  max-width: 180px !important;
+  max-width: 280px !important;
   object-fit: contain;
   background: transparent;
   padding: 0;

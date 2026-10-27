@@ -16,9 +16,9 @@ export default function Footer() {
             <Image
               src="/logo-trimmed-dark.png"
               alt={`${siteConfig.name} Logo`}
-              width={180}
-              height={48}
-              style={{ height: "48px", width: "auto", maxHeight: "48px" }}
+              width={280}
+              height={72}
+              style={{ height: "72px", width: "auto", maxHeight: "72px" }}
               className={styles.footerLogo}
             />
           </Link>
@@ -180,6 +180,54 @@ export default function Footer() {
               <div style={{ fontSize: "0.8rem", color: "#94A3B8" }}>{siteConfig.businessHours}</div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Regional & Global Geographic SEO Directory */}
+      <div className="container" style={{ paddingTop: "2rem", paddingBottom: "2rem", borderTop: "1px solid rgba(255, 255, 255, 0.1)", marginBottom: "1rem" }}>
+        <div style={{ fontSize: "0.8rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-cyan)", marginBottom: "0.75rem" }}>
+          Targeted Search Capabilities & Regional Coverage (Mumbai, Maharashtra, India & Worldwide):
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem 1.25rem", fontSize: "0.85rem", color: "#94A3B8", lineHeight: 1.6 }}>
+          <Link href="/services/business-website-development" className={styles.footerLink}>
+            Web Development Company Mumbai
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/nextjs-react-development" className={styles.footerLink}>
+            Next.js Web Development India
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/technical-seo" className={styles.footerLink}>
+            Technical SEO Agency Maharashtra
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/ecommerce-development" className={styles.footerLink}>
+            Headless E-Commerce Development India
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/speed-core-web-vitals" className={styles.footerLink}>
+            Website Speed & Core Web Vitals Mumbai
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/vps-server-setup" className={styles.footerLink}>
+            Ubuntu Linux VPS & Nginx Setup India
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/business-email-setup" className={styles.footerLink}>
+            Business Email & DNS Security Setup
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/schema-markup" className={styles.footerLink}>
+            Schema.org JSON-LD Structured Data
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/api-backend-development" className={styles.footerLink}>
+            Custom REST API & Webhook Engineering
+          </Link>
+          <span style={{ color: "rgba(255, 255, 255, 0.2)" }}>•</span>
+          <Link href="/services/landing-page-development" className={styles.footerLink}>
+            High-Converting Landing Pages Mumbai
+          </Link>
         </div>
       </div>
 
