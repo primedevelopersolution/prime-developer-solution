@@ -188,7 +188,7 @@ export default async function ServiceDetailPage({ params }) {
               </div>
             </div>
 
-            {/* Right Column: Branded Architecture Card & Consultation */}
+            {/* Right Column: Service Feature Image & Consultation Box */}
             <div>
               <div
                 style={{
@@ -197,30 +197,28 @@ export default async function ServiceDetailPage({ params }) {
                   overflow: "hidden",
                   boxShadow: "var(--shadow-lg)",
                   border: "1px solid var(--border-subtle)",
-                  padding: "2rem",
+                  padding: "1.75rem",
                   marginBottom: "2rem",
                   textAlign: "center",
                 }}
               >
+                {/* Authentic Photographic Feature Image */}
                 <div
                   style={{
-                    backgroundColor: "#FFFFFF",
-                    padding: "1.25rem",
+                    position: "relative",
                     borderRadius: "var(--radius-lg)",
-                    border: "1px solid rgba(8, 120, 249, 0.2)",
-                    boxShadow: "0 4px 15px rgba(8, 120, 249, 0.1)",
-                    display: "inline-block",
-                    maxWidth: "240px",
-                    width: "100%",
-                    marginBottom: "1.25rem",
+                    overflow: "hidden",
+                    marginBottom: "1.5rem",
+                    border: "1px solid var(--border-subtle)",
                   }}
                 >
                   <Image
-                    src="/prime-developer-solution-logo.png"
-                    alt={`${service.title} - Prime Developer Solution`}
-                    width={220}
-                    height={150}
-                    style={{ width: "100%", height: "auto", display: "block" }}
+                    src={service.image || "/images/page-hero-bg.jpg"}
+                    alt={`${service.title} Technical Architecture`}
+                    width={400}
+                    height={220}
+                    style={{ width: "100%", height: "200px", objectFit: "cover", display: "block" }}
+                    priority
                   />
                 </div>
 
@@ -250,7 +248,7 @@ export default async function ServiceDetailPage({ params }) {
                 {/* Business Value Highlight */}
                 <div
                   style={{
-                    backgroundColor: "var(--bg-light-neutral)",
+                    backgroundColor: "var(--bg-light-blue)",
                     borderLeft: "4px solid var(--color-primary)",
                     padding: "1rem 1.25rem",
                     borderRadius: "0 var(--radius-sm) var(--radius-sm) 0",
@@ -261,7 +259,7 @@ export default async function ServiceDetailPage({ params }) {
                   <div style={{ fontWeight: 700, fontSize: "0.775rem", textTransform: "uppercase", color: "var(--color-primary)", marginBottom: "0.25rem" }}>
                     Expected Commercial Value
                   </div>
-                  <p style={{ fontSize: "0.925rem", lineHeight: 1.6, color: "var(--color-navy)", margin: 0 }}>
+                  <p style={{ fontSize: "0.925rem", lineHeight: 1.6, color: "var(--text-heading)", margin: 0 }}>
                     {service.businessBenefit}
                   </p>
                 </div>
@@ -282,6 +280,46 @@ export default async function ServiceDetailPage({ params }) {
                 </a>
               </div>
             </div>
+          </div>
+
+          {/* Service Architecture & Delivery Specifications Table */}
+          <div style={{ backgroundColor: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "2.5rem 2rem", marginBottom: "4rem", overflowX: "auto" }}>
+            <div style={{ maxWidth: "700px", marginBottom: "1.75rem" }}>
+              <span className="badge">Production Standards</span>
+              <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Technical Specifications for {service.title}</h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.925rem" }}>
+                Every engagement follows strict engineering protocols to guarantee security, search indexation, and operational longevity.
+              </p>
+            </div>
+
+            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.9rem" }}>
+              <tbody>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", width: "30%", backgroundColor: "var(--bg-light-blue)" }}>Core Framework & Runtime</th>
+                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Next.js App Router (React 19), Node.js, and pure CSS variables (Zero bloated UI dependencies)</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Rendering Strategy</th>
+                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Static Site Generation (SSG) with Server-Side Pre-Rendering (SSR) for instant sub-1.0s LCP</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Search Engine Optimization</th>
+                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Full Schema.org JSON-LD structured data, dynamic XML sitemaps, canonical tags, and Open Graph metadata</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Security & Data Integrity</th>
+                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>SSL / TLS encryption, strict CORS, authenticated SMTP form delivery via Nodemailer, and edge isolation</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Ownership & Licensing</th>
+                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>100% full repository source code and asset ownership transferred upon project delivery</td>
+                </tr>
+                <tr>
+                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Delivery & Verification</th>
+                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Pre-launch Lighthouse audit, Google Rich Results validation, and live automated lead notification testing</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           {/* Common Problems Solved Section */}

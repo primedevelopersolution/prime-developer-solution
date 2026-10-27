@@ -74,64 +74,26 @@ export default function AboutPage() {
             <div>
               <div
                 style={{
-                  backgroundColor: "var(--bg-card)",
+                  position: "relative",
                   borderRadius: "var(--radius-xl)",
                   overflow: "hidden",
                   boxShadow: "var(--shadow-xl)",
                   border: "1px solid var(--border-subtle)",
-                  padding: "2.5rem 2rem",
-                  textAlign: "center",
                 }}
               >
-                <div
+                <Image
+                  src="/images/about-collaboration.jpg"
+                  alt="Prime Developer Solution Software Engineers and System Architects Collaborating"
+                  width={680}
+                  height={440}
                   style={{
-                    padding: "0.5rem 0",
-                    display: "inline-block",
-                    maxWidth: "280px",
                     width: "100%",
-                    marginBottom: "1.5rem",
+                    height: "auto",
+                    display: "block",
+                    objectFit: "cover",
                   }}
-                >
-                  <Image
-                    src="/logo-trimmed-dark.png"
-                    alt="Prime Developer Solution Official Brand Logo"
-                    width={220}
-                    height={56}
-                    style={{ width: "auto", height: "auto", maxHeight: "56px", margin: "0 auto", display: "block" }}
-                  />
-                </div>
-
-                <h3 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>Prime Developer Solution</h3>
-                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginBottom: "1.25rem" }}>
-                  Digital Engineering & Technical SEO Practice
-                </p>
-
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(2, 1fr)",
-                    gap: "0.65rem",
-                    fontSize: "0.825rem",
-                    fontWeight: 600,
-                  }}
-                >
-                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                    <IconCheck size={16} color="var(--color-primary)" />
-                    <span>100% Bespoke Code</span>
-                  </div>
-                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                    <IconCheck size={16} color="var(--color-primary)" />
-                    <span>Next.js SSR</span>
-                  </div>
-                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                    <IconCheck size={16} color="var(--color-primary)" />
-                    <span>Schema.org JSON-LD</span>
-                  </div>
-                  <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "0.6rem", borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                    <IconCheck size={16} color="var(--color-primary)" />
-                    <span>Zero Database Risk</span>
-                  </div>
-                </div>
+                  priority
+                />
               </div>
             </div>
           </div>
@@ -227,6 +189,49 @@ export default function AboutPage() {
                   <p style={{ fontSize: "0.925rem" }}>
                     We discuss project timelines, technical constraints, and trade-offs candidly. You will always know what is being built, why specific technologies were chosen, and how your project is progressing.
                   </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Production Engineering Infrastructure Specifications */}
+          <div style={{ backgroundColor: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "3rem 2.5rem", marginBottom: "4rem" }}>
+            <div style={{ maxWidth: "750px", marginBottom: "2.5rem" }}>
+              <span className="badge badge-navy">Technical Architecture</span>
+              <h2 style={{ fontSize: "1.85rem", marginBottom: "0.5rem" }}>The Prime Developer Solution Engineering Standard</h2>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.95rem" }}>
+                We structure every client engagement around verified, modern software development practices. Here is how our architecture differs fundamentally from generic web design agencies.
+              </p>
+            </div>
+
+            <div className="grid-3" style={{ marginBottom: "2rem" }}>
+              <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "1.5rem", borderRadius: "var(--radius-lg)", border: "1px solid var(--border-subtle)" }}>
+                <h4 style={{ fontSize: "1.1rem", marginBottom: "0.5rem", color: "var(--color-primary)" }}>Frontend Architecture</h4>
+                <p style={{ fontSize: "0.875rem", color: "var(--text-body)", lineHeight: 1.6, marginBottom: "0.75rem" }}>
+                  Engineered using Next.js App Router and React Server Components. Pages are statically generated or server-rendered on demand, completely eliminating client-side rendering bottlenecks.
+                </p>
+                <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--text-heading)" }}>
+                  Key Deliverable: &lt; 1.0s LCP Core Web Vitals
+                </div>
+              </div>
+
+              <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "1.5rem", borderRadius: "var(--radius-lg)", border: "1px solid var(--border-subtle)" }}>
+                <h4 style={{ fontSize: "1.1rem", marginBottom: "0.5rem", color: "var(--color-primary)" }}>Technical SEO Engine</h4>
+                <p style={{ fontSize: "0.875rem", color: "var(--text-body)", lineHeight: 1.6, marginBottom: "0.75rem" }}>
+                  Every page carries connected Schema.org JSON-LD entity graphs, dynamic sitemaps, canonical tags, and Open Graph metadata, ensuring zero indexation warnings in Google Search Console.
+                </p>
+                <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--text-heading)" }}>
+                  Key Deliverable: 100% Rich Results Compatibility
+                </div>
+              </div>
+
+              <div style={{ backgroundColor: "var(--bg-light-blue)", padding: "1.5rem", borderRadius: "var(--radius-lg)", border: "1px solid var(--border-subtle)" }}>
+                <h4 style={{ fontSize: "1.1rem", marginBottom: "0.5rem", color: "var(--color-primary)" }}>Infrastructure & Cloud</h4>
+                <p style={{ fontSize: "0.875rem", color: "var(--text-body)", lineHeight: 1.6, marginBottom: "0.75rem" }}>
+                  Deployable to global edge serverless networks (Vercel) or hardened Ubuntu Linux VPS instances with Nginx reverse proxy, automated SSL auto-renewals, and PM2 process persistence.
+                </p>
+                <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--text-heading)" }}>
+                  Key Deliverable: 99.9% Uptime with Atomic Rollbacks
                 </div>
               </div>
             </div>
