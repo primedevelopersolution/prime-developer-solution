@@ -143,7 +143,7 @@ export default function AboutPage() {
           </div>
 
           {/* Our Core Principles */}
-          <div className="section-bg-neutral" style={{ padding: "3rem", borderRadius: "var(--radius-xl)", marginBottom: "4rem" }}>
+          <div className="section-bg-neutral" style={{ padding: "clamp(1.5rem, 4vw, 3rem)", borderRadius: "var(--radius-xl)", marginBottom: "4rem" }}>
             <div style={{ maxWidth: "700px", marginBottom: "2.5rem" }}>
               <span className="badge">Our Philosophy</span>
               <h2>How We Approach Web Development & Technical Problem-Solving</h2>
@@ -196,7 +196,7 @@ export default function AboutPage() {
           </div>
 
           {/* Production Engineering Infrastructure Specifications */}
-          <div style={{ backgroundColor: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "3rem 2.5rem", marginBottom: "4rem" }}>
+          <div style={{ backgroundColor: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 3.5vw, 2.5rem)", marginBottom: "4rem" }}>
             <div style={{ maxWidth: "750px", marginBottom: "2.5rem" }}>
               <span className="badge badge-navy">Technical Architecture</span>
               <h2 style={{ fontSize: "1.85rem", marginBottom: "0.5rem" }}>The Prime Developer Solution Engineering Standard</h2>

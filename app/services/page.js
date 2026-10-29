@@ -206,11 +206,11 @@ export default function ServicesPage() {
           {/* Enterprise Engineering Delivery Standards */}
           <div
             style={{
-              marginTop: "5rem",
+              marginTop: "clamp(3rem, 6vw, 5rem)",
               backgroundColor: "var(--bg-card)",
               border: "1px solid var(--border-subtle)",
               borderRadius: "var(--radius-xl)",
-              padding: "3.5rem 2.5rem",
+              padding: "clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 3.5vw, 2.5rem)",
               boxShadow: "var(--shadow-md)",
             }}
           >

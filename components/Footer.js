@@ -1,11 +1,20 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/siteConfig";
 import { IconArrowRight } from "./Icons";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
+  const pathname = usePathname();
   const currentYear = new Date().getFullYear();
+
+  // Hide public footer on all admin routes
+  if (pathname && pathname.startsWith("/admin")) {
+    return null;
+  }
 
   return (
     <footer className={styles.footer}>
@@ -17,8 +26,8 @@ export default function Footer() {
               src="/logo-trimmed-dark.png"
               alt="Prime Developer Solution - Enterprise Web Development, Technical SEO Audits & Linux Cloud Hosting"
               title="Prime Developer Solution - Global Web Engineering & Search Dominance Agency"
-              width={280}
-              height={72}
+              width={903}
+              height={534}
               style={{ height: "72px", width: "auto", maxHeight: "72px" }}
               className={styles.footerLogo}
             />

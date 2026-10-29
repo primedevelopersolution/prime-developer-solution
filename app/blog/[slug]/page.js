@@ -3,19 +3,16 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
+import BlogContentRenderer from "@/components/BlogContentRenderer";
 import { IconArrowRight } from "@/components/Icons";
-import { blogData } from "@/data/blogData";
+import { getPostBySlug } from "@/lib/blogStorage";
 import { siteConfig } from "@/lib/siteConfig";
 
-export async function generateStaticParams() {
-  return blogData.map((post) => ({
-    slug: post.slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const article = blogData.find((a) => a.slug === slug);
+  const article = await getPostBySlug(slug);
 
   if (!article) {
     return {
@@ -23,40 +20,55 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const metaTitle = article.seo?.metaTitle || `${article.title} | ${siteConfig.name}`;
+  const metaDescription = article.seo?.metaDescription || article.summary;
+  const metaKeywords = article.seo?.metaKeywords
+    ? article.seo.metaKeywords.split(",").map((k) => k.trim())
+    : article.tags || [];
+  const canonicalUrl = article.seo?.canonicalUrl || `/blog/${article.slug}`;
+  const ogImageUrl = article.seo?.ogImage || article.image || "/prime-developer-solution-logo.png";
+
   return {
-    title: `${article.title} | ${siteConfig.name}`,
-    description: article.summary,
+    title: metaTitle,
+    description: metaDescription,
+    keywords: metaKeywords,
     alternates: {
-      canonical: `/blog/${article.slug}`,
+      canonical: canonicalUrl,
+    },
+    robots: {
+      index: !article.seo?.noIndex,
+      follow: !article.seo?.noIndex,
     },
     openGraph: {
-      title: article.title,
-      description: article.summary,
+      title: metaTitle,
+      description: metaDescription,
       url: `${siteConfig.url}/blog/${article.slug}`,
       type: "article",
-      publishedTime: article.date,
+      publishedTime: article.publishedAt || article.date,
+      modifiedTime: article.updatedAt,
       authors: [article.author],
+      tags: article.tags,
       images: [
         {
-          url: "/prime-developer-solution-logo.png",
-          width: 1024,
-          height: 1024,
-          alt: article.title,
+          url: ogImageUrl.startsWith("http") ? ogImageUrl : `${siteConfig.url}${ogImageUrl}`,
+          width: 1200,
+          height: 630,
+          alt: article.imageAlt || article.title,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
-      description: article.summary,
-      images: ["/prime-developer-solution-logo.png"],
+      title: metaTitle,
+      description: metaDescription,
+      images: [ogImageUrl.startsWith("http") ? ogImageUrl : `${siteConfig.url}${ogImageUrl}`],
     },
   };
 }
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const article = blogData.find((a) => a.slug === slug);
+  const article = await getPostBySlug(slug);
 
   if (!article) {
     notFound();
@@ -68,17 +80,21 @@ export default async function BlogPostPage({ params }) {
     { name: article.title, href: `/blog/${article.slug}` },
   ];
 
+  const ogImageUrl = article.seo?.ogImage || article.image || "/prime-developer-solution-logo.png";
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: article.title,
     description: article.summary,
-    image: `${siteConfig.url}/prime-developer-solution-logo.png`,
-    datePublished: article.date,
-    dateModified: article.date,
+    image: ogImageUrl.startsWith("http") ? ogImageUrl : `${siteConfig.url}${ogImageUrl}`,
+    datePublished: article.publishedAt || article.date,
+    dateModified: article.updatedAt || article.publishedAt || article.date,
+    keywords: article.seo?.metaKeywords || (article.tags || []).join(", "),
+    articleSection: article.category,
     author: {
       "@type": "Organization",
-      name: article.author,
+      name: article.author || siteConfig.name,
       url: siteConfig.url,
     },
     publisher: {
@@ -100,10 +116,10 @@ export default async function BlogPostPage({ params }) {
     <>
       <JsonLd data={articleSchema} />
 
-      {/* Hero Header with Non-AI Tech Background */}
+      {/* Hero Header */}
       <PageHero
         breadcrumbItems={breadcrumbItems}
-        badge={article.category}
+        badge={article.category || "Technical Guide"}
         badgeType="cyan"
         title={article.title}
         subtitle={`Published on ${article.date} • ${article.readTime} • Written by ${article.author}`}
@@ -113,118 +129,81 @@ export default async function BlogPostPage({ params }) {
       <article className="section" style={{ paddingTop: "2.5rem" }}>
         <div className="container" style={{ maxWidth: "860px" }}>
           {/* Featured Image */}
-          <div
-            style={{
-              position: "relative",
-              width: "100%",
-              height: "380px",
-              borderRadius: "var(--radius-xl)",
-              overflow: "hidden",
-              marginBottom: "2.5rem",
-              boxShadow: "var(--shadow-md)",
-            }}
-          >
-            <Image
-              src={article.image || "/images/service-business-web.jpg"}
-              alt={`${article.title} - Comprehensive Engineering & Technical SEO Guide`}
-              title={`${article.title} - Prime Developer Solution Architecture`}
-              fill
-              priority
-              sizes="(max-width: 860px) 100vw, 860px"
-              style={{ objectFit: "cover" }}
-            />
-          </div>
+          {article.image && (
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                height: "400px",
+                borderRadius: "var(--radius-xl)",
+                overflow: "hidden",
+                marginBottom: "2.5rem",
+                boxShadow: "var(--shadow-md)",
+              }}
+            >
+              <Image
+                src={article.image}
+                alt={article.imageAlt || `${article.title} - Technical Guide`}
+                title={`${article.title} - Prime Developer Solution`}
+                fill
+                priority
+                sizes="(max-width: 860px) 100vw, 860px"
+                style={{ objectFit: "cover" }}
+              />
+            </div>
+          )}
 
           {/* Article Summary Box */}
-          <div
-            style={{
-              backgroundColor: "var(--bg-light-blue)",
-              borderLeft: "4px solid var(--color-primary)",
-              padding: "1.25rem 1.5rem",
-              borderRadius: "0 var(--radius-md) var(--radius-md) 0",
-              fontSize: "1.05rem",
-              lineHeight: 1.65,
-              color: "var(--text-heading)",
-              marginBottom: "2.5rem",
-            }}
-          >
-            <strong>Executive Summary:</strong> {article.summary}
-          </div>
+          {article.summary && (
+            <div
+              style={{
+                backgroundColor: "var(--bg-light-blue)",
+                borderLeft: "4px solid var(--color-primary)",
+                padding: "1.25rem 1.5rem",
+                borderRadius: "0 var(--radius-md) var(--radius-md) 0",
+                fontSize: "1.05rem",
+                lineHeight: 1.65,
+                color: "var(--text-heading)",
+                marginBottom: "2.5rem",
+              }}
+            >
+              <strong>Executive Summary:</strong> {article.summary}
+            </div>
+          )}
 
-          {/* Render formatted content */}
-          <div
-            style={{
-              fontSize: "1.05rem",
-              lineHeight: 1.8,
-              color: "var(--text-body)",
-            }}
-          >
-            {article.content.split("\n\n").map((block, idx) => {
-              const trimmed = block.trim();
-              if (!trimmed) return null;
+          {/* Render formatted content with full rich blocks */}
+          <BlogContentRenderer content={article.content} />
 
-              if (trimmed.startsWith("### ")) {
-                return (
-                  <h3
-                    key={idx}
-                    style={{
-                      fontSize: "1.5rem",
-                      color: "var(--text-heading)",
-                      marginTop: "2.5rem",
-                      marginBottom: "1rem",
-                      borderBottom: "1px solid var(--border-subtle)",
-                      paddingBottom: "0.5rem",
-                    }}
-                  >
-                    {trimmed.replace("### ", "")}
-                  </h3>
-                );
-              }
-
-              if (trimmed.startsWith("#### ")) {
-                return (
-                  <h4
-                    key={idx}
-                    style={{
-                      fontSize: "1.2rem",
-                      color: "var(--text-heading)",
-                      marginTop: "1.75rem",
-                      marginBottom: "0.5rem",
-                    }}
-                  >
-                    {trimmed.replace("#### ", "")}
-                  </h4>
-                );
-              }
-
-              if (trimmed.startsWith("```")) {
-                const codeContent = trimmed.replace(/```[a-z]*\n?/g, "");
-                return (
-                  <pre
-                    key={idx}
-                    style={{
-                      backgroundColor: "var(--color-navy)",
-                      color: "#E2E8F0",
-                      padding: "1.25rem",
-                      borderRadius: "var(--radius-md)",
-                      overflowX: "auto",
-                      fontSize: "0.875rem",
-                      fontFamily: "var(--font-mono)",
-                      margin: "1.5rem 0",
-                    }}
-                  >
-                    <code>{codeContent}</code>
-                  </pre>
-                );
-              }
-
-              return (
-                <p key={idx} style={{ marginBottom: "1.25rem" }}>
-                  {trimmed}
-                </p>
-              );
-            })}
-          </div>
+          {/* Tags */}
+          {article.tags && article.tags.length > 0 && (
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "0.5rem",
+                marginTop: "2.5rem",
+                paddingTop: "1.5rem",
+                borderTop: "1px solid var(--border-subtle)",
+              }}
+            >
+              <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--text-muted)", alignSelf: "center" }}>
+                Tags:
+              </span>
+              {article.tags.map((tag, tIdx) => (
+                <span
+                  key={tIdx}
+                  className="badge"
+                  style={{
+                    backgroundColor: "var(--bg-light-neutral)",
+                    color: "var(--text-body)",
+                    border: "1px solid var(--border-subtle)",
+                  }}
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
 
           {/* Related Service Cross-Link Banner */}
           <div

@@ -166,30 +166,33 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.25;
   margin-bottom: var(--space-md);
   letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 h1 {
-  font-size: 2.75rem;
+  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
   line-height: 1.15;
   letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: 2.125rem;
+  font-size: clamp(1.45rem, 3.2vw, 2.125rem);
   letter-spacing: -0.02em;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
 }
 
 h4 {
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
 }
 
 p {
   margin-bottom: var(--space-md);
   color: var(--text-body);
+  overflow-wrap: break-word;
 }
 
 p:last-child {
@@ -200,13 +203,14 @@ a {
   color: var(--color-primary);
   text-decoration: none;
   transition: color var(--transition-fast);
+  overflow-wrap: break-word;
 }
 
 a:hover {
   color: var(--color-primary-hover);
 }
 
-img {
+img, video, canvas, svg {
   max-width: 100%;
   height: auto;
   display: block;
@@ -223,18 +227,18 @@ button, input, select, textarea {
   max-width: var(--max-width-site);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--space-lg);
-  padding-right: var(--space-lg);
+  padding-left: clamp(1rem, 3.5vw, var(--space-lg));
+  padding-right: clamp(1rem, 3.5vw, var(--space-lg));
 }
 
 .section {
-  padding-top: var(--space-4xl);
-  padding-bottom: var(--space-4xl);
+  padding-top: clamp(2.5rem, 6vw, var(--space-4xl));
+  padding-bottom: clamp(2.5rem, 6vw, var(--space-4xl));
 }
 
 .section-sm {
-  padding-top: var(--space-2xl);
-  padding-bottom: var(--space-2xl);
+  padding-top: clamp(1.75rem, 4vw, var(--space-2xl));
+  padding-bottom: clamp(1.75rem, 4vw, var(--space-2xl));
 }
 
 /* Section Backgrounds with Subtle Ambient Radial Glows */
@@ -423,39 +427,52 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-xl);
+  gap: clamp(1.25rem, 3vw, var(--space-xl));
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-xl);
+  gap: clamp(1.25rem, 2.5vw, var(--space-xl));
 }
 
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-lg);
+  gap: clamp(1rem, 2vw, var(--space-lg));
 }
 
-/* Media Queries */
+/* Responsive Table Container Helper */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1.5rem;
+}
+
+/* Media Queries for Multi-Device Screen Support */
 @media (max-width: 1024px) {
-  h1 { font-size: 2.25rem; }
-  h2 { font-size: 1.875rem; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .section { padding-top: var(--space-3xl); padding-bottom: var(--space-3xl); }
+  .section-header { margin-bottom: var(--space-2xl); }
 }
 
 @media (max-width: 768px) {
-  h1 { font-size: 1.875rem; }
-  h2 { font-size: 1.5rem; }
   .grid-2 { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
   .grid-4 { grid-template-columns: 1fr; }
-  .section { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
-  .section-header { margin-bottom: var(--space-2xl); }
-  .container { padding-left: var(--space-md); padding-right: var(--space-md); }
+  .section-header { margin-bottom: var(--space-xl); }
+  .card { padding: clamp(1.25rem, 4vw, var(--space-xl)); }
+}
+
+@media (max-width: 480px) {
+  .btn-lg {
+    padding: 0.5rem 1.15rem;
+    font-size: 0.85rem;
+  }
+  .section-subtitle {
+    font-size: 1rem;
+  }
 }
 
 /* Reduced Motion */

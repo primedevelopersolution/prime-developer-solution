@@ -1,27 +1,12 @@
 import { NextResponse } from "next/server";
 import { sendEnquiryEmails } from "@/lib/mailer";
-import { checkRateLimit } from "@/lib/rateLimiter";
 
 // Email regex pattern for strict validation
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 export async function POST(request) {
   try {
-    // 1. IP extraction & Rate limiting
-    const forwardedFor = request.headers.get("x-forwarded-for");
-    const clientIp = forwardedFor ? forwardedFor.split(",")[0].trim() : "127.0.0.1";
-
-    const rateLimit = checkRateLimit(clientIp, 5, 10 * 60 * 1000); // 5 requests per 10 mins
-    if (!rateLimit.allowed) {
-      return NextResponse.json(
-        {
-          error: "Too many submission attempts. Please wait a few minutes before submitting another enquiry.",
-        },
-        { status: 429 }
-      );
-    }
-
-    // 2. Parse request JSON body
+    // 1. Parse request JSON body
     let body;
     try {
       body = await request.json();
@@ -43,9 +28,8 @@ export async function POST(request) {
       website_hp, // Honeypot spam trap
     } = body;
 
-    // 3. Honeypot verification (if filled, bot detected -> fake success)
+    // 2. Honeypot verification (if filled, bot detected -> fake success)
     if (website_hp && website_hp.trim().length > 0) {
-      console.warn(`[SPAM BLOCKED] Honeypot field filled by IP: ${clientIp}`);
       return NextResponse.json(
         { success: true, message: "Enquiry received successfully." },
         { status: 200 }

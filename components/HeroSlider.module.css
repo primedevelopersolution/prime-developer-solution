@@ -1,7 +1,6 @@
 .sliderContainer {
   position: relative;
   width: 100%;
-  min-height: 600px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-primary);
@@ -10,20 +9,20 @@
 .slideWrapper {
   position: relative;
   width: 100%;
-  min-height: 600px;
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
 }
 
 .slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  position: relative;
+  width: 100%;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1), visibility 700ms ease;
+  pointer-events: none;
+  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1), visibility 600ms ease;
   display: flex;
   align-items: center;
 }
@@ -31,6 +30,7 @@
 .slideActive {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   z-index: 2;
 }
 
@@ -317,17 +317,67 @@
 }
 
 @media (max-width: 1024px) {
-  .slideHeading { font-size: 2.5rem; }
-  .slideGrid { grid-template-columns: 1fr; gap: var(--space-2xl); }
-  .sliderContainer { min-height: auto; }
-  .slideWrapper { min-height: auto; }
-  .slide { position: relative; }
-  .controlsWrapper { position: static; padding: 1.5rem 0; }
+  .slideHeading { font-size: clamp(2rem, 4.2vw, 2.5rem); }
+  .slideGrid { grid-template-columns: 1fr; gap: var(--space-xl); }
+  .slideContentWrapper {
+    padding-top: var(--space-2xl);
+    padding-bottom: 4.5rem;
+  }
+  .controlsWrapper {
+    bottom: 14px;
+  }
 }
 
 @media (max-width: 640px) {
-  .slideHeading { font-size: 2rem; }
-  .ctaGroup { flex-direction: column; width: 100%; }
-  .ctaGroup .btn { width: 100%; }
-  .badgeRow { grid-template-columns: 1fr; }
+  .slideHeading {
+    font-size: clamp(1.65rem, 5.5vw, 2.15rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .slideSubtitle {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+  .ctaGroup {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .ctaGroup .btn {
+    width: 100%;
+  }
+  .brandCard {
+    padding: 1.25rem 1rem;
+  }
+  .badgeRow {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .slideContentWrapper {
+    padding-top: var(--space-xl);
+    padding-bottom: 4.5rem;
+  }
+  .controlsWrapper {
+    bottom: 12px;
+    gap: 0.75rem;
+  }
+  .navArrowBtn {
+    width: 36px;
+    height: 36px;
+  }
+  .indicatorDot {
+    width: 20px;
+    height: 5px;
+  }
+  .indicatorActive {
+    width: 32px;
+  }
+  .metricsBar {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.6rem 0.75rem;
+    text-align: center;
+  }
 }

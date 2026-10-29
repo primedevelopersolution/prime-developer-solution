@@ -1,8 +1,8 @@
 import { siteConfig } from "@/lib/siteConfig";
 import { servicesData } from "@/data/servicesData";
-import { blogData } from "@/data/blogData";
+import { getAllPosts } from "@/lib/blogStorage";
 
-export default function sitemap() {
+export default async function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url;
   const now = new Date();
 
@@ -18,7 +18,7 @@ export default function sitemap() {
     { url: `${baseUrl}/disclaimer`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  // Dynamic service pages (all 18 services)
+  // Dynamic service pages
   const serviceRoutes = servicesData.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
     lastModified: now,
@@ -26,11 +26,12 @@ export default function sitemap() {
     priority: 0.85,
   }));
 
-  // Dynamic blog articles (all 6 guides)
-  const blogRoutes = blogData.map((article) => ({
+  // Dynamic published blog articles from JSON store
+  const publishedArticles = await getAllPosts({ includeDrafts: false, includeScheduled: false });
+  const blogRoutes = publishedArticles.map((article) => ({
     url: `${baseUrl}/blog/${article.slug}`,
-    lastModified: new Date(article.date),
-    changeFrequency: "monthly",
+    lastModified: new Date(article.updatedAt || article.publishedAt || article.date || now),
+    changeFrequency: "weekly",
     priority: 0.75,
   }));
 

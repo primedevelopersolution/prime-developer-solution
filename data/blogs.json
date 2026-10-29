@@ -1,0 +1,182 @@
+[
+  {
+    "id": "post-1",
+    "slug": "small-business-website-essential-checklist",
+    "title": "What a Modern Small Business Website Must Include to Convert Visitors",
+    "summary": "A pragmatic engineering and UX checklist detailing the critical components small businesses need on their websites to build immediate trust, pass Core Web Vitals, and turn visitors into paying customers.",
+    "content": "### The Role of a Modern Business Website\n\nIn today's digital landscape, your website is frequently the first—and sometimes only—interaction a prospective customer has with your business. For small and medium-sized enterprises (SMEs), a website is not merely an online brochure; it is a 24/7 lead acquisition engine.\n\nYet, many small business websites fail to convert visitors due to avoidable architectural and UX mistakes: sluggish load times, confusing navigation, absent trust signals, and broken enquiry funnels. Below is a comprehensive checklist of what every commercial website must include to maximize lead generation.\n\n---\n\n### 1. Clear, Above-the-Fold Value Proposition\n\nWithin three seconds of landing on your homepage, a visitor must understand:\n- **What your company offers:** A clear, jargon-free headline explaining your core service.\n- **Who you help:** The specific customer segment, industry, or region you serve.\n- **The primary next step:** A high-contrast call-to-action (CTA) button such as \"Request a Consultation\" or \"Discuss Your Project.\"\n\nAvoid ambiguous slogans like \"Innovating Tomorrow.\" Instead, lead with direct clarity: *\"High-Performance Web Development & Technical SEO for Modern Businesses.\"*\n\n---\n\n### 2. Instant Contact Options & Mobile Click-to-Call\n\nOver 65% of local and commercial service browsing occurs on mobile devices. A modern small business website must provide immediate, frictionless communication:\n- **Click-to-call phone numbers** prominently positioned in the navigation bar and footer.\n- **Click-to-email links** pre-configured with clear subject parameters.\n- **Short, accessible contact forms** asking only for essential details (Name, Email, Service Needed, Message).\n\nEvery additional required field reduces form completion rates by up to 12%. Keep initial contact barriers as low as possible.\n\n---\n\n### 3. Sub-Two-Second Page Speed & Core Web Vitals\n\nSlow websites bleed customers before the page even finishes loading. According to Google research, the probability of a mobile visitor bouncing increases by 32% as page load time goes from 1 second to 3 seconds.\n\nEssential speed standards:\n- **Largest Contentful Paint (LCP):** Under 2.5 seconds (ideally under 1.2s on modern frameworks like Next.js).\n- **Cumulative Layout Shift (CLS):** Under 0.1, preventing jumpy layouts that frustrate users.\n- **Lightweight assets:** Compressed WebP/AVIF images and zero bloated third-party page builders.\n\n---\n\n### 4. Dedicated Service & Capability Pages\n\nLumping all your services onto a single homepage severely harms your organic search potential and confuses visitors. Each major service deserves a dedicated landing page featuring:\n- Detailed scope of deliverables.\n- Real-world business benefits.\n- Technical specifications and technologies used.\n- Common problems solved.\n- Service-specific FAQs and contact CTAs.\n\nThis structure allows each page to rank organically for distinct, high-intent commercial search queries.\n\n---\n\n### 5. Verified Security & Transparent Privacy Standards\n\nTrust is the foundation of digital commerce. Ensure your site features:\n- **End-to-end SSL/TLS encryption (HTTPS)** with zero mixed-content warnings.\n- **Clear legal policies:** A compliant Privacy Policy, Terms & Conditions, and Disclaimer explaining data collection practices.\n- **Reliable email delivery:** Contact forms verified on the server side to prevent silent submission drops.\n\n---\n\n### Summary Checklist\n\n| Component | Essential Requirement |\n| :--- | :--- |\n| **Hero Section** | Clear service offering, target audience, and primary CTA |\n| **Navigation** | Sticky accessible menu, mobile drawer, direct contact button |\n| **Contact Funnel** | Validated contact form, click-to-call, direct business email |\n| **Performance** | Next.js/React SSR architecture, sub-2s load, WebP image compression |\n| **SEO Foundation** | Semantic HTML, unique metadata, Schema JSON-LD markup |\n\nBy implementing these core foundations, your business website transitions from an ongoing expense into a predictable, revenue-generating commercial asset.",
+    "category": "Web Development",
+    "tags": [
+      "Web Development",
+      "Technical Guide"
+    ],
+    "author": "Prime Developer Solution Technical Team",
+    "readTime": "7 min read",
+    "image": "/images/blog-business-checklist.jpg",
+    "imageAlt": "What a Modern Small Business Website Must Include to Convert Visitors - Technical Guide",
+    "status": "published",
+    "date": "2026-10-15",
+    "publishedAt": "2026-10-15T00:00:00.000Z",
+    "scheduledAt": null,
+    "createdAt": "2026-10-15T00:00:00.000Z",
+    "updatedAt": "2026-10-28T04:22:18.512Z",
+    "seo": {
+      "metaTitle": "What a Modern Small Business Website Must Include to Convert Visitors | Prime Developer Solution",
+      "metaDescription": "A pragmatic engineering and UX checklist detailing the critical components small businesses need on their websites to build immediate trust, pass Core Web Vitals, and turn visitors into paying customers.",
+      "metaKeywords": "small business website, website conversion, core web vitals, UX checklist, commercial website",
+      "canonicalUrl": "/blog/small-business-website-essential-checklist",
+      "ogImage": "/images/blog-business-checklist.jpg",
+      "noIndex": false
+    }
+  },
+  {
+    "id": "post-2",
+    "slug": "technical-seo-checklist-for-business-websites",
+    "title": "The Comprehensive Technical SEO Checklist for Business Websites",
+    "summary": "A developer's guide to auditing crawlability, indexation, canonical architecture, schema markup, and Core Web Vitals to unlock organic search visibility.",
+    "content": "### Why Technical SEO Precedes Content Creation\n\nSearch engine optimization is frequently misunderstood as simply sprinkling keywords across blog posts. In reality, search engines are complex distributed software systems that must crawl, parse, render, and index billions of web documents.\n\nIf your website contains crawl blocks, redirect loops, canonical discrepancies, or severe rendering latency, search engine bots will abandon your pages long before your content can be evaluated. Technical SEO is the foundational engineering discipline that ensures search engines can effortlessly process your web application.\n\n---\n\n### 1. Crawlability & Indexation Control\n\nSearch engine bots have limited crawl budgets. Optimize their crawl efficiency through:\n- **XML Sitemaps:** Generate clean, dynamic XML sitemaps containing only 200 OK canonical URLs. Exclude 404 pages, 301 redirects, and development routes.\n- **Robots.txt Directive Hygiene:** Explicitly instruct search engines which sections to crawl while disallowing private admin routes or API endpoints.\n- **Noindex Directives:** Ensure staging domains, thank-you pages, and internal search results include `<meta name=\"robots\" content=\"noindex, follow\">`.\n\n---\n\n### 2. Canonical URL Architecture\n\nDuplicate content is one of the most widespread technical SEO issues on modern web platforms. It occurs when identical or near-identical content is accessible via multiple URL structures:\n- `http://domain.com` vs `https://domain.com`\n- `https://domain.com` vs `https://www.domain.com`\n- `https://domain.com/services` vs `https://domain.com/services/`\n- URL query parameters used for tracking (`?ref=social`, `?source=ads`)\n\n**The Fix:** Implement self-referential canonical tags (`<link rel=\"canonical\" href=\"...\">`) on every page, and enforce a single preferred canonical protocol and host at the server or edge routing level.\n\n---\n\n### 3. Schema.org JSON-LD Structured Data\n\nStructured data translates your human-readable HTML into machine-readable semantic entities. We strongly recommend implementing JSON-LD format for:\n- **Organization Schema:** Links your official company identity, logo, and social profiles.\n- **Service Schema:** Clearly outlines your technical offerings, category, and target service areas.\n- **BreadcrumbList Schema:** Outlines the navigational hierarchy, qualifying your listings for clean breadcrumb paths in search engine snippets.\n- **FAQPage Schema:** When genuine, visible FAQs exist on the page to enhance search result real estate.\n\n---\n\n### 4. Server-Side Rendering (SSR) & JavaScript Hydration\n\nSingle Page Applications (SPAs) built with vanilla client-side React often serve an empty `<div id=\"root\"></div>` to search crawlers, requiring search engines to run a secondary headless browser render. While Googlebot executes JavaScript, it often delays JavaScript rendering by days or weeks.\n\nBy deploying with **Next.js Server-Side Rendering (SSR)** or **Static Site Generation (SSG)**, fully structured HTML is generated on the server and delivered instantly on initial request. Crawlers read full page text, heading hierarchies, and internal links immediately.\n\n---\n\n### 5. Technical SEO Audit Checklist\n\n```\n[x] Enforce single HTTPS protocol with HSTS\n[x] Configure self-referencing canonical tags on all indexable URLs\n[x] Maintain dynamic sitemap.xml with updated lastmod timestamps\n[x] Optimize robots.txt with absolute sitemap reference\n[x] Eliminate 301 redirect chains and update internal links to destination URLs\n[x] Validate JSON-LD structured data via Google Rich Results Tool\n[x] Ensure all images have descriptive, context-rich alt text\n[x] Pass Core Web Vitals (LCP < 2.5s, CLS < 0.1, INP < 200ms)\n```",
+    "category": "Technical SEO",
+    "tags": [
+      "Technical SEO",
+      "Technical Guide"
+    ],
+    "author": "Prime Developer Solution Technical Team",
+    "readTime": "9 min read",
+    "image": "/images/blog-technical-seo.jpg",
+    "imageAlt": "The Comprehensive Technical SEO Checklist for Business Websites - Technical Guide",
+    "status": "published",
+    "date": "2026-10-18",
+    "publishedAt": "2026-10-18T00:00:00.000Z",
+    "scheduledAt": null,
+    "createdAt": "2026-10-18T00:00:00.000Z",
+    "updatedAt": "2026-10-28T04:22:18.512Z",
+    "seo": {
+      "metaTitle": "The Comprehensive Technical SEO Checklist for Business Websites | Prime Developer Solution",
+      "metaDescription": "A developer's guide to auditing crawlability, indexation, canonical architecture, schema markup, and Core Web Vitals to unlock organic search visibility.",
+      "metaKeywords": "technical SEO checklist, website crawlability, XML sitemaps, canonical tags, schema markup, Core Web Vitals",
+      "canonicalUrl": "/blog/technical-seo-checklist-for-business-websites",
+      "ogImage": "/images/blog-technical-seo.jpg",
+      "noIndex": false
+    }
+  },
+  {
+    "id": "post-3",
+    "slug": "website-speed-core-web-vitals-guide",
+    "title": "Why Website Speed Matters for User Experience & Organic Search Visibility",
+    "summary": "An in-depth breakdown of Google's Core Web Vitals (LCP, CLS, INP) and practical architectural strategies to achieve lightning-fast web performance.",
+    "content": "### Speed Is Not a Feature—It Is the Foundation\n\nIn web engineering, speed directly correlates with commercial success. Countless studies by Akamai, Cloudflare, and Google demonstrate that a 100-millisecond improvement in site speed can elevate conversion rates by up to 8%. Conversely, high latency frustrates users, drives up bounce rates, and signals to search engines that your site provides a suboptimal user experience.\n\nWith Google's page experience update, Core Web Vitals are an established search ranking factor. Below is an engineering breakdown of these metrics and how modern web architecture addresses them.\n\n---\n\n### The Three Core Web Vitals Metrics\n\n#### 1. Largest Contentful Paint (LCP)\n- **What it measures:** The time it takes for the largest content element (typically the hero image or primary H1 block) to become visible within the viewport.\n- **Target threshold:** Under **2.5 seconds** (good); under **1.2 seconds** (exceptional).\n- **Primary culprits:** Slow server response times (TTFB), render-blocking CSS/JavaScript, uncompressed multi-megabyte hero images, and client-rendered text.\n\n#### 2. Interaction to Next Paint (INP)\n- **What it measures:** The responsiveness of a page to user interactions (clicks, taps, key presses) throughout the entire visit.\n- **Target threshold:** Under **200 milliseconds**.\n- **Primary culprits:** Heavy JavaScript execution blocking the main browser thread, unoptimized event listeners, and sluggish third-party tracking scripts.\n\n#### 3. Cumulative Layout Shift (CLS)\n- **What it measures:** The visual stability of a page by calculating unexpected layout movements while content loads.\n- **Target threshold:** Under **0.1**.\n- **Primary culprits:** Images without explicit `width` and `height` dimensions, late-injected dynamic banners, and unoptimized web fonts causing FOIT/FOUT flashes.\n\n---\n\n### Engineering Strategies for High Performance\n\n1. **Adopt Next-Gen Image Compression (WebP / AVIF):**\n   Standard JPEG and PNG formats are 30% to 50% larger than modern formats. Always serve responsive images using modern codecs and explicit aspect-ratio containers.\n2. **Eliminate Monolithic JavaScript Bundles:**\n   Leverage Next.js automatic route-based code splitting so visitors only download the JavaScript strictly necessary for the page they are viewing.\n3. **Deploy on Global Edge Networks:**\n   Hosting your static assets and serverless handlers on globally distributed edge networks (like Vercel) ensures your code executes geographically close to the user, driving Time to First Byte (TTFB) under 100ms.\n4. **Prioritize Above-the-Fold Assets:**\n   Preload critical hero images and system fonts while lazy-loading below-the-fold cards and supplementary scripts.",
+    "category": "Performance",
+    "tags": [
+      "Performance",
+      "Technical Guide"
+    ],
+    "author": "Prime Developer Solution Technical Team",
+    "readTime": "8 min read",
+    "image": "/images/blog-speed-vitals.jpg",
+    "imageAlt": "Why Website Speed Matters for User Experience & Organic Search Visibility - Technical Guide",
+    "status": "published",
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21T00:00:00.000Z",
+    "scheduledAt": null,
+    "createdAt": "2026-10-21T00:00:00.000Z",
+    "updatedAt": "2026-10-28T04:22:18.512Z",
+    "seo": {
+      "metaTitle": "Why Website Speed Matters for User Experience & Organic Search Visibility | Prime Developer Solution",
+      "metaDescription": "An in-depth breakdown of Google's Core Web Vitals (LCP, CLS, INP) and practical architectural strategies to achieve lightning-fast web performance.",
+      "metaKeywords": "website speed, Core Web Vitals, LCP optimization, CLS reduction, INP responsiveness, page speed",
+      "canonicalUrl": "/blog/website-speed-core-web-vitals-guide",
+      "ogImage": "/images/blog-speed-vitals.jpg",
+      "noIndex": false
+    }
+  },
+  {
+    "id": "post-4",
+    "slug": "nextjs-vs-traditional-websites",
+    "title": "Next.js vs Traditional Website Development: Architectural Comparison for Businesses",
+    "summary": "A technical comparison between modern Next.js/React architectures and traditional monolithic CMS platforms like WordPress for enterprise web projects.",
+    "content": "### The Evolution of Business Web Architecture\n\nFor over two decades, traditional CMS platforms like WordPress dominated small business web development. While suitable for basic personal blogs, modern commercial enterprises increasingly face significant hurdles when scaling monolithic CMS setups: constant security vulnerabilities, sluggish database queries, plugin incompatibilities, and high maintenance overhead.\n\nModern web engineering has shifted toward decoupled, component-driven frameworks—chief among them **Next.js and React**. Here is how the two paradigms compare for commercial applications.\n\n---\n\n### Architectural Differences\n\n| Feature | Traditional Monolithic CMS (e.g. WordPress) | Modern Next.js Architecture |\n| :--- | :--- | :--- |\n| **Rendering** | Server-side PHP rendering with live database queries on every hit | Pre-rendered static generation (SSG) and hybrid server-side rendering (SSR) |\n| **Security Surface** | High; vulnerable to plugin exploits, SQL injection, and outdated themes | Virtually zero; static HTML outputs with isolated serverless endpoints |\n| **Maintenance** | Constant plugin updates, database backups, and security patching | Zero database maintenance; atomic deployments with instant git rollbacks |\n| **Speed & Vitals** | Typically 3.0s – 6.0s due to database queries and plugin asset bloat | Sub-second load times (0.8s – 1.5s) powered by edge CDN distribution |\n| **Customizability** | Constrained by theme frameworks and brittle child-theme hooks | Complete architectural freedom using reusable React components |\n\n---\n\n### Why Prime Developer Solution Champions Next.js\n\n1. **Security Without Paranoia:**\n   By eliminating direct database exposure on public web pages, the threat surface of your business is drastically minimized.\n2. **Instantaneous Page Transitions:**\n   Next.js pre-fetches linked pages in the background as the user scrolls, providing instantaneous, app-like page changes that keep visitors engaged.\n3. **Flawless Developer Experience & Long-Term Maintainability:**\n   Modular React components allow our engineers to modify single UI components without fear of breaking unrelated pages across the site.",
+    "category": "Web Development",
+    "tags": [
+      "Web Development",
+      "Technical Guide"
+    ],
+    "author": "Prime Developer Solution Technical Team",
+    "readTime": "6 min read",
+    "image": "/images/blog-nextjs-vs-traditional.jpg",
+    "imageAlt": "Next.js vs Traditional Website Development: Architectural Comparison for Businesses - Technical Guide",
+    "status": "published",
+    "date": "2026-10-23",
+    "publishedAt": "2026-10-23T00:00:00.000Z",
+    "scheduledAt": null,
+    "createdAt": "2026-10-23T00:00:00.000Z",
+    "updatedAt": "2026-10-28T04:22:18.512Z",
+    "seo": {
+      "metaTitle": "Next.js vs Traditional Website Development: Architectural Comparison for Businesses | Prime Developer Solution",
+      "metaDescription": "A technical comparison between modern Next.js/React architectures and traditional monolithic CMS platforms like WordPress for enterprise web projects.",
+      "metaKeywords": "Next.js vs WordPress, headless CMS, React website architecture, modern web development, SSR vs SSG",
+      "canonicalUrl": "/blog/nextjs-vs-traditional-websites",
+      "ogImage": "/images/blog-nextjs-vs-traditional.jpg",
+      "noIndex": false
+    }
+  },
+  {
+    "id": "post-5",
+    "slug": "how-structured-data-schema-helps-search-engines",
+    "title": "How Schema Markup & Structured Data Help Search Engines Understand Your Business",
+    "summary": "An explanation of semantic web standards, Schema.org entities, and how proper JSON-LD structured data enhances search listings with rich snippets.",
+    "content": "### Beyond Unstructured Text: The Semantic Web\n\nSearch engines are remarkable at processing natural language, but they still face ambiguity when encountering unstructured text. For example, when a webpage contains:\n\n> *\"Prime Developer Solution offers Next.js development and technical SEO services. Contact us at primedevelopersolution@gmail.com.\"*\n\nIs \"Prime Developer Solution\" a person, a product, or an organization? What specific services are rendered? At what URL? \n\n**Structured Data** provides explicit, standardized semantic tags that eliminate algorithmic ambiguity.\n\n---\n\n### The Power of Schema.org JSON-LD\n\nStructured data relies on the vocabulary maintained by **Schema.org** and is implemented using **JSON-LD (JavaScript Object Notation for Linked Data)** embedded inside `<script type=\"application/ld+json\">` blocks in the document head.\n\nGoogle and other major search engines officially recommend JSON-LD because it separates data annotations from user-facing HTML, making it cleaner to maintain and less susceptible to display errors.\n\n---\n\n### Key Schema Types Every Business Website Needs\n\n1. **Organization Schema:**\n   Defines the business entity, official logo URL, verified contact points, and authoritative social media profiles. This directly feeds Google's Knowledge Graph.\n2. **Service Schema:**\n   Explicitly declares the service catalog of the business, including service types, descriptions, and target audience classifications.\n3. **BreadcrumbList Schema:**\n   Structures the page hierarchy (Home → Services → Web Development), allowing search engines to render clean breadcrumb trails directly beneath search result titles.\n4. **FAQPage Schema:**\n   Enables search engines to display interactive expandable FAQ accordion tabs directly in the SERPs when relevant to search intent.\n\n---\n\n### Best Practices for Implementation\n\n- **Match Visible Content:** Never declare schema properties that do not exist visually on the page; doing so violates Google Webmaster Guidelines and risks schema disqualification.\n- **Escape JSON Properly:** Ensure text strings containing quotes or special characters are safely serialized.\n- **Validate Regularly:** Always test deployments using Google's Rich Results Testing Tool and the Schema Markup Validator.",
+    "category": "Technical SEO",
+    "tags": [
+      "Technical SEO",
+      "Technical Guide"
+    ],
+    "author": "Prime Developer Solution Technical Team",
+    "readTime": "7 min read",
+    "image": "/images/blog-schema-guide.jpg",
+    "imageAlt": "How Schema Markup & Structured Data Help Search Engines Understand Your Business - Technical Guide",
+    "status": "published",
+    "date": "2026-10-25",
+    "publishedAt": "2026-10-25T00:00:00.000Z",
+    "scheduledAt": null,
+    "createdAt": "2026-10-25T00:00:00.000Z",
+    "updatedAt": "2026-10-28T04:22:18.512Z",
+    "seo": {
+      "metaTitle": "How Schema Markup & Structured Data Help Search Engines Understand Your Business | Prime Developer Solution",
+      "metaDescription": "An explanation of semantic web standards, Schema.org entities, and how proper JSON-LD structured data enhances search listings with rich snippets.",
+      "metaKeywords": "schema markup, JSON-LD structured data, rich snippets, Google search schema, technical SEO",
+      "canonicalUrl": "/blog/how-structured-data-schema-helps-search-engines",
+      "ogImage": "/images/blog-schema-guide.jpg",
+      "noIndex": false
+    }
+  },
+  {
+    "id": "post-6",
+    "slug": "what-to-check-before-migrating-a-website",
+    "title": "What to Check Before Migrating a Website: Pre-Launch Technical Checklist",
+    "summary": "A developer's checklist for domain transfers, hosting migrations, DNS cutovers, and 301 redirection maps to ensure zero downtime and zero traffic loss.",
+    "content": "### The Dangers of Careless Website Migrations\n\nA website migration—whether moving to a new hosting provider, changing domain names, or redesigning an existing web application—is a high-risk technical operation. Without rigorous planning, businesses routinely suffer catastrophic outcomes:\n- Prolonged website downtime during DNS propagation.\n- Complete disruption of incoming and outgoing business emails.\n- Loss of 40% to 70% of historical organic search traffic due to broken URLs.\n- Mixed-content browser security warnings caused by SSL certificate conflicts.\n\nBelow is our field-tested pre-migration and launch protocol designed to guarantee a flawless transition.\n\n---\n\n### Phase 1: Pre-Migration Discovery & Crawl Baseline\n\n1. **Perform a Full Site Crawl:**\n   Before changing a single DNS record, execute a comprehensive crawl of the existing website to catalog all indexable URLs, title tags, meta descriptions, and response status codes.\n2. **Audit DNS Zone Files:**\n   Export your complete DNS record configuration: A records, CNAMEs, and especially **MX, SPF, and DKIM records**. Mail records must never be altered carelessly during web host cutovers.\n3. **Lower DNS TTLs (Time to Live):**\n   At least 48 to 72 hours before the scheduled cutover, reduce DNS record TTLs from 86400 (24 hours) to 300 seconds (5 minutes). This ensures that once the new IP address is published, ISPs propagate the change almost instantaneously.\n\n---\n\n### Phase 2: The 301 Redirection Architecture\n\nNever launch a new site structure without a complete URL redirect schedule. Every single historical URL that received organic search traffic or holds external backlinks must resolve with a **permanent 301 redirect** to its corresponding new destination page.\n\n```\nLegacy URL: /services/corporate-web-design.html\nDestination URL: /services/business-website-development\nStatus Code: 301 Permanent Redirect\n```\n\nAvoid lazy catch-all redirects that point every legacy page to the homepage; search engines treat non-relevant catch-all redirects as soft 404s and discard accumulated page authority.\n\n---\n\n### Phase 3: Launch & Post-Cutover Verification\n\nImmediately following the DNS cutover:\n- Verify SSL/TLS certificate installation and automated renewal chains.\n- Test contact forms to confirm both email notifications and client confirmations arrive in real inboxes.\n- Audit MX records and send test emails to verify zero communication disruption.\n- Submit the new XML sitemap directly in Google Search Console.\n- Monitor 404 error logs in real-time to catch and redirect any orphaned URLs immediately.",
+    "category": "Cloud & Support",
+    "tags": [
+      "Cloud & Support",
+      "Technical Guide"
+    ],
+    "author": "Prime Developer Solution Technical Team",
+    "readTime": "2 min read",
+    "image": "/images/blog-migration-checklist.jpg",
+    "imageAlt": "What to Check Before Migrating a Website: Pre-Launch Technical Checklist - Technical Guide",
+    "status": "published",
+    "date": "2026-10-26",
+    "publishedAt": "2026-10-26T00:00:00.000Z",
+    "scheduledAt": null,
+    "createdAt": "2026-10-26T00:00:00.000Z",
+    "updatedAt": "2026-10-28T05:27:22.510Z",
+    "seo": {
+      "metaTitle": "What to Check Before Migrating a Website: Pre-Launch Technical Checklist | Prime Developer Solution",
+      "metaDescription": "A developer's checklist for domain transfers, hosting migrations, DNS cutovers, and 301 redirection maps to ensure zero downtime and zero traffic loss.",
+      "metaKeywords": "website migration checklist, 301 redirects, DNS cutover, SEO migration, zero downtime transfer",
+      "canonicalUrl": "/blog/what-to-check-before-migrating-a-website",
+      "ogImage": "/images/blog-migration-checklist.jpg",
+      "noIndex": false
+    }
+  }
+]

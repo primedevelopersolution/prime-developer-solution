@@ -54,7 +54,7 @@ export default function ContactPage() {
       {/* Contact Grid Section */}
       <section className="section">
         <div className="container">
-          <div className="grid-2" style={{ alignItems: "flex-start", gap: "3.5rem" }}>
+          <div className="grid-2" style={{ alignItems: "flex-start", gap: "clamp(2rem, 4vw, 3.5rem)" }}>
             {/* Left Column: Direct Details & Process */}
             <div>
               <span className="badge badge-navy">Direct Communication</span>
@@ -99,7 +99,7 @@ export default function ContactPage() {
                     </div>
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--color-primary)" }}
+                      style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--color-primary)", wordBreak: "break-all" }}
                     >
                       {siteConfig.email}
                     </a>

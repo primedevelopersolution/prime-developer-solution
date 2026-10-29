@@ -1,167 +1,108 @@
-# Prime Developer Solution — Production Website
+<div align="center">
 
-> **High-Performance Web Development & Technical SEO for Modern Businesses**
+# Prime Developer Solution
+### High-Performance Web Development & Technical SEO That Drives Real Revenue
 
-Official Business Website for **Prime Developer Solution**, engineered with **Next.js (App Router)**, **React**, **Plain CSS Variables Design Tokens**, **Node.js Serverless Route Handlers**, and **Nodemailer**.
+**We engineer lightning-fast, high-converting digital platforms for businesses that want more inbound leads, dominant Google search rankings, and zero technical headaches.**
 
-Built for zero database maintenance, sub-second load times, flawless Core Web Vitals, and turnkey deployment on **Vercel** and **GitHub**.
+[🌐 Explore Website](https://primedevelopersolution.com) &nbsp;•&nbsp; 
+[💬 Chat on WhatsApp](https://wa.me/919322577858?text=Hello%20Prime%20Developer%20Solution,%20I'd%20like%20to%20inquire%20about%20your%20services) &nbsp;•&nbsp; 
+[📩 Request a Free Consultation](mailto:primedevelopersolution@gmail.com)
+
+<br />
+
+<table width="100%">
+  <tr>
+    <td width="50%"><img src="public/images/readme/hero-homepage.png" alt="Prime Developer Solution Homepage" style="width: 100%; border-radius: 8px;"></td>
+    <td width="50%"><img src="public/images/readme/about-company.png" alt="About Prime Developer Solution" style="width: 100%; border-radius: 8px;"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="public/images/readme/services-overview.png" alt="Engineering Services" style="width: 100%; border-radius: 8px;"></td>
+    <td width="50%"><img src="public/images/readme/consultation-contact.png" alt="Project Consultation & Contact" style="width: 100%; border-radius: 8px;"></td>
+  </tr>
+</table>
+
+</div>
 
 ---
 
-## 📁 Project Architecture & Directory Layout
+## 💼 What We Do For Your Business
 
-The codebase has been organized with clean separation of concerns so you can easily understand, customize, and edit any file manually:
+Most corporate websites look good on desktop but fail silently at their true purpose: **turning visitors into paying customers**. They suffer from slow mobile load times, broken contact forms, poor search visibility, and constant maintenance hassles.
 
-```text
-├── app/                                  # Next.js App Router root
-│   ├── layout.js                         # Root HTML layout, Header, Footer, font variables, and Global JSON-LD Schema
-│   ├── globals.css                       # Design system tokens (colors, typography, spacing, responsive grid, buttons)
-│   ├── page.js                           # Homepage (Hero, Capabilities, Problems Solved, 4-Step Process, FAQ, CTA)
-│   ├── page.module.css                   # Homepage specific styles
-│   ├── about/page.js                     # Corporate About Page (Mission, Principles, Target Industries)
-│   ├── services/
-│   │   ├── page.js                       # 18-Service Directory categorized into 4 core pillars
-│   │   └── [slug]/page.js                # Dedicated, static pre-rendered individual service pages
-│   ├── portfolio/page.js                 # Work Capabilities & Architecture Case Studies (B2B, Headless Shopify, AI)
-│   ├── contact/page.js                   # Contact page (Click-to-call, click-to-email, business hours, interactive form)
-│   ├── faq/page.js                       # Comprehensive categorized FAQ page with accessible accordions
-│   ├── blog/
-│   │   ├── page.js                       # Knowledge Center index
-│   │   └── [slug]/page.js                # Detailed, long-form technical guides & checklists
-│   ├── privacy-policy/page.js            # Compliant Privacy Policy covering contact form processing & data rights
-│   ├── terms-and-conditions/page.js      # Standard commercial Terms & Conditions
-│   ├── disclaimer/page.js                # Search engine ranking and performance disclaimer
-│   ├── not-found.js                      # Custom 404 Error Page
-│   ├── sitemap.js                        # Dynamic XML Sitemap generator (auto-indexes all 40 routes)
-│   └── robots.js                         # Dynamic robots.txt with absolute sitemap reference
-│
-├── components/                           # Reusable UI Components
-│   ├── Header.js                         # Sticky accessible navigation bar with mobile drawer
-│   ├── Header.module.css
-│   ├── Footer.js                         # Comprehensive footer with links, contact info, legal, and copyright
-│   ├── Footer.module.css
-│   ├── ContactForm.js                    # Lead form with honeypot spam protection, validation, and status alerts
-│   ├── ContactForm.module.css
-│   ├── ServiceCard.js                    # Reusable service card with badge, icon, description, and direct link
-│   ├── ServiceCard.module.css
-│   ├── FaqAccordion.js                   # Interactive, accessible accordion for FAQs
-│   ├── FaqAccordion.module.css
-│   ├── Breadcrumbs.js                    # Breadcrumbs UI with embedded BreadcrumbList JSON-LD schema
-│   └── JsonLd.js                         # Safe serialization script injector for Schema.org JSON-LD
-│
-├── data/                                 # Easily Editable Content & Datasets
-│   ├── servicesData.js                   # Complete specifications for all 18 services (titles, deliverables, FAQs, SEO)
-│   ├── portfolioData.js                  # Capability case studies (challenges, solutions, tech stacks, and results)
-│   ├── faqData.js                        # Categorized FAQs across 4 business domains
-│   └── blogData.js                       # 6 Authoritative technical guides with complete text and headings
-│
-├── lib/                                  # Backend, Utilities & Global Config
-│   ├── siteConfig.js                     # Centralized brand identity (company name, email, phone, social URLs, hours)
-│   ├── mailer.js                         # Nodemailer transporter and dual-email workflow (company alert + user receipt)
-│   └── rateLimiter.js                    # Sliding-window IP rate limiter to protect serverless functions from abuse
-│
-├── public/                               # Static Assets
-│   ├── prime-developer-solution-logo.jpg # Official Brand Logo
-│   └── images/                           # Photorealistic commercial photography images
-│
-├── .env.example                          # Environment variable template
-├── next.config.mjs                       # Stable production Next.js configuration
-└── package.json                          # Dependencies & scripts
+**Prime Developer Solution** solves this completely. We are an end-to-end digital engineering and growth partner. We build tailor-made, enterprise-grade web solutions designed specifically to:
+
+- ⚡ **Load Under 1 Second:** Eliminate mobile bounce rates and keep prospective buyers engaged.
+- 🎯 **Maximize Lead Conversions:** Purpose-built enquiry funnels, click-to-call triggers, and automated instant notifications.
+- 📈 **Dominate Search Rankings:** Built-in technical SEO, structured Schema data, and Core Web Vitals optimization so your target market finds you first on Google.
+- 🛡️ **Deliver Worry-Free Reliability:** Secure, scalable cloud infrastructure with 99.9% uptime and zero maintenance headaches.
+
+---
+
+## 🚀 Services We Provide
+
+We offer 18 specialized services categorized into four dedicated business pillars:
+
+### 1. 🌐 Web & Application Development
+Custom digital solutions engineered to reflect your brand's authority and convert visitors:
+* **Corporate & Business Websites:** Clean, modern websites built to establish institutional credibility and capture high-intent inquiries.
+* **Custom Web Applications:** Tailored portals, dashboards, and automated web tools built to fit your unique operational workflows.
+* **E-Commerce & Storefronts:** High-speed product catalogs, fluid cart flows, and secure payment checkout experiences.
+* **Conversion-Driven Landing Pages:** Laser-focused, standalone campaign pages designed for paid ads (Google Ads, Meta Ads) to maximize ROI.
+* **Website Modernization & Redesigns:** Complete overhaul of outdated, sluggish websites into sleek, mobile-first experiences without losing SEO authority.
+
+### 2. 🔍 Technical SEO & Search Dominance
+Get found by clients actively searching for your services on Google:
+* **Technical SEO Audits & Fixes:** Comprehensive diagnostics to fix indexation roadblocks, canonical issues, crawl budget waste, and broken architectures.
+* **Core Web Vitals & Speed Optimization:** Targeted performance tuning to achieve sub-second load times and 95+ Google Lighthouse scores.
+* **Schema Markup & Structured Data:** Advanced JSON-LD rich snippet integration to win Google knowledge panels, FAQ rich snippets, and AI citations.
+* **On-Page SEO & Content Architecture:** Strategic heading structures, semantic hierarchy, and conversion-oriented copywriting.
+* **High-Intent Keyword Strategy:** Targeting commercial-intent search terms that attract real buyers, not just casual browsers.
+
+### 3. ⚙️ Cloud, Infrastructure & Reliability
+Complete setup and ongoing management so your digital presence runs 24/7 without fail:
+* **Global Cloud Deployment:** Turnkey, global edge delivery for blazing speed across any continent.
+* **VPS Server Setup & Hardening:** Production Ubuntu LTS, Nginx reverse proxy, firewall protection, and automated SSL encryption.
+* **Domain, DNS & Zero-Downtime Migration:** Seamless cutovers and DNS management without risking email downtime or dropped traffic.
+* **Corporate Email Administration:** Google Workspace and Microsoft 365 setup with strict SPF, DKIM, and DMARC anti-spoofing compliance.
+* **Website Maintenance & Technical SLA:** Proactive security patches, continuous uptime monitoring, daily backups, and prompt emergency support.
+
+### 4. 🤖 Backend Systems & AI Automation
+Empower your business with smart automation and connected workflows:
+* **API Integration & Custom Backends:** Seamlessly bridge your site with CRMs, payment gateways (Stripe, Razorpay), ERPs, and marketing tools.
+* **AI & LLM Integration:** Intelligent customer chat assistants, document processors, and automated internal workflows powered by modern AI.
+
+---
+
+## 💡 Why Growing Businesses Choose Prime Developer Solution
+
+| The Typical Agency Experience | The Prime Developer Solution Standard |
+| :--- | :--- |
+| Sluggish WordPress sites bloated with 30+ fragile plugins | Bespoke, clean-code engineering with sub-second page loads |
+| Generic templates that look like all your competitors | Tailor-made designs created exclusively for your brand |
+| Contact forms that fail silently or drop into spam | Automated dual-email systems with instant lead alerts |
+| Zero technical SEO — buried on page 5 of Google | Built-in technical SEO, structured Schema, and fast indexation |
+| Expensive retainers with unresponsive communication | Direct access to senior engineers, clear milestones & fast turnaround |
+
+---
+
+## 🛠️ How We Work With You
+
+```
+1. Discovery & Strategy   ➔   2. Tailored Blueprint   ➔   3. Agile Development   ➔   4. Quality & Launch
+   Understand your goals         Wireframes, SEO plan,       Fast iterations with       Rigorous testing,
+   & customer pain points        and clear milestones        transparent updates        speed tuning & go-live
 ```
 
 ---
 
-## 🎨 Brand Design Tokens
+## 📞 Let's Build Your Competitive Advantage
 
-The visual style is built directly from the official **Prime Developer Solution** logo:
+Ready to upgrade your web presence, rank higher on Google, and convert more visitors into clients? **Let's talk.**
 
-- **Primary Blue:** `#0878F9` (Buttons, key links, active badges)
-- **Bright Cyan:** `#08B8F5` (Accent highlights, secondary badges, gradients)
-- **Dark Navy:** `#172536` (Headings, footer background, primary contrast)
-- **Deep Navy:** `#0D1726` (Hero contrast, code blocks)
-- **Light Blue Background:** `#F2F8FF` (Hero backdrop, subtle banners)
-- **Light Neutral Background:** `#F7F9FC` (Card backgrounds, alternating sections)
-- **Body Text:** `#465366` (Readable, accessible body copy)
-- **Subtle Borders:** `#E2EAF3` (Refined component separators)
-
-To edit any color across the entire website, simply open [app/globals.css](file:///c:/Users/Admin/Videos/Captures/t/app/globals.css) and update the corresponding CSS variable in `:root`.
-
----
-
-## 📬 Automated Contact Form & Dual-Email System
-
-When a visitor submits the contact form:
-1. **Server-Side Validation:** Validates required fields, email format regex, and sanitizes input to prevent HTML/header injection.
-2. **Spam & Abuse Protection:** Uses a hidden honeypot field (`website_hp`) to catch bots, combined with a sliding-window in-memory IP rate limiter (maximum 5 submissions per 10 minutes).
-3. **Email 1 (Lead Alert to Company):** Dispatches a structured lead notification email to `primedevelopersolution@gmail.com` with the client's name, email, phone, company, requested service, budget, message, and timestamp. The visitor's email is set as `Reply-To`.
-4. **Email 2 (Receipt Confirmation to Visitor):** Dispatches an automated confirmation email to the visitor thanking them for contacting Prime Developer Solution, confirming receipt of their request, and providing company contact details.
-5. **Graceful Fallback:** If SMTP credentials have not been configured yet (such as during local development), the system safely logs the simulated email to the console without throwing errors or falsely displaying failure to the user.
-
----
-
-## 🚀 Step-by-Step Vercel & GitHub Deployment
-
-### Step 1: Push Code to GitHub
-1. Open your terminal in this directory:
-   ```bash
-   git add .
-   git commit -m "feat: complete production website for Prime Developer Solution"
-   ```
-2. Create a new private or public repository on your GitHub account (e.g. `prime-developer-solution`).
-3. Link and push to GitHub:
-   ```bash
-   git remote add origin https://github.com/YOUR_GITHUB_USERNAME/prime-developer-solution.git
-   git branch -M main
-   git push -u origin main
-   ```
-
-### Step 2: Import into Vercel
-1. Log in to [Vercel](https://vercel.com).
-2. Click **Add New...** → **Project**.
-3. Select your GitHub repository (`prime-developer-solution`) and click **Import**.
-4. Framework Preset will be automatically detected as **Next.js**.
-
-### Step 3: Configure Environment Variables in Vercel
-Before clicking Deploy, expand **Environment Variables** in Vercel Project Settings and add:
-
-| Key | Example Value | Description |
-| :--- | :--- | :--- |
-| `NEXT_PUBLIC_SITE_URL` | `https://primedevelopersolution.com` | Your live production domain |
-| `CONTACT_EMAIL` | `primedevelopersolution@gmail.com` | Where lead notifications arrive |
-| `SMTP_HOST` | `smtp.gmail.com` | SMTP host (e.g. Gmail or custom mail server) |
-| `SMTP_PORT` | `587` | 587 (TLS) or 465 (SSL) |
-| `SMTP_SECURE` | `false` | `false` for port 587, `true` for port 465 |
-| `SMTP_USER` | `primedevelopersolution@gmail.com` | Your SMTP username / email |
-| `SMTP_PASS` | `xxxx xxxx xxxx xxxx` | Google App Password (16 characters) |
-| `MAIL_FROM` | `"Prime Developer Solution" <primedevelopersolution@gmail.com>` | Sender envelope header |
-| `NEXT_PUBLIC_LINKEDIN_URL` | `https://www.linkedin.com/company/...` | Official Company LinkedIn |
-| `NEXT_PUBLIC_GITHUB_URL` | `https://github.com/...` | Official Company GitHub |
-| `NEXT_PUBLIC_X_URL` | `https://x.com/...` | Official Company X handle |
-
-> **Note on Gmail SMTP Passwords:** If using a Google Workspace or Gmail address, generate an **App Password** at:  
-> Google Account → Security → 2-Step Verification → App Passwords → Name it "Website Contact Form".
-
-### Step 4: Deploy & Verify
-1. Click **Deploy**. Vercel will build the 40 static pages and deploy the serverless contact endpoint in under 2 minutes.
-2. Navigate to your custom domain in Vercel Project Settings → **Domains**, and add `primedevelopersolution.com`.
-3. Test submitting the contact form on your live URL to verify both emails arrive.
-
----
-
-## 🔍 Google Search Console & SEO Verification
-
-1. Once your domain is live, visit [Google Search Console](https://search.google.com/search-console).
-2. Add your domain property (`primedevelopersolution.com`).
-3. Verify ownership via DNS TXT record or HTML meta tag.
-4. Navigate to **Sitemaps** in the left sidebar.
-5. Enter `sitemap.xml` and click **Submit**.
-6. Google will automatically crawl all 40 indexable URLs listed in your dynamic sitemap.
-
----
-
-## 🔒 Strict Privacy Guarantee
-
-This website strictly adheres to privacy requirements:
-- **Zero personal names, personal photos, or personal biographies** are present anywhere in public-facing markup, source comments, metadata, or JSON-LD schema.
-- All services, case studies, and articles are attributed strictly to **Prime Developer Solution** and its technical team.
-- No client secrets, private repository URLs, or unauthorized employee credentials are exposed.
+* 📍 **Headquarters:** Mumbai, Maharashtra, India
+* 🌍 **Serving:** Pan-India & Global Clients (USA, UK, UAE, Europe)
+* 📱 **Phone / WhatsApp:** [+91 93225 77858](https://wa.me/919322577858?text=Hello%20Prime%20Developer%20Solution,%20I'd%20like%20to%20inquire%20about%20your%20services)
+* ✉️ **Direct Email:** [primedevelopersolution@gmail.com](mailto:primedevelopersolution@gmail.com)
+* ⏰ **Business Hours:** Monday – Saturday: 9:00 AM – 7:00 PM (IST)
+* 🌐 **Official Website:** [primedevelopersolution.com](https://primedevelopersolution.com)

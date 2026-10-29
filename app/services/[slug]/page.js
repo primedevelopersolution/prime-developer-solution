@@ -290,7 +290,7 @@ export default async function ServiceDetailPage({ params }) {
           </div>
 
           {/* Service Architecture & Delivery Specifications Table */}
-          <div style={{ backgroundColor: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "2.5rem 2rem", marginBottom: "4rem", overflowX: "auto" }}>
+          <div style={{ backgroundColor: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "clamp(1.25rem, 3.5vw, 2.5rem) clamp(1rem, 3vw, 2rem)", marginBottom: "4rem", overflow: "hidden" }}>
             <div style={{ maxWidth: "700px", marginBottom: "1.75rem" }}>
               <span className="badge">Production Standards</span>
               <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Technical Specifications for {service.title}</h3>
@@ -299,38 +299,40 @@ export default async function ServiceDetailPage({ params }) {
               </p>
             </div>
 
-            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.9rem" }}>
-              <tbody>
-                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", width: "30%", backgroundColor: "var(--bg-light-blue)" }}>Core Framework & Runtime</th>
-                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Next.js App Router (React 19), Node.js, and pure CSS variables (Zero bloated UI dependencies)</td>
-                </tr>
-                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Rendering Strategy</th>
-                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Static Site Generation (SSG) with Server-Side Pre-Rendering (SSR) for instant sub-1.0s LCP</td>
-                </tr>
-                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Search Engine Optimization</th>
-                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Full Schema.org JSON-LD structured data, dynamic XML sitemaps, canonical tags, and Open Graph metadata</td>
-                </tr>
-                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Security & Data Integrity</th>
-                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>SSL / TLS encryption, strict CORS, authenticated SMTP form delivery via Nodemailer, and edge isolation</td>
-                </tr>
-                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
-                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Ownership & Licensing</th>
-                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>100% full repository source code and asset ownership transferred upon project delivery</td>
-                </tr>
-                <tr>
-                  <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Delivery & Verification</th>
-                  <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Pre-launch Lighthouse audit, Google Rich Results validation, and live automated lead notification testing</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="table-responsive">
+              <table style={{ width: "100%", minWidth: "520px", borderCollapse: "collapse", textAlign: "left", fontSize: "0.9rem" }}>
+                <tbody>
+                  <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                    <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", width: "30%", backgroundColor: "var(--bg-light-blue)" }}>Core Framework & Runtime</th>
+                    <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Next.js App Router (React 19), Node.js, and pure CSS variables (Zero bloated UI dependencies)</td>
+                  </tr>
+                  <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                    <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Rendering Strategy</th>
+                    <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Static Site Generation (SSG) with Server-Side Pre-Rendering (SSR) for instant sub-1.0s LCP</td>
+                  </tr>
+                  <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                    <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Search Engine Optimization</th>
+                    <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Full Schema.org JSON-LD structured data, dynamic XML sitemaps, canonical tags, and Open Graph metadata</td>
+                  </tr>
+                  <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                    <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Security & Data Integrity</th>
+                    <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>SSL / TLS encryption, strict CORS, authenticated SMTP form delivery via Nodemailer, and edge isolation</td>
+                  </tr>
+                  <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                    <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Ownership & Licensing</th>
+                    <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>100% full repository source code and asset ownership transferred upon project delivery</td>
+                  </tr>
+                  <tr>
+                    <th style={{ padding: "0.85rem 1rem", color: "var(--text-heading)", backgroundColor: "var(--bg-light-blue)" }}>Delivery & Verification</th>
+                    <td style={{ padding: "0.85rem 1rem", color: "var(--text-body)" }}>Pre-launch Lighthouse audit, Google Rich Results validation, and live automated lead notification testing</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* Geographic Search Authority & Delivery Scope (Mumbai, Maharashtra, India & Worldwide) */}
-          <div style={{ backgroundColor: "var(--bg-light-blue)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "2.75rem 2.25rem", marginBottom: "4rem" }}>
+          <div style={{ backgroundColor: "var(--bg-light-blue)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-xl)", padding: "clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 3.5vw, 2.25rem)", marginBottom: "4rem" }}>
             <div style={{ width: "100%", marginBottom: "1.5rem" }}>
               <span className="badge badge-navy">Geographic Search Authority</span>
               <h3 style={{ fontSize: "1.6rem", marginBottom: "0.85rem" }}>
@@ -369,8 +371,8 @@ export default async function ServiceDetailPage({ params }) {
                   display: "grid",
                   gridTemplateColumns:
                     service.commonProblemsSolved.length === 4
-                      ? "repeat(auto-fit, minmax(320px, 1fr))"
-                      : "repeat(auto-fit, minmax(280px, 1fr))",
+                      ? "repeat(auto-fit, minmax(min(100%, 300px), 1fr))"
+                      : "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
                   gap: "1.5rem",
                 }}
               >
