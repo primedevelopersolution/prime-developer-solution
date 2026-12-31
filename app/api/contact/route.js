@@ -23,7 +23,7 @@ export async function POST(request) {
       phone,
       company,
       service,
-      budget,
+      plan,
       message,
       website_hp, // Honeypot spam trap
     } = body;
@@ -65,7 +65,7 @@ export async function POST(request) {
       phone,
       company,
       service,
-      budget,
+      plan,
       message,
     });
 

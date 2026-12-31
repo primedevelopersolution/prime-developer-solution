@@ -1,0 +1,109 @@
+.page {
+  --pad: clamp(1.25rem, 2.25vw, 2rem);
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) 5rem;
+  line-height: 1.65;
+}
+.page p { margin: 0; color: var(--text-body); }
+.page h2 { font-size: clamp(1.55rem, 2.5vw, 2.15rem); margin: 0; letter-spacing: -.03em; }
+.page h3 { font-size: 1.18rem; margin: 0; line-height: 1.4; text-wrap: balance; }
+.page strong { color: var(--text-heading); }
+.grid, .pair {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+section.grid {
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(12,44,90,.08);
+  background: var(--bg-card);
+}
+.plan { display: flex; flex-direction: column; scroll-margin-top: 9rem; }
+.plan header {
+  background: linear-gradient(115deg, #0e213d, #103361);
+  padding: var(--pad);
+  color: white;
+}
+.plan + .plan header { border-left: 1px solid #ffffff30; }
+.plan + .plan .body { border-left: 1px solid var(--border-subtle); }
+.plan h2 {
+  font-size: 1.35rem;
+  color: white;
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  align-items: center;
+}
+.level { display: flex; gap: 4px; align-items: end; }
+.level i { width: 6px; height: 12px; background: #ffffff30; border-radius: 2px; }
+.level i:nth-child(2) { height: 19px; }
+.level i:last-child { height: 26px; }
+.level .filled { background: #55ceff; }
+.price {
+  font-size: clamp(2.5rem, 4vw, 3.4rem);
+  letter-spacing: -.045em;
+  line-height: 1.18;
+  font-weight: 700;
+  margin: 1.25rem 0 .35rem;
+}
+.price sup { font-size: .58em; vertical-align: .48em; margin-right: .12em; }
+.plan header p { color: #c6daf2; font-size: .94rem; }
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+  flex: 1;
+  gap: 1.4rem;
+  font-size: .96rem;
+}
+.body > div { min-height: 6.4rem; border-bottom: 1px solid var(--border-subtle); }
+.body > div p { margin-top: .3rem; }
+.grid ul, .shared ul { padding: 0; margin: 0; list-style: none; }
+.grid li { text-wrap: pretty; color: var(--text-body); }
+.grid li svg { display: inline-block; vertical-align: -.17em; margin-right: .4rem; color: var(--color-primary); }
+.grid strong { display: block; margin-bottom: .2rem; }
+.body ul { text-align: left; }
+.body li + li { margin-top: 1.25rem; }
+.body .fit { margin-top: auto; border-top: 1px solid var(--border-subtle); padding-top: 1.2rem; }
+.shared h2 { margin-bottom: 1.8rem; }
+.shared ul { gap: 2rem; }
+.pair { grid-template-columns: repeat(2, minmax(0,1fr)); margin: 2rem 0 2.5rem; background: var(--bg-light-blue); border-radius: var(--radius-lg); }
+.pair article { text-align: left; padding: var(--pad); display: flex; flex-direction: column; gap: .85rem; }
+.pair article + article { border-left: 1px solid var(--border-medium); }
+.pair ul { list-style: disc outside; padding-left: 1.25rem; margin: 0; }
+.pair article p { text-wrap: wrap; }
+.pair li::marker { color: var(--color-primary); }
+.pair article > strong:last-child { margin-top: auto; }
+.terms { border-top: 1px solid var(--border-subtle); padding-top: clamp(2rem,4vw,4rem); }
+.terms > p { margin-top: .65rem; max-width: 78ch; margin-inline: auto; }
+.terms > h3 { margin-top: 2rem; }
+@media (max-width: 900px) {
+  .grid, .pair { grid-template-columns: minmax(0,1fr); }
+  section.grid { gap: 1.6rem; background: transparent; border: none; box-shadow: none; overflow: visible; }
+  .plan { border-radius: 15px; overflow: hidden; background: var(--bg-card); box-shadow: var(--shadow-md); border: 1px solid var(--border-subtle); }
+  .plan + .plan header, .plan + .plan .body, .pair article + article { border-left: none; }
+  .pair article + article { border-top: 1px solid var(--border-medium); }
+  .body > div { min-height: auto; padding-bottom: 1.25rem; }
+  .shared ul { gap: 1.25rem; }
+}
+
+.pricing { text-align: center; }
+.pricing h1, .pricing h2, .pricing p { text-wrap: balance; }
+.pricing > section p { margin-inline: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan header > * { animation: settle .42s ease-out backwards; }
+  .plan:nth-child(2) header > * { animation-delay: .06s; }
+  .plan:nth-child(3) header > * { animation-delay: .12s; }
+  .level i { transition: transform .22s ease; transform-origin: bottom; }
+  .plan:focus-within .filled { transform: scaleY(1.12); }
+  @media (hover: hover) {
+    .plan:hover .filled { transform: scaleY(1.12); }
+  }
+}
+@keyframes settle {
+  from { opacity: .45; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}

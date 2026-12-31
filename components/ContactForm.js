@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { plans } from "@/app/pricing/packages.json";
 import { servicesData } from "@/data/servicesData";
 import { IconArrowRight } from "./Icons";
 import styles from "./ContactForm.module.css";
@@ -12,7 +13,7 @@ export default function ContactForm({ initialService = "" }) {
     phone: "",
     company: "",
     service: initialService || "Business Website Development",
-    budget: "",
+    plan: "",
     message: "",
     consent: true,
     website_hp: "", // Honeypot field
@@ -59,7 +60,7 @@ export default function ContactForm({ initialService = "" }) {
         phone: "",
         company: "",
         service: initialService || "Business Website Development",
-        budget: "",
+        plan: "",
         message: "",
         consent: true,
         website_hp: "",
@@ -155,7 +156,7 @@ export default function ContactForm({ initialService = "" }) {
           {/* Phone Number */}
           <div className={styles.formGroup}>
             <label htmlFor="phone" className={styles.label}>
-              Phone Number <span style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}>(Optional)</span>
+              Phone Number <span className={styles.required}>*</span>
             </label>
             <input
               id="phone"
@@ -171,7 +172,7 @@ export default function ContactForm({ initialService = "" }) {
           {/* Company Name */}
           <div className={styles.formGroup}>
             <label htmlFor="company" className={styles.label}>
-              Company / Business Name <span style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}>(Optional)</span>
+              Company / Business Name <span className={styles.required}>*</span>
             </label>
             <input
               id="company"
@@ -205,24 +206,22 @@ export default function ContactForm({ initialService = "" }) {
             </select>
           </div>
 
-          {/* Budget Range */}
+          {/* Selected Plan */}
           <div className={styles.formGroup}>
-            <label htmlFor="budget" className={styles.label}>
-              Estimated Project Budget <span style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}>(Optional)</span>
+            <label htmlFor="plan" className={styles.label}>
+              Select a Plan <span className={styles.required}>*</span>
             </label>
             <select
-              id="budget"
-              name="budget"
-              value={formData.budget}
+              id="plan"
+              name="plan"
+              value={formData.plan}
               onChange={handleChange}
               className={styles.select}
             >
-              <option value="">Select an approximate range</option>
-              <option value="Flexible / Needs Estimation">Flexible / Needs Consultation</option>
-              <option value="Tier 1 (Small Business / Starter Website)">Starter / Business Landing Page</option>
-              <option value="Tier 2 (Full Corporate Website / SEO Package)">Complete Corporate Web Platform</option>
-              <option value="Tier 3 (Custom Web Application / Headless E-commerce)">Custom Web App / E-commerce Platform</option>
-              <option value="Enterprise / Ongoing Monthly Retainer">Enterprise / Ongoing Technical Support</option>
+              <option value="">Choose a plan</option>
+              {plans.map(({ name, price }) => (
+                <option key={name} value={name}>{name} &mdash; {price}</option>
+              ))}
             </select>
           </div>
 
@@ -258,7 +257,7 @@ export default function ContactForm({ initialService = "" }) {
                 I agree to allow Prime Developer Solution to store and process my submitted contact details solely for responding to this project enquiry according to the{" "}
                 <a href="/privacy-policy" target="_blank" style={{ color: "var(--color-primary)", textDecoration: "underline" }}>
                   Privacy Policy
-                </a>.
+                </a>. <span className={styles.required}>*</span>
               </span>
             </label>
           </div>

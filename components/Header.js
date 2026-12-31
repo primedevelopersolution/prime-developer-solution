@@ -9,6 +9,10 @@ import { IconArrowRight } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
 
+const headerLinks = siteConfig.navLinks.flatMap(link =>
+  link.href === "/services" ? [link, { label: "Pricing", href: "/pricing" }] : [link]
+);
+
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -171,7 +175,7 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className={styles.nav} aria-label="Main Navigation">
-          {siteConfig.navLinks.map((item) => {
+          {headerLinks.map((item) => {
             if (item.isMega) {
               return (
                 <div
@@ -308,7 +312,7 @@ export default function Header() {
         aria-hidden={!mobileMenuOpen}
       >
         <ul className={styles.mobileNavList}>
-          {siteConfig.navLinks.map((item) => (
+          {headerLinks.map((item) => (
             <li key={item.label}>
               {item.isMega ? (
                 <>

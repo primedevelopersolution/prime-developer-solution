@@ -1,0 +1,51 @@
+{
+  "plans": [
+    {
+      "name": "Basic",
+      "title": "Static Website • PHP or React / HTML",
+      "price": "₹6,999",
+      "fee": "One-time development fee",
+      "details": [
+        "Website Build: Static website with up to 5 pages or sections using PHP or React/HTML.",
+        "Design & Lead Capture: Mobile-responsive design with a working contact or inquiry form.",
+        "Launch Setup: Full deployment and domain DNS configuration.",
+        "Basic On-Page SEO: Page titles, meta tags, XML sitemap creation, and Google Search Console indexing.",
+        "Best For: Local shops, clinics, freelancers, and early-stage startups."
+      ]
+    },
+    {
+      "name": "Medium",
+      "title": "Dynamic Website or Starter E-Commerce • PHP or MERN Stack",
+      "price": "₹16,999",
+      "fee": "One-time development fee",
+      "details": [
+        "Website Build: Dynamic website (up to 10 pages, PHP or MERN stack) or a starter e-commerce store.",
+        "Admin & Payments: Admin panel with authentication (JWT or session-based) and payment gateway integration (for e-commerce).",
+        "Infrastructure: Full deployment, SSL certificate setup, and DNS management.",
+        "Standard SEO Foundation: Keyword research, on-page optimization, speed and image optimization, and local SEO tags.",
+        "Best For: Growing businesses and small e-commerce brands."
+      ]
+    },
+    {
+      "name": "Advanced",
+      "title": "Full-Stack Web Platform & Custom CRM • MERN / Next.js or PHP",
+      "price": "₹34,999+",
+      "fee": "Starting one-time fee",
+      "details": [
+        "Full-Stack Website & CRM: Custom MERN/Next.js or PHP website paired with a custom domain-hosted CRM featuring lead tracking, pipeline management, user roles, and a dashboard.",
+        "Integrations: Custom API, payment gateway, and webhook integrations.",
+        "Server & Security: Independent server deployment, reverse proxy/SSL configuration, and full DNS management.",
+        "Best For: Established businesses requiring custom workflows, CRM tools, and dedicated server setups."
+      ]
+    }
+  ],
+  "subtitle": "Transparent, fixed-scope website development, custom CRM solutions, deployment, and foundational SEO packages—backed by clear maintenance and billing terms.",
+  "included": [
+    "Clean Deployment: Every project is launched live on your domain with working DNS records.",
+    "Mobile-First Execution: Layouts are designed to work smoothly across desktop and mobile devices.",
+    "Transparent Handover: Clear separation between one-time development scope, annual maintenance, and third-party bills."
+  ],
+  "billing": "Ongoing support and third-party renewals are billed separately from one-time development packages to keep uptime reliable and billing transparent.",
+  "scope": "“This package covers specific initial deliverables. Any requested modifications, new features, or structural changes falling outside this scope will be billed separately at an agreed-upon hourly or project rate.” Fees scale according to the additional workload requested. Out-of-scope requests require written confirmation of cost and timeline before work begins.",
+  "seo": "SEO deliverables cover foundational technical and on-page setup—including titles, meta tags, XML sitemaps, Search Console indexing, keyword research, speed/image optimization, and local SEO tags as listed per package. Rankings and inquiry volumes depend on market competition and third-party algorithms; specific inquiry counts are not guaranteed."
+}
